@@ -71,8 +71,7 @@ function renderJobList(jobs) {
     return [
       '<div class="job-empty r">',
       '  <h3 class="job-empty-h">No open roles right now.</h3>',
-      '  <p class="job-empty-p">We hire in bursts as client work lands. Send your profile below and we\'ll reach out when something matches your background.</p>',
-      '  <a href="#apply" class="job-empty-cta">Send us your profile</a>',
+      '  <p class="job-empty-p">We hire in bursts as client work lands. Check back here for new openings.</p>',
       '</div>',
     ].join('\n');
   }
@@ -486,6 +485,9 @@ const PAGES = [
       'shared/mobile-menu',
       'shared/page-top-vis',
       'careers/body',
+      // 'careers/apply' — the application form, currently DISABLED. Re-add it
+      // right after 'careers/body' to switch it back on. Do that before adding
+      // jobs again: every job card's "Apply for this role" button scrolls to it.
       'shared/footer',
       'shared/sticky-cta',
     ],
