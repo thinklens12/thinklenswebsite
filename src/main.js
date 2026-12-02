@@ -288,38 +288,6 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 
-  /* ── Magnetic button effect ── */
-  const isFinePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
-  if (isFinePointer && !reduceMotion) {
-    document.querySelectorAll('[data-magnetic]').forEach(el => {
-      el.addEventListener('mousemove', e => {
-        const r = el.getBoundingClientRect();
-        const x = e.clientX - r.left - r.width / 2;
-        const y = e.clientY - r.top - r.height / 2;
-        el.style.transform = `translate(${x * 0.18}px, ${y * 0.22}px)`;
-      });
-      el.addEventListener('mouseleave', () => {
-        el.style.transform = '';
-      });
-    });
-  }
-
-  /* ── Button ripple effect ── */
-  document.querySelectorAll('[data-ripple]').forEach(el => {
-    el.addEventListener('click', e => {
-      if (reduceMotion) return; // the expanding wave is pure movement — skip it
-      const r = el.getBoundingClientRect();
-      const size = Math.max(r.width, r.height);
-      const ripple = document.createElement('span');
-      ripple.className = 'ripple';
-      ripple.style.width = ripple.style.height = size + 'px';
-      ripple.style.left = (e.clientX - r.left - size / 2) + 'px';
-      ripple.style.top = (e.clientY - r.top - size / 2) + 'px';
-      el.appendChild(ripple);
-      setTimeout(() => ripple.remove(), 700);
-    });
-  });
-
   /* ── GA4 event helper (no-ops when gtag is absent, e.g. blocked or local) ── */
   const track = (name, params) => {
     if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
@@ -370,8 +338,8 @@ document.addEventListener('DOMContentLoaded', function() {
       (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement('script')).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === 'string') { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ['initNamespace', namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, 'https://app.cal.com/embed/embed.js', 'init');
       window.Cal('init', { origin: 'https://cal.com' });
       window.Cal('ui', {
-        theme: 'dark',
-        cssVarsPerTheme: { dark: { 'cal-brand': '#3b7bff' } },
+        theme: 'light',
+        cssVarsPerTheme: { light: { 'cal-brand': '#006BDE' } },
         hideEventTypeDetails: false,
         layout: 'month_view',
       });
@@ -385,7 +353,7 @@ document.addEventListener('DOMContentLoaded', function() {
         elementOrSelector: '#cal-inline-form',
         calLink: CAL_LINK,
         layout: 'month_view',
-        config: { theme: 'dark' },
+        config: { theme: 'light' },
       });
       window.Cal('on', { action: 'linkReady', callback: () => {
         calForm.classList.add('is-loaded');
@@ -519,7 +487,7 @@ document.addEventListener('DOMContentLoaded', function() {
       e.preventDefault();
       $('replyto').value = val('femail');
       if (!val('fregion') || !val('fenquiry')) {
-        msg.style.display = 'block'; msg.style.color = '#ff6b6b';
+        msg.style.display = 'block'; msg.style.color = 'var(--err)';
         msg.textContent = 'Please select your region and enquiry type.'; return;
       }
       cta.textContent = 'Sending…'; cta.disabled = true; msg.style.display = 'none';
@@ -548,7 +516,7 @@ document.addEventListener('DOMContentLoaded', function() {
       } catch (err) {
         cta.disabled = false;
         cta.textContent = 'Send Enquiry';
-        msg.style.display = 'block'; msg.style.color = '#ff6b6b';
+        msg.style.display = 'block'; msg.style.color = 'var(--err)';
         msg.textContent = 'Something went wrong. Please email thinklensconsulting@gmail.com';
       }
     });
@@ -556,42 +524,6 @@ document.addEventListener('DOMContentLoaded', function() {
     setMode('enquiry', false); // place the thumb without sliding on first load
     update();
   })();
-
-  /* ── Custom cursor (fine pointers only) ── */
-  if (isFinePointer) {
-    const dot = document.getElementById('cursor-dot');
-    const ring = document.getElementById('cursor-ring');
-    let mx = -200, my = -200;
-    let rx = -200, ry = -200;
-
-    document.addEventListener('mousemove', e => {
-      mx = e.clientX; my = e.clientY;
-      dot.style.left = mx + 'px'; dot.style.top = my + 'px';
-    });
-    (function animateRing() {
-      rx += (mx - rx) * 0.11;
-      ry += (my - ry) * 0.11;
-      ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
-      requestAnimationFrame(animateRing);
-    })();
-
-    const hoverTargets = document.querySelectorAll('a, button, .sector-card, .why-card, .tbadge, .svc-item, input, select, textarea');
-    hoverTargets.forEach(el => {
-      el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
-      el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
-    });
-    document.addEventListener('mousedown', () => document.body.classList.add('cursor-active'));
-    document.addEventListener('mouseup', () => document.body.classList.remove('cursor-active'));
-    document.addEventListener('mouseleave', () => {
-      dot.style.opacity = '0'; ring.style.opacity = '0';
-    });
-    document.addEventListener('mouseenter', () => {
-      dot.style.opacity = '1'; ring.style.opacity = '1';
-    });
-  } else {
-    document.getElementById('cursor-dot').style.display = 'none';
-    document.getElementById('cursor-ring').style.display = 'none';
-  }
 
   /* ── Candidate Tracker (unlisted vendor intake → Formspree) ── */
   (function () {
@@ -613,7 +545,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function showMsg(text, ok) {
       msg.style.display = 'block';
-      msg.style.color = ok ? '' : '#ff6b6b';
+      msg.style.color = ok ? '' : 'var(--err)';
       msg.textContent = text;
     }
 
@@ -706,7 +638,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function showMsg(text, ok) {
       msg.style.display = 'block';
-      msg.style.color = ok ? '' : '#ff6b6b';
+      msg.style.color = ok ? '' : 'var(--err)';
       msg.textContent = text;
     }
     const prettySize = (b) => b < 1024 * 1024
