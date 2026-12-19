@@ -1,16 +1,16 @@
 # CLAUDE.md — Thinklens website
 
 Marketing site for **Thinklens Consulting LLP** (`https://www.thinklens.in`).
-Multi-page static site (23 URLs) + a custom 404. **Positioning:** a remote IT
-consulting partner for staffing agencies, freelancers, HR partners, and businesses
-needing long-term, short-term, or overflow capacity on short notice. **Data & BI is
-the proven core specialty** (governance, ETL testing, BI, SAP/Workday, data quality);
-project support, ongoing support, and training round it out. MSA / silent-sub-contractor
-is now one engagement model (for agencies), not the whole thesis — keep that copy where
-it describes the agency path; don't reintroduce it as the site-wide proposition.
-Don't claim general-IT capabilities the business doesn't actually deliver. Live routes:
+Multi-page static site (23 URLs) + a custom 404. **Positioning (Dec 2026, from the
+owner's brief):** "Enterprise data. Trusted delivery." A founder-led specialist data consulting
+firm: data governance & MDM, data quality, BI & analytics, technical business analysis, SAP
+data, ETL testing. Works directly with enterprises and through consulting partners. Say
+"founder-led, with vetted specialist associates when the scope needs them", never a bench or a
+large team. **Don't claim** Fortune 500 anything, test-coverage or compliance percentages,
+accreditations, testimonials or client names. Project support, support & maintenance and
+training are engagement options, not core services. Live routes:
 
-- `/` — homepage (positioning, services list, FAQ, contact)
+- `/` — homepage (positioning, industries, six service categories, how we work, FAQ, contact)
 - `/about/` — who Thinklens is, how the practice was built
 - `/services/etl-testing-report-qa/` — ETL pipeline validation + BI Report QA
 - `/services/sap-workday-data/` — SAP S/4HANA/ECC/MM + Workday data services
@@ -79,8 +79,8 @@ src/
   partials/shared/     used on every page: body-open, nav, mobile-menu, footer, sticky-cta
                        + page-top-vis (animated sub-page hero backdrop — added to
                        every sub-page's partials[] right before its body partial)
-  partials/common/     reused by 2+ pages:   marquee, trust, cta, contact
-  partials/home/       homepage-only:        hero, kinetic, about, sectors, services,
+  partials/common/     reused by 2+ pages:   trust, cta, contact
+  partials/home/       homepage-only:        hero, citable, sectors, services,
                                              why, faq
   partials/about/      /about/ body sections: intro, story, expertise
   partials/services/<slug>/body.html    one body partial per service page
@@ -101,9 +101,9 @@ package.json           npm run build
   emit to `<route>/index.html`. The `sitemap.xml` is **generated** from `PAGES[].sitemap`
   — single source of truth, no hand edits.
 - **`{{HOME}}` / `{{HOME_ROOT}}` template substitution** is applied to every partial.
-  Source partials use `href="{{HOME}}#about"` so the same nav works everywhere:
-  - On `/`: `{{HOME}}` → `''` → `href="#about"` (in-page scroll, unchanged behavior)
-  - On `/about/`: `{{HOME}}` → `'/'` → `href="/#about"` (cross-page jump to homepage anchor)
+  Source partials use `href="{{HOME}}#why"` so the same nav works everywhere:
+  - On `/`: `{{HOME}}` → `''` → `href="#why"` (in-page scroll, unchanged behavior)
+  - On `/about/`: `{{HOME}}` → `'/'` → `href="/#why"` (cross-page jump to homepage anchor)
   - Logo uses `{{HOME_ROOT}}` (`'#'` on home, `'/'` on sub-pages).
 - New section on homepage? Add `src/partials/home/<name>.html` **and** add
   `'home/<name>'` to the homepage `partials[]` array in `build.js`.
@@ -162,8 +162,8 @@ package.json           npm run build
 ## Behaviors (all in `src/main.js`, guarded so they no-op when absent)
 
 Nav scroll bg · page transitions (fade in/out via `.js-fade`/`.page-ready`/`.page-leaving`) ·
-scroll progress bar · mobile hamburger menu · sticky "Talk to us" CTA · count-ups ·
-scroll reveals (`.r`→`.vis`) · kinetic text.
+scroll progress bar · mobile hamburger menu · sticky "Talk to us" CTA ·
+scroll reveals (`.r`→`.vis`).
 
 ## Integrations
 
@@ -230,8 +230,7 @@ capabilities the business doesn't actually deliver.
 ## Root assets (served as-is)
 
 `CNAME` (www.thinklens.in), favicons (`favicon.*`, `apple-touch-icon.png` — all transparent
-PNG/ICO rasterized from `favicon.svg`), `og-image.{png,svg}` (homepage OG image; SVG is a
-vector reference; .jpg was removed as a duplicate), `og/<slug>.png` (per-sub-page OG
+PNG/ICO rasterized from `favicon.svg`), `og-image.png` (homepage OG image, drawn by `scripts/gen-case-study-og.js`; .jpg was removed as a duplicate), `og/<slug>.png` (per-sub-page OG
 images, 1200×630 — regenerate with `python3 scripts/gen-og-images.py` after adding a
 page; needs `pip install --user pillow fonttools brotli`), `robots.txt`
 (hand-edited — explicit AI-crawler Allow/Disallow blocks), `llms.txt` (hand-edited —

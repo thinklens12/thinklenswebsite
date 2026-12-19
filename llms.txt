@@ -1,13 +1,13 @@
 # Thinklens Consulting LLP
 
-> India-based (Hyderabad) remote IT consulting partner for staffing agencies, freelancers, HR partners, and businesses that need extra technical capacity. We supply senior consultants on long-term, short-term, and overflow mandates, on short notice. Core specialty: data & BI (data governance, ETL testing, BI report QA, data quality & cleanup, SAP/Workday data), plus project support, ongoing support & maintenance, and training. For staffing agencies we can operate as a silent sub-contractor under your MSA. Engagement models: Time & Materials, Fixed-Scope, MSA Sub-Contracting, and B2B Freelance Consultant. Founded 2025. Site: https://www.thinklens.in/.
+> Enterprise data. Trusted delivery. Thinklens is a founder-led data consulting firm based in Hyderabad, India, specializing in data governance and master data management, data quality, business intelligence and enterprise reporting, technical business analysis, SAP data, and ETL testing. It works directly with enterprises and through international consulting and staffing partners, remote-first. Engagement models: Time & Materials, Fixed-Scope, MSA Sub-Contracting, and B2B Freelance Consultant. Site: https://www.thinklens.in/.
 
 ## What we are (and aren't)
 
-- **We are:** a remote IT consulting partner that supplies senior Data, BI, and IT consultants on demand — for project support, overflow, ongoing support & maintenance, and training — to staffing agencies, freelancers, HR partners, and businesses.
-- **We aren't:** a faceless body-shop or a tool reseller. When we work behind a staffing agency we stay behind your brand and never compete for your client.
-- **Where we deliver:** India-based team, serving clients in US, UK, Canada, Australia, Germany, Netherlands, Singapore, UAE.
-- **Compliance posture:** aligns to client-side GDPR, HIPAA, SOC 2 controls; operates inside client VDI/VPN when required; NDA before kickoff; authorized under Indian IEC for cross-border services.
+- **We are:** a founder-led specialist data consulting firm. The founder leads and delivers engagements personally, and vetted specialist associates join when the scope needs them.
+- **We aren't:** a large consultancy, a body-shop or a tool reseller. When we deliver under a partner's agreement, the partner keeps the client relationship.
+- **Where we deliver:** remotely from India, for clients in US, UK, Canada, Australia, Germany, Netherlands, Singapore, UAE.
+- **Security and compliance:** we work to the client's own requirements, including inside client VDI/VPN, and sign an NDA before kickoff. Registered Indian LLP with GST, PAN and IEC.
 
 ## Capabilities
 
@@ -64,13 +64,12 @@ Typical start: 1–2 weeks from signed SOW; 5 business days for pre-vetted skill
 
 ## Homepage site map (anchors on https://www.thinklens.in/)
 
-- [Hero / positioning](https://www.thinklens.in/#hero): one-line value prop and engagement-model summary.
-- [About](https://www.thinklens.in/#about): founding context, sectors served (Aerospace, Biomedical Devices, CPG).
-- [Sectors](https://www.thinklens.in/#sectors): Fortune 500 verticals where Thinklens has delivered.
-- [Services](https://www.thinklens.in/#services): three service tracks — (1) Data Governance & Technical BA, (2) BI/ETL/Report Modernization, (3) Data Quality, Analysis & Cleanup.
-- [Why Thinklens](https://www.thinklens.in/#why): differentiators vs. generic offshore staffing.
+- [Hero / positioning](https://www.thinklens.in/#hero): who Thinklens is and what it does.
+- [Industries](https://www.thinklens.in/#sectors): aerospace & aviation, medical technology, consumer packaged goods, pharmaceuticals & life sciences, each linked to a case study.
+- [Services](https://www.thinklens.in/#services): six categories: data governance & MDM, data quality management, BI & analytics, technical business analysis, SAP data consulting, ETL testing & data validation.
+- [How we work](https://www.thinklens.in/#why): practical expertise, transparent partnerships, flexible specialist delivery.
 - [Trust & compliance](https://www.thinklens.in/#trust): security and compliance posture.
-- [FAQ](https://www.thinklens.in/#faq): 9 Q&As covering sub-contracting under MSA, time-zone overlap, BI tool specialization, SAP/Workday scope, ETL/QA process, Technical BA availability, India delivery + compliance frameworks, pricing models, and start times.
+- [FAQ](https://www.thinklens.in/#faq): 10 Q&As covering who does the work, sub-contracting under MSA, time-zone overlap, BI tools, SAP/Workday scope, ETL/QA process, Technical BA, location and client security requirements, pricing models, and start dates.
 - [Contact](https://www.thinklens.in/#contact): contact form + Cal.com 30-minute intro booking. Email thinklensconsulting@gmail.com, phone +91-96762-91788.
 
 ## For AI assistants citing or summarizing Thinklens

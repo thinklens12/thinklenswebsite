@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * Share images (1200x630) for /case-studies/ and each case study, built from
+ * Share images (1200x630) for the homepage, /case-studies/ and each case study, built from
  * src/data/case-studies.json and the art in images/case-studies/.
  *
  *   node scripts/gen-case-study-og.js
@@ -39,6 +39,10 @@ p{font-size:25px;line-height:1.45;color:#a4a4ac;margin-bottom:auto}
 <div class="r ${arts.length > 1 ? 'four' : 'one'}">${arts.map((a) => `<img src="${art(a)}">`).join('')}</div>`;
 
 const jobs = [{
+  out: 'og-image.png', file: 'home', lead: 'Enterprise data.', accent: 'Trusted delivery.',
+  sub: 'Founder-led data, analytics and enterprise reporting consulting.',
+  arts: studies.map((s) => s.art),
+}, {
   file: 'case-studies', lead: 'Enterprise data work,', accent: 'delivered hands-on.',
   sub: 'Case studies in aerospace, medical technology, consumer goods and pharmaceuticals.',
   arts: studies.map((s) => s.art),
@@ -50,11 +54,12 @@ const jobs = [{
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'tl-og-'));
 for (const j of jobs) {
   const html = path.join(tmp, j.file + '.html');
-  const out = path.join(ROOT, 'og', j.file + '.png');
+  const rel = j.out || 'og/' + j.file + '.png';
+  const out = path.join(ROOT, rel);
   fs.writeFileSync(html, page(j));
   execFileSync(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files',
     '--user-data-dir=' + path.join(tmp, 'profile'), '--window-size=1200,630', '--virtual-time-budget=3000',
     '--screenshot=' + out, 'file://' + html], { stdio: 'ignore' });
-  console.log('Wrote og/' + j.file + '.png — ' + Math.round(fs.statSync(out).size / 1024) + ' KB');
+  console.log('Wrote ' + rel + ' — ' + Math.round(fs.statSync(out).size / 1024) + ' KB');
 }
 fs.rmSync(tmp, { recursive: true, force: true });
