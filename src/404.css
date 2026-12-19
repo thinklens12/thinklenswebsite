@@ -39,7 +39,7 @@
 }
 .nf-code .zero{
   position:relative;color:var(--accent);
-  text-shadow:0 0 50px rgba(0,122,255,.22);
+  text-shadow:0 0 60px rgba(0,122,255,.45);
 }
 /* pulsing ring orbiting the middle 0, echoing the logo mark */
 .nf-code .zero::after{
