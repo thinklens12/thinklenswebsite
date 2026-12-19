@@ -17,7 +17,7 @@
  *
  * Template substitution applied to every partial:
  *   {{HOME}}       → ''  on homepage,   '/' on sub-pages  (so links like
- *                     href="{{HOME}}#about" resolve to "#about" / "/#about")
+ *                     href="{{HOME}}#why" resolve to "#why" / "/#why")
  *   {{HOME_ROOT}}  → '#' on homepage,   '/' on sub-pages  (used by the logo
  *                     so the homepage logo stays a no-op anchor and sub-page
  *                     logos jump back to /)
@@ -48,6 +48,7 @@ function applyTpl(content, route) {
     .replace(/\{\{JOB_LIST\}\}/g, () => renderJobList(JOBS))
     .replace(/\{\{JOB_OPTIONS\}\}/g, () => renderJobOptions(JOBS))
     .replace(/\{\{CASE_CARDS\}\}/g, () => renderCaseCards(CASE_STUDIES, 'h2', true))
+    .replace(/\{\{INDUSTRY_CARDS\}\}/g, () => renderIndustryCards(CASE_STUDIES))
     .replace(/\{\{CASE_STUDY\}\}/g, () => renderCaseStudy(CASE_STUDIES.find((c) => caseRoute(c) === route)));
 }
 
@@ -205,6 +206,20 @@ function renderCaseCards(studies, h, full) {
   ].filter(Boolean).join('\n'))).concat(['</div>']).join('\n');
 }
 
+// Homepage: one card per industry, each linking to its case study.
+function renderIndustryCards(studies) {
+  return ['<div class="in-grid">'].concat(studies.map((c) => [
+    '  <article class="cs-card in-card r">',
+    '    <img class="cs-card-art" src="/images/case-studies/' + c.art + '.svg" alt="' + esc(c.artAlt) + '" width="640" height="400" loading="lazy" decoding="async">',
+    '    <div class="cs-card-body">',
+    '      <h3 class="cs-card-h"><a href="' + caseRoute(c) + '">' + esc(c.industry) + '</a></h3>',
+    '      <p class="cs-card-p">' + esc(c.industryLine) + '</p>',
+    '      <span class="cs-card-go" aria-hidden="true">Read case study</span>',
+    '    </div>',
+    '  </article>',
+  ].join('\n'))).concat(['</div>']).join('\n');
+}
+
 function renderCaseStudy(c) {
   const ongoing = c.status === 'ongoing';
   const row = (title, inner) => [
@@ -311,7 +326,7 @@ function renderCaseJsonLd(c) {
     '@type': 'Article', '@id': url + '#article',
     headline: c.title, description: c.seoDescription, articleSection: c.industry,
     about: c.capabilities.map((k) => k.label),
-    temporalCoverage: c.start + '/' + (c.end || '..'),
+    temporalCoverage: c.start === c.end ? c.start : c.start + '/' + (c.end || '..'),
     image: caseOg(c), author: org, publisher: org,
     mainEntityOfPage: url, isPartOf: { '@id': SITE + '/case-studies/#page' }, inLanguage: 'en-US',
   } : {
@@ -351,9 +366,6 @@ const PAGES = [
       'shared/mobile-menu',
       'home/hero',
       'home/citable',
-      'common/marquee',
-      'home/kinetic',
-      'home/about',
       'home/sectors',
       'home/services',
       'home/why',
@@ -369,8 +381,8 @@ const PAGES = [
       changefreq: 'monthly',
       image: {
         loc: 'https://www.thinklens.in/og-image.png',
-        title: 'Thinklens — Data Precision. Global Scale.',
-        caption: "India's premier offshore data partner for global IT staffing agencies.",
+        title: 'Thinklens: Enterprise data. Trusted delivery.',
+        caption: 'Founder-led data, analytics and enterprise reporting consulting.',
       },
     },
   },

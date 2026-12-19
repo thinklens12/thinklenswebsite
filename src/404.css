@@ -24,8 +24,16 @@
 .nf-logo svg .logo-dot--b{animation-delay:1.1s}
 .nf-logo svg .logo-dot--c{animation-delay:2.2s}
 
-/* Overline pill (reuses .hero-overline / .pulse-dot from styles.css) */
-.nf-content .hero-overline{margin-bottom:0}
+/* Overline pill */
+.hero-overline{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:.72rem;font-weight:600;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--g300);
+  padding:6px 14px 6px 10px;border-radius:100px;
+  background:rgba(0,122,255,.08);border:1px solid rgba(0,122,255,.25);
+  opacity:0;animation:fadeUp .8s .2s var(--ease) forwards;
+}
+.hero-overline .pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
 
 /* Giant 404 */
 .nf-code{

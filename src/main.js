@@ -90,37 +90,6 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  /* ── Text-roll (slot-machine) on homepage service item names ──
-     Wraps each letter in a span (+ a cloned row beneath); CSS handles the
-     staggered roll on hover. Desktop/hover only — mobile keeps plain text. */
-  if (window.matchMedia('(hover: hover) and (min-width: 769px)').matches) {
-    document.querySelectorAll('.svc-item-name').forEach((el) => {
-      if (el.dataset.tr) return;
-      el.dataset.tr = '1';
-      const text = el.textContent;
-      const makeRow = (cloneClass) => {
-        const row = document.createElement('span');
-        row.className = 'tr-row' + (cloneClass ? ' ' + cloneClass : '');
-        row.setAttribute('aria-hidden', 'true');
-        Array.from(text).forEach((ch, i) => {
-          const s = document.createElement('span');
-          s.className = 'tr-letter';
-          s.style.setProperty('--i', i);
-          s.textContent = ch === ' ' ? ' ' : ch;
-          row.appendChild(s);
-        });
-        return row;
-      };
-      const wrap = document.createElement('span');
-      wrap.className = 'tr';
-      wrap.setAttribute('aria-label', text);
-      wrap.appendChild(makeRow(''));
-      wrap.appendChild(makeRow('tr-clone'));
-      el.textContent = '';
-      el.appendChild(wrap);
-    });
-  }
-
   /* ── Nav scroll background ── */
   const nav = document.getElementById('nav');
   if (nav) window.addEventListener('scroll', () => {
@@ -185,32 +154,6 @@ document.addEventListener('DOMContentLoaded', function() {
     updateSticky();
   }
 
-  /* ── Count-up animation ── */
-  // The markup ships the true final value, so anything that skips this
-  // animation (no JS, reduced motion, a crawler) still reads the real number.
-  function countUp(el) {
-    const target = parseInt(el.dataset.count);
-    const suffix = el.dataset.suffix || '';
-    const mode = el.dataset.mode;
-    if (mode === 'year' || reduceMotion) { el.textContent = target + suffix; return; }
-    let startTime = null;
-    const duration = 1800;
-    function step(ts) {
-      if (!startTime) startTime = ts;
-      const progress = Math.min((ts - startTime) / duration, 1);
-      const ease = 1 - Math.pow(1 - progress, 3);
-      el.textContent = Math.floor(ease * target) + suffix;
-      if (progress < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-  document.querySelectorAll('[data-count]').forEach(el => {
-    const io = new IntersectionObserver(entries => {
-      if (entries[0].isIntersecting) { countUp(el); io.disconnect(); }
-    }, {threshold:.5});
-    io.observe(el);
-  });
-
   /* ── Scroll reveal (.r → .vis) ── */
   const revealObs = new IntersectionObserver(entries => {
     entries.forEach(e => {
@@ -236,57 +179,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }, {threshold:.1, rootMargin:'0px 0px -40px 0px'});
     cards.forEach(c => obs.observe(c));
   }
-  staggerReveal('.sector-card', 120);
   staggerReveal('.tbadge', 100);
-  staggerReveal('.svc-item', 100);
-
-  /* ── Why cards: diagonal cascade ── */
-  (function() {
-    const whyCards = document.querySelectorAll('.why-card');
-    if (!whyCards.length) return;
-    const obs = new IntersectionObserver(entries => {
-      if (entries[0].isIntersecting) {
-        whyCards.forEach((c, i) => {
-          setTimeout(() => c.classList.add('vis'), i * 120);
-        });
-        obs.disconnect();
-      }
-    }, {threshold:.05});
-    obs.observe(whyCards[0]);
-  })();
-
-  /* ── Kinetic text light-up on scroll ── */
-  const words = document.querySelectorAll('.kw');
-  function updateKinetic() {
-    const vh = window.innerHeight;
-    const centerY = vh * 0.5;
-    const fadeZone = vh * 0.32;
-    words.forEach(w => {
-      const r = w.getBoundingClientRect();
-      const wY = r.top + r.height / 2;
-      const dist = Math.abs(wY - centerY);
-      const lit = dist < fadeZone;
-      const isAccent = w.classList.contains('accent-word');
-      if (lit) {
-        w.classList.add(isAccent ? 'accent-lit' : 'lit');
-        if (!isAccent) w.classList.remove('accent-lit');
-        else w.classList.remove('lit');
-      } else {
-        w.classList.remove('lit','accent-lit');
-      }
-    });
-  }
-  window.addEventListener('scroll', updateKinetic, {passive:true});
-  updateKinetic();
-
-  /* ── Spotlight hover on sector cards (mouse-following gradient) ── */
-  document.querySelectorAll('[data-spotlight]').forEach(card => {
-    card.addEventListener('mousemove', e => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    });
-  });
 
   /* ── GA4 event helper (no-ops when gtag is absent, e.g. blocked or local) ── */
   const track = (name, params) => {
