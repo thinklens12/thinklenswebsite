@@ -1,7 +1,7 @@
 # CLAUDE.md — Thinklens website
 
 Marketing site for **Thinklens Consulting LLP** (`https://www.thinklens.in`).
-Multi-page static site (18 URLs) + a custom 404. **Positioning:** a remote IT
+Multi-page static site (23 URLs) + a custom 404. **Positioning:** a remote IT
 consulting partner for staffing agencies, freelancers, HR partners, and businesses
 needing long-term, short-term, or overflow capacity on short notice. **Data & BI is
 the proven core specialty** (governance, ETL testing, BI, SAP/Workday, data quality);
@@ -20,8 +20,13 @@ Don't claim general-IT capabilities the business doesn't actually deliver. Live 
 - `/services/project-support/` — overflow / deadline / gap cover (on short notice)
 - `/services/support-maintenance/` — run-the-lights monitoring, fixes, enhancements, SLAs
 - `/services/training/` — remote hands-on BI/SQL/ETL/governance training
-- `/case-studies/` — 3 anonymized studies (Aerospace, Biomedical, CPG); outcomes
-  are intentionally qualitative — add real metrics only with owner sign-off
+- `/case-studies/` + 4 detail pages (aerospace, medical technology, CPG, pharma). All of it
+  renders from `src/data/case-studies.json`: cards, pages, meta, JSON-LD, sitemap. **This
+  repo is public: never write an end client's or contracting partner's name anywhere in it**,
+  including comments and commit messages. Facts come from the owner's project brief only — no
+  invented metrics or outcomes. Illustrations: `node scripts/gen-case-study-art.js` →
+  `images/case-studies/`; share images: `node scripts/gen-case-study-og.js` → `og/` (uses
+  local Chrome). Keep the art generic so it never hints at who a client is.
 - `/engagement-models/` — T&M, Fixed-Scope, MSA Sub-Contracting, B2B Freelance
 - `/resources/` — guides hub (top-of-funnel/AEO content) + 5 articles:
   `power-bi-vs-tableau-vs-spotfire`, `what-is-etl-testing`,
