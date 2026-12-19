@@ -116,19 +116,26 @@ package.json           npm run build
 
 ## Conventions
 
-- **One brand blue: `--accent #007AFF`** (Apple blue). `--accent-deep #006FE6` is used
-  ONLY as a fill behind white text (buttons), for WCAG AA contrast. Never reintroduce
-  other blues (e.g. `#3395ff`, `#66b3ff`) on solid text.
+- **One brand blue: `--accent #007AFF`** (Apple blue) — display type (24px+), icons, dots,
+  rules, focus rings. It is only 4.02:1 on white, so **never small text**. Small blue text
+  and fills behind white text use `--accent-deep #006BDE` (5.05:1 on white, 4.64:1 on
+  `--surface`); `--accent-hover #0059B8` darkens those fills on hover. Never reintroduce
+  other blues (e.g. `#3395ff`, `#3b7bff`) on solid text.
 - **Status colours** — the work is pass/fail, so validation state has its own pair:
   `--pass`/`--pass-soft` (green) and `--flag`/`--flag-soft` (amber). Use them ONLY for
   validation states and status badges, never for brand furniture. The blue stays the
   only brand colour.
-- **Dark only.** There is no light theme — the `data-theme` system, the boot script, and
-  the `#themeToggle` button were all removed. Dark lives on `:root` with
-  `color-scheme:dark`. **Theme via the tokens, never hardcoded rgba** — `--white` is the
-  strong-foreground token, `--on-accent` is text on the blue accent fill, `--bg-rgb`
-  powers the fade-to-bg gradient masks, `--grid-line`/`--overlay-soft` carry the subtle
-  surface tints. Meets **WCAG 2.1 AA** — small/label text uses `--g400` (not `--g500/600`).
+- **Light only** (white corporate theme, Dec 2026 repositioning — the site was previously
+  dark-only, and `Thinklens-Brand-Guidelines.docx` still describes that). No theme toggle.
+  Tokens live on `:root` with `color-scheme:light`: `--bg` white, `--surface #f5f5f7` for
+  alternating bands, `--ink` is the strong foreground (headings, logo ring + wordmark),
+  `--on-accent` is text on blue fills, `--bg-rgb` powers the fade-to-bg masks,
+  `--grid-line`/`--overlay-soft` carry subtle tints, `--err` is the AA error red.
+  **Theme via the tokens, never hardcoded colours.** Meets **WCAG 2.1 AA** — small/label
+  text uses `--g400` or darker (`--g500/600` are decorative only).
+- **Calm motion.** Scroll reveals, the hero line-globe, and small hover lifts only. The
+  custom cursor, film grain, magnetic/ripple buttons, and CTA shimmer were removed as
+  "excessive animation" per the owner's brief — don't reintroduce them.
 - **Three self-hosted faces** in `/fonts/` (latin variable, SIL OFL — see
   `fonts/LICENSE.md`), bound to type-role tokens. **Use the token, don't name a family:**
   - `--display` Plus Jakarta Sans — headings only. **Ships 700–800 ONLY.** Setting it
@@ -154,8 +161,7 @@ package.json           npm run build
 
 Nav scroll bg · page transitions (fade in/out via `.js-fade`/`.page-ready`/`.page-leaving`) ·
 scroll progress bar · mobile hamburger menu · sticky "Talk to us" CTA · count-ups ·
-scroll reveals (`.r`→`.vis`) · kinetic text · magnetic buttons (`[data-magnetic]`) ·
-ripple (`[data-ripple]`) · custom cursor (fine pointers only).
+scroll reveals (`.r`→`.vis`) · kinetic text.
 
 ## Integrations
 
@@ -165,7 +171,8 @@ ripple (`[data-ripple]`) · custom cursor (fine pointers only).
   "MSA / Partnership Enquiry — …" for MSA/Sub-Contracting enquiry types (inbox routing).
 - **Cal.com booking** → "Date & Time" field in the contact form (`#dtTrigger` reveals
   `#calForm`, lazy-loads inline `#cal-inline-form`). Link: `think-lens-consulting-kui4bb/30min`,
-  dark theme, `cal-brand:#007AFF`. The container hugs the iframe (dark bg, no white space).
+  light theme, `cal-brand:#006BDE` (the AA blue, since Cal renders white text on it).
+  The container hugs the iframe (no stray background around it).
 - **Google Analytics (GA4)** → gtag.js, measurement ID `G-0L4LLVDPN7`. Lives in
   `src/head-base.html` (so it ships on every multi-page emit) and `src/404-head.html`
   (so 404 landings are tracked too). Loaded `async`; in the head verbatim, not part
