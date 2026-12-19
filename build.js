@@ -46,7 +46,9 @@ function applyTpl(content, route) {
     .replace(/\{\{HOME\}\}/g, () => (isHome ? '' : '/'))
     .replace(/\{\{HOME_ROOT\}\}/g, () => (isHome ? '#' : '/'))
     .replace(/\{\{JOB_LIST\}\}/g, () => renderJobList(JOBS))
-    .replace(/\{\{JOB_OPTIONS\}\}/g, () => renderJobOptions(JOBS));
+    .replace(/\{\{JOB_OPTIONS\}\}/g, () => renderJobOptions(JOBS))
+    .replace(/\{\{CASE_CARDS\}\}/g, () => renderCaseCards(CASE_STUDIES, 'h2', true))
+    .replace(/\{\{CASE_STUDY\}\}/g, () => renderCaseStudy(CASE_STUDIES.find((c) => caseRoute(c) === route)));
 }
 
 // Read a partial by its path under src/partials/ (e.g. 'shared/nav').
@@ -165,6 +167,172 @@ function renderJobsJsonLd(jobs) {
     '<!-- ── Structured data (JSON-LD) — generated from src/data/jobs.json ── -->',
     '<script type="application/ld+json">',
     JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2),
+    '</script>',
+  ].join('\n');
+}
+
+/* ── Case studies ───────────────────────────────────────────────────────────
+   src/data/case-studies.json is the single source of truth: the cards, the
+   detail pages, their head tags and JSON-LD all render from it. Clients stay
+   anonymized — see the _README in that file before editing. */
+const CASE_STUDIES = JSON.parse(read('src', 'data', 'case-studies.json')).studies;
+const SITE = 'https://www.thinklens.in';
+const caseRoute = (c) => '/case-studies/' + c.slug + '/';
+const caseOg = (c) => SITE + '/og/case-studies-' + c.slug + '.png';
+
+const renderCaseStatus = (c) => c.status === 'ongoing'
+  ? '<span class="cs-status cs-status--ongoing">Ongoing</span>'
+  : '<span class="cs-status">Completed</span>';
+
+const renderTags = (tags) =>
+  '<ul class="cs-tags">' + tags.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul>';
+
+// `full` cards carry the summary and tags (landing page); the short form is
+// used for "related case studies". `h` keeps the heading level correct in both.
+function renderCaseCards(studies, h, full) {
+  return ['<div class="cs-grid' + (full ? '' : ' cs-grid--related') + '">'].concat(studies.map((c) => [
+    '  <article class="cs-card r">',
+    '    <img class="cs-card-art" src="/images/case-studies/' + c.art + '.svg" alt="' + esc(c.artAlt) + '" width="640" height="400" loading="lazy" decoding="async">',
+    '    <div class="cs-card-body">',
+    '      <p class="cs-card-industry">' + esc(c.industry) + '</p>',
+    '      <' + h + ' class="cs-card-h"><a href="' + caseRoute(c) + '">' + esc(c.title) + '</a></' + h + '>',
+    full ? '      <p class="cs-card-p">' + esc(c.summary) + '</p>' : '',
+    full ? '      ' + renderTags(c.cardTags) : '',
+    '      <p class="cs-card-meta"><span>' + esc(c.period) + '</span>' + renderCaseStatus(c) + '</p>',
+    full ? '      <span class="cs-card-go" aria-hidden="true">Read case study</span>' : '',
+    '    </div>',
+    '  </article>',
+  ].filter(Boolean).join('\n'))).concat(['</div>']).join('\n');
+}
+
+function renderCaseStudy(c) {
+  const ongoing = c.status === 'ongoing';
+  const row = (title, inner) => [
+    '    <div class="cs-row r">',
+    '      <h2 class="cs-row-h">' + title + '</h2>',
+    '      <div class="cs-row-body">', inner, '      </div>',
+    '    </div>',
+  ].join('\n');
+  const fact = (k, v) => '      <div><dt>' + k + '</dt><dd>' + v + '</dd></div>';
+  return [
+    '<!-- ══════════ CASE STUDY — INTRO ══════════ -->',
+    '<section class="page-top cs-top">',
+    '  <div class="wrap">',
+    '    <div class="cs-hero">',
+    '      <div>',
+    '        <nav class="cs-crumb r" aria-label="Breadcrumb"><a href="/case-studies/">Case studies</a><span aria-hidden="true">/</span><span>' + esc(c.industry) + '</span></nav>',
+    '        <h1 class="page-h1 r">' + esc(c.titleLead) + ' <span class="a">' + esc(c.titleAccent) + '</span></h1>',
+    '        <p class="page-deck r">' + esc(c.summary) + '</p>',
+    '      </div>',
+    '      <img class="cs-hero-art r" src="/images/case-studies/' + c.art + '.svg" alt="' + esc(c.artAlt) + '" width="640" height="400">',
+    '    </div>',
+    '    <dl class="cs-facts r">',
+    fact('Client', esc(c.client)),
+    fact('Role', esc(c.role)),
+    fact('Period', esc(c.period)),
+    fact('Status', renderCaseStatus(c)),
+    '    </dl>',
+    '  </div>',
+    '</section>',
+    '',
+    '<!-- ══════════ CASE STUDY — DETAIL ══════════ -->',
+    '<section class="page-section cs-detail">',
+    '  <div class="wrap">',
+    row('Business context', c.context.map((p) => '        <p>' + esc(p) + '</p>').join('\n')),
+    row(ongoing ? 'Current responsibilities' : 'Scope and delivery', [
+      '        <div class="cs-scope">',
+      c.scope.map((g) => '          <div><h3>' + esc(g.heading) + '</h3><ul>' +
+        g.items.map((i) => '<li>' + esc(i) + '</li>').join('') + '</ul></div>').join('\n'),
+      '        </div>',
+    ].join('\n')),
+    c.technologies.length ? row('Technology landscape', '        ' + renderTags(c.technologies)) : '',
+    row(ongoing ? 'Engagement objectives' : 'Business value', [
+      '        <div class="cs-value">',
+      c.value.map((v) => '          <div><h3>' + esc(v.heading) + '</h3><p>' + esc(v.text) + '</p></div>').join('\n'),
+      '        </div>',
+    ].join('\n')),
+    row('Capability areas', '        <ul class="cs-caps">' + c.capabilities.map((k) =>
+      '<li>' + (k.href ? '<a href="' + k.href + '">' + esc(k.label) + '</a>' : esc(k.label)) + '</li>').join('') + '</ul>'),
+    '    <p class="cs-note r">' + (ongoing
+      ? 'This engagement is being delivered personally by the founder of Thinklens, working through a consulting partner. The client\'s name is withheld.'
+      : 'This engagement was delivered personally by the founder of Thinklens, working through a consulting partner. The client\'s name is withheld.') + '</p>',
+    '  </div>',
+    '</section>',
+    '',
+    '<!-- ══════════ CASE STUDY — RELATED ══════════ -->',
+    '<section class="page-section alt">',
+    '  <div class="wrap">',
+    '    <h2 class="section-h2 r">Related case studies</h2>',
+    renderCaseCards(CASE_STUDIES.filter((o) => o !== c), 'h3', false),
+    '  </div>',
+    '</section>',
+  ].filter((l) => l !== null).join('\n');
+}
+
+function renderCaseMeta(c) {
+  const url = SITE + caseRoute(c);
+  const title = esc(c.seoTitle), desc = esc(c.seoDescription);
+  return [
+    '<title>' + title + ' | Thinklens</title>',
+    '<meta name="description" content="' + desc + '">',
+    '<meta name="author" content="Thinklens Consulting LLP">',
+    '<meta name="robots" content="index, follow, max-image-preview:large">',
+    '<link rel="canonical" href="' + url + '">',
+    '',
+    '<!-- ── Open Graph ── -->',
+    '<meta property="og:type" content="article">',
+    '<meta property="og:site_name" content="Thinklens">',
+    '<meta property="og:title" content="' + title + '">',
+    '<meta property="og:description" content="' + desc + '">',
+    '<meta property="og:url" content="' + url + '">',
+    '<meta property="og:image" content="' + caseOg(c) + '">',
+    '<meta property="og:image:type" content="image/png">',
+    '<meta property="og:image:width" content="1200">',
+    '<meta property="og:image:height" content="630">',
+    '<meta property="og:image:alt" content="' + esc('Thinklens case study: ' + c.title + '.') + '">',
+    '<meta property="og:locale" content="en_US">',
+    '',
+    '<!-- ── Twitter / X ── -->',
+    '<meta name="twitter:card" content="summary_large_image">',
+    '<meta name="twitter:title" content="' + title + '">',
+    '<meta name="twitter:description" content="' + desc + '">',
+    '<meta name="twitter:image" content="' + caseOg(c) + '">',
+    '<meta name="twitter:image:alt" content="' + esc('Thinklens case study: ' + c.title + '.') + '">',
+  ].join('\n');
+}
+
+// One study → its own page graph; no study → the /case-studies/ collection.
+function renderCaseJsonLd(c) {
+  const url = SITE + (c ? caseRoute(c) : '/case-studies/');
+  const org = { '@id': SITE + '/#organization' };
+  const crumbs = [['Home', SITE + '/'], ['Case Studies', SITE + '/case-studies/']]
+    .concat(c ? [[c.title, url]] : []);
+  const page = c ? {
+    '@type': 'Article', '@id': url + '#article',
+    headline: c.title, description: c.seoDescription, articleSection: c.industry,
+    about: c.capabilities.map((k) => k.label),
+    temporalCoverage: c.start + '/' + (c.end || '..'),
+    image: caseOg(c), author: org, publisher: org,
+    mainEntityOfPage: url, isPartOf: { '@id': SITE + '/case-studies/#page' }, inLanguage: 'en-US',
+  } : {
+    '@type': 'CollectionPage', '@id': url + '#page',
+    name: 'Thinklens Case Studies', url,
+    description: 'Four anonymized enterprise data engagements in aerospace, medical technology, consumer goods and pharmaceuticals, delivered by the founder of Thinklens.',
+    isPartOf: { '@id': SITE + '/#website' }, about: org, inLanguage: 'en-US',
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: CASE_STUDIES.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.title, url: SITE + caseRoute(s) })),
+    },
+  };
+  return [
+    '<!-- ── Structured data (JSON-LD) — generated from src/data/case-studies.json ── -->',
+    '<script type="application/ld+json">',
+    JSON.stringify({ '@context': 'https://schema.org', '@graph': [
+      page,
+      { '@type': 'Organization', '@id': org['@id'], name: 'Thinklens Consulting LLP', url: SITE + '/' },
+      { '@type': 'BreadcrumbList', '@id': url + '#breadcrumb',
+        itemListElement: crumbs.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
+    ] }, null, 2),
     '</script>',
   ].join('\n');
 }
@@ -370,7 +538,7 @@ const PAGES = [
   {
     route: '/case-studies/',
     metaFile: 'pages/case-studies/meta.html',
-    jsonldFile: 'pages/case-studies/jsonld.html',
+    jsonldFn: () => renderCaseJsonLd(null),
     partials: [
       'shared/body-open',
       'shared/nav',
@@ -378,7 +546,7 @@ const PAGES = [
       'shared/page-top-vis',
       'case-studies/body',
       'common/trust',
-      'common/cta',
+      'case-studies/cta',
       'common/contact',
       'shared/footer',
       'shared/sticky-cta',
@@ -388,6 +556,23 @@ const PAGES = [
       changefreq: 'monthly',
     },
   },
+  // One page per entry in src/data/case-studies.json.
+  ...CASE_STUDIES.map((c) => ({
+    route: caseRoute(c),
+    metaFn: () => renderCaseMeta(c),
+    jsonldFn: () => renderCaseJsonLd(c),
+    partials: [
+      'shared/body-open',
+      'shared/nav',
+      'shared/mobile-menu',
+      'case-studies/detail',
+      'case-studies/cta',
+      'common/contact',
+      'shared/footer',
+      'shared/sticky-cta',
+    ],
+    sitemap: { priority: '0.7', changefreq: 'monthly' },
+  })),
   {
     route: '/resources/',
     metaFile: 'pages/resources/meta.html',
@@ -516,7 +701,9 @@ const PAGES = [
 // String.replace pattern token like $$ or $&.
 function renderHead(page) {
   const base = read('src', 'head-base.html');
-  const meta = page.metaFile ? read('src', page.metaFile) : '';
+  const meta = page.metaFn ? page.metaFn()
+    : page.metaFile ? read('src', page.metaFile) : '';
+  // `metaFn` does the same for the meta tags (see the case study pages).
   // `jsonldFn` lets a page generate its structured data (see /careers/, which
   // builds JobPosting entries from src/data/jobs.json) instead of reading a file.
   const jsonld = page.jsonldFn ? page.jsonldFn()

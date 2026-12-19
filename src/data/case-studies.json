@@ -1,0 +1,329 @@
+{
+  "_README": [
+    "CASE STUDIES: edit this file, then run: node build.js",
+    "",
+    "Each entry renders its card on /case-studies/, its own page at",
+    "/case-studies/<slug>/, that page's title, description, share tags and",
+    "JSON-LD, its sitemap entry, and the 'related' cards on the other pages.",
+    "",
+    "CONFIDENTIAL: this repository is public. Never write an end client's or a",
+    "contracting partner's name here, not even in a note. Use `client`, the",
+    "anonymized description.",
+    "",
+    "FACTS ONLY: everything here comes from the owner's project brief. Don't add",
+    "metrics, savings, compliance results or tools that aren't in that brief.",
+    "",
+    "  status: 'completed' -> past tense, 'Scope and delivery' / 'Business value'",
+    "  status: 'ongoing'   -> present tense, 'Current responsibilities' /",
+    "                         'Engagement objectives'. These are aims, not results.",
+    "  technologies        -> leave empty if none are confirmed; the section hides.",
+    "  art                 -> images/case-studies/<art>.svg",
+    "                         (drawn by scripts/gen-case-study-art.js)",
+    "  og                  -> og/case-studies-<slug>.png",
+    "                         (drawn by scripts/gen-case-study-og.js)"
+  ],
+  "studies": [
+    {
+      "slug": "aerospace-bi-modernization",
+      "industry": "Aerospace & Aviation",
+      "client": "Global Aerospace Enterprise",
+      "title": "Moving legacy Spotfire reports to Tableau",
+      "titleLead": "Moving legacy Spotfire reports",
+      "titleAccent": "to Tableau.",
+      "role": "BI Consultant",
+      "period": "August 2024 – April 2025",
+      "start": "2024-08",
+      "end": "2025-04",
+      "status": "completed",
+      "art": "aerospace",
+      "artAlt": "Wireframe drawing of a jet engine fan",
+      "seoTitle": "Aerospace BI Modernization: Spotfire to Tableau",
+      "seoDescription": "How legacy TIBCO Spotfire reports and custom SQL were converted to validated Tableau dashboards on BigQuery for a global aerospace enterprise.",
+      "summary": "Legacy TIBCO Spotfire reports and custom SQL scripts converted to Tableau dashboards, with record counts, field values and business rules validated along the way.",
+      "context": [
+        "A global aerospace enterprise relied on legacy TIBCO Spotfire reports backed by custom SQL scripts. Business users had raised complaints about the existing reports, and the reporting needed to move to Tableau, with its data in Google Cloud.",
+        "The role sat between the business users who depended on those reports and the data engineers responsible for the tables underneath them."
+      ],
+      "scope": [
+        {
+          "heading": "Finding what was wrong",
+          "items": [
+            "Analyzed user complaints and traced root causes in the existing reports",
+            "Gathered requirements directly from business users"
+          ]
+        },
+        {
+          "heading": "Rebuilding in Tableau",
+          "items": [
+            "Converted legacy Spotfire reports and custom SQL scripts into Tableau dashboards",
+            "Replicated Spotfire marking, filters, action controls, buttons and conditional logic"
+          ]
+        },
+        {
+          "heading": "Checking the data",
+          "items": [
+            "Validated record counts, field values and business rules",
+            "Identified missing Google Cloud tables and columns, and worked with data engineers on them",
+            "Walked stakeholders through comparisons of the old and new reports"
+          ]
+        },
+        {
+          "heading": "Planning and release",
+          "items": [
+            "Managed pre-production deployments and testing",
+            "Supported Agile and PI planning and backlog grooming, tracked in Azure DevOps"
+          ]
+        }
+      ],
+      "technologies": ["TIBCO Spotfire", "Tableau", "BigQuery", "Google Cloud (GCP)", "SQL", "Azure DevOps"],
+      "cardTags": ["Spotfire", "Tableau", "BigQuery", "SQL"],
+      "value": [
+        {
+          "heading": "Familiar reports on a new platform",
+          "text": "The marking, filtering and button behavior people used in Spotfire was rebuilt in Tableau, so the new dashboards could work the way users already expected."
+        },
+        {
+          "heading": "Data checked against the original",
+          "text": "Counts, values and business rules were validated, and stakeholders saw the old and new reports compared."
+        },
+        {
+          "heading": "Reporting for leadership and supply chain",
+          "text": "The work supported executive reporting and visibility across the supply chain."
+        }
+      ],
+      "capabilities": [
+        { "label": "Business Intelligence & Analytics", "href": "/services/power-bi-tableau-spotfire/" },
+        { "label": "Report Testing & Data Validation", "href": "/services/etl-testing-report-qa/" }
+      ]
+    },
+    {
+      "slug": "medical-technology-data-reporting",
+      "industry": "Medical Technology",
+      "client": "Global Medical Technology Enterprise",
+      "title": "Specifying product data reporting across SAP and Salesforce",
+      "titleLead": "Product data reporting",
+      "titleAccent": "across SAP and Salesforce.",
+      "role": "Technical Business Analyst",
+      "period": "January 2026 – April 2026",
+      "start": "2026-01",
+      "end": "2026-04",
+      "status": "completed",
+      "art": "medtech",
+      "artAlt": "Wireframe drawing of a medical imaging scanner",
+      "seoTitle": "Medical Technology Data Reporting: SAP & Power BI",
+      "seoDescription": "Technical business analysis for a global medical technology enterprise: requirements turned into specifications, data models and Power BI definitions.",
+      "summary": "User requirements turned into functional specifications, data models and Power BI report definitions, drawing on SAP ECC6, SAP S/4HANA, SAP ECP and Salesforce.",
+      "context": [
+        "A global medical technology enterprise needed reporting that drew on SAP ECC6, SAP S/4HANA, SAP ECP and Salesforce. When several systems hold related records, a report is only as clear as the rule that decides which source counts.",
+        "The role was to turn what business users asked for into specifications precise enough to build from, and then to check the data behind them."
+      ],
+      "scope": [
+        {
+          "heading": "Requirements to specification",
+          "items": [
+            "Translated user requirements (URS) into detailed functional specifications (FRS)",
+            "Coordinated JAD sessions and stakeholder walkthroughs"
+          ]
+        },
+        {
+          "heading": "Data model and source rules",
+          "items": [
+            "Designed data models, identifying the key objects, tables, joins, filters and conditions",
+            "Defined source precedence rules across systems"
+          ]
+        },
+        {
+          "heading": "Report definition",
+          "items": [
+            "Defined SDS reporting rules: missing SDS over 12 months, SDS sent, and product extension opportunities",
+            "Defined Power BI report structures, KPIs, measures, filters, slicers and field mappings",
+            "Supported country-specific and language-specific reporting logic"
+          ]
+        },
+        {
+          "heading": "Validation",
+          "items": [
+            "Validated and reconciled data across systems",
+            "Ran validations in development, QA and production"
+          ]
+        }
+      ],
+      "technologies": ["SAP ECC6", "SAP S/4HANA", "SAP ECP", "Salesforce", "Power BI", "SQL", "DBeaver", "Eclipse"],
+      "cardTags": ["SAP S/4HANA", "Salesforce", "Power BI", "SQL"],
+      "value": [
+        {
+          "heading": "A written rule for every source",
+          "text": "Source precedence was defined up front, so reports could follow one stated rule when systems held related records."
+        },
+        {
+          "heading": "Specifications ready to build from",
+          "text": "Requirements were taken down to tables, joins, KPIs and field mappings, leaving less to interpretation during the build."
+        },
+        {
+          "heading": "Checks in each environment",
+          "text": "Data was reconciled across systems and validated in development, QA and production."
+        }
+      ],
+      "capabilities": [
+        { "label": "Technical Business Analysis", "href": "/services/data-governance-technical-ba/" },
+        { "label": "SAP Data Consulting", "href": "/services/sap-workday-data/" },
+        { "label": "Business Intelligence & Analytics", "href": "/services/power-bi-tableau-spotfire/" }
+      ]
+    },
+    {
+      "slug": "cpg-master-data-governance",
+      "industry": "Consumer Packaged Goods",
+      "client": "Global Consumer Goods Enterprise",
+      "title": "Governing material master data across SAP ECC and S/4HANA",
+      "titleLead": "Governing material master data",
+      "titleAccent": "across SAP.",
+      "role": "Data Governance Consultant",
+      "period": "August 2025 – June 2026",
+      "start": "2025-08",
+      "end": "2026-06",
+      "status": "completed",
+      "art": "cpg",
+      "artAlt": "Wireframe drawing of a carton, a pump dispenser and a jar",
+      "seoTitle": "CPG Master Data Governance Across SAP",
+      "seoDescription": "Material master data governance for a global consumer goods enterprise: stewardship, lineage and weekly data quality reviews across SAP ECC and S/4HANA.",
+      "summary": "Material Master stewardship, lineage documentation and weekly data quality reviews across SAP ECC and SAP S/4HANA, with root causes analyzed and remediation coordinated.",
+      "context": [
+        "At this global consumer goods enterprise, Material Master data spans SAP ECC and SAP S/4HANA and touches materials management, sales and distribution, finance and controlling, and production planning.",
+        "Data shared that widely needs named owners, agreed definitions and regular checks. The role covered that day-to-day governance, along with the data quality jobs and schedules that support it."
+      ],
+      "scope": [
+        {
+          "heading": "Stewardship and definitions",
+          "items": [
+            "Stewarded Material Master data across SAP ECC and SAP S/4HANA, working across SAP MM, SD, FICO and PP",
+            "Defined ownership, classifications and business definitions",
+            "Catalogued datasets with missing metadata"
+          ]
+        },
+        {
+          "heading": "Data quality reviews",
+          "items": [
+            "Conducted weekly data quality score reviews",
+            "Performed root cause analysis and coordinated remediation",
+            "Profiled and validated data in SQL and Excel"
+          ]
+        },
+        {
+          "heading": "Lineage and reporting",
+          "items": [
+            "Maintained lineage documentation from source to gold layers",
+            "Maintained tracking templates for governance KPIs",
+            "Used Power BI and Tableau for data quality monitoring dashboards"
+          ]
+        },
+        {
+          "heading": "Production operations",
+          "items": [
+            "Monitored Informatica IDMC data quality jobs and production operations",
+            "Configured and monitored Databricks job schedulers",
+            "Managed incident tracking in Azure DevOps"
+          ]
+        }
+      ],
+      "technologies": ["SAP ECC", "SAP S/4HANA", "Informatica IDMC", "Databricks", "SQL", "Excel", "Power BI", "Tableau", "Azure DevOps"],
+      "cardTags": ["SAP S/4HANA", "Informatica IDMC", "Databricks", "Power BI"],
+      "value": [
+        {
+          "heading": "Clear ownership",
+          "text": "Ownership, classifications and business definitions were set down, and datasets with missing metadata were catalogued."
+        },
+        {
+          "heading": "Issues followed to their cause",
+          "text": "Weekly score reviews were backed by root cause analysis and coordinated remediation."
+        },
+        {
+          "heading": "Quality that can be seen",
+          "text": "Lineage documentation, governance KPI tracking and monitoring dashboards kept data quality in view."
+        }
+      ],
+      "capabilities": [
+        { "label": "Data Governance & Master Data Management", "href": "/services/data-governance-technical-ba/" },
+        { "label": "Data Quality Management", "href": "/services/data-quality-cleanup/" },
+        { "label": "SAP Data Consulting", "href": "/services/sap-workday-data/" }
+      ]
+    },
+    {
+      "slug": "pharmaceutical-data-quality",
+      "industry": "Pharmaceuticals & Life Sciences",
+      "client": "Global Pharmaceutical Enterprise",
+      "title": "Data quality and governance in pharmaceuticals",
+      "titleLead": "Data quality and governance",
+      "titleAccent": "in pharmaceuticals.",
+      "role": "Data Quality & Data Governance Consultant",
+      "period": "December 2026 – Present",
+      "start": "2026-12",
+      "end": null,
+      "status": "ongoing",
+      "art": "pharma",
+      "artAlt": "Wireframe drawing of a capsule and two tablets",
+      "seoTitle": "Pharmaceutical Data Quality and Data Governance",
+      "seoDescription": "An ongoing engagement with a global pharmaceutical enterprise: data quality metrics, validation rules, root cause analysis and governance documentation.",
+      "summary": "An ongoing engagement defining data quality metrics, validation rules and governance documentation with data owners, stewards, IT, analytics and regulatory stakeholders.",
+      "context": [
+        "A global pharmaceutical enterprise is working on the quality and governance of its data, including regulatory data. Data issues here matter downstream, in business processes and in reporting.",
+        "The role works with business data owners, stewards, IT, analytics and regulatory stakeholders to turn business and regulatory requirements into data definitions and quality rules that can be measured."
+      ],
+      "scope": [
+        {
+          "heading": "Measuring data quality",
+          "items": [
+            "Defining data quality dimensions, metrics, KPIs and monitoring controls",
+            "Profiling data and carrying out quality assessments",
+            "Assessing the impact on downstream business processes and reporting"
+          ]
+        },
+        {
+          "heading": "Validation rules",
+          "items": [
+            "Designing, developing, testing and maintaining data validation rules",
+            "Translating business and regulatory requirements into data definitions and measurable quality rules"
+          ]
+        },
+        {
+          "heading": "Managing issues",
+          "items": [
+            "Managing data quality issues end to end, including root cause analysis",
+            "Supporting investigations into data flows and dependencies"
+          ]
+        },
+        {
+          "heading": "Governance",
+          "items": [
+            "Applying governance frameworks, standards, policies and SOPs",
+            "Maintaining governance documentation in an audit-ready state",
+            "Identifying governance gaps and process improvements"
+          ]
+        }
+      ],
+      "technologies": [],
+      "cardTags": ["Data Quality", "Data Profiling", "Data Governance", "Regulatory Data"],
+      "value": [
+        {
+          "heading": "Quality that can be measured",
+          "text": "Define dimensions, KPIs and controls so data quality can be tracked over time."
+        },
+        {
+          "heading": "Rules tied to requirements",
+          "text": "Connect each validation rule to the business or regulatory requirement behind it."
+        },
+        {
+          "heading": "More reliable data for AI",
+          "text": "Support AI initiatives by improving the reliability of the data they depend on."
+        }
+      ],
+      "capabilities": [
+        { "label": "Data Quality Management", "href": "/services/data-quality-cleanup/" },
+        { "label": "Data Governance", "href": "/services/data-governance-technical-ba/" },
+        { "label": "Data Profiling" },
+        { "label": "Root Cause Analysis" },
+        { "label": "Stakeholder Management" },
+        { "label": "Regulatory Data" }
+      ]
+    }
+  ]
+}

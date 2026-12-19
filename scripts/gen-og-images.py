@@ -35,7 +35,7 @@ PAGES = {
     'services-project-support': (['Project Support', '& Overflow.'], 'Senior remote hands to hit your deadline.'),
     'services-support-maintenance': (['Support &', 'Maintenance.'], 'Keep data, BI & IT systems running — remotely.'),
     'services-training': (['Training &', 'Enablement.'], 'Hands-on remote upskilling on BI, SQL & data.'),
-    'case-studies': (['Proof, not', 'promises.'], 'Aerospace · Biomedical · CPG — anonymized under NDA.'),
+    # case-studies*.png are drawn by scripts/gen-case-study-og.js
     'engagement-models': (['Engagement', 'Models.'], 'T&M · Fixed Scope · MSA Sub-Contracting · B2B Freelance.'),
     'resources': (['Resources.'], 'Guides on ETL testing, BI tools, Technical BA & governance.'),
     'resources-power-bi-vs-tableau-vs-spotfire': (['Tableau vs Power BI', 'vs Spotfire.'], 'An honest BI tool comparison — no universal winner.'),
