@@ -326,7 +326,7 @@ function renderCaseJsonLd(c) {
     '@type': 'Article', '@id': url + '#article',
     headline: c.title, description: c.seoDescription, articleSection: c.industry,
     about: c.capabilities.map((k) => k.label),
-    temporalCoverage: c.start + '/' + (c.end || '..'),
+    temporalCoverage: c.start === c.end ? c.start : c.start + '/' + (c.end || '..'),
     image: caseOg(c), author: org, publisher: org,
     mainEntityOfPage: url, isPartOf: { '@id': SITE + '/case-studies/#page' }, inLanguage: 'en-US',
   } : {

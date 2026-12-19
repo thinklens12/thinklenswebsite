@@ -121,6 +121,8 @@ package.json           npm run build
 
 ## Conventions
 
+- **The name is spelled "Thinklens"**, one capital, everywhere (owner's decision, Dec 2026), even
+  though some briefs write "ThinkLens".
 - **One brand blue: `--accent #007AFF`** (Apple blue). `--accent-deep #006FE6` is used
   ONLY as a fill behind white text (buttons), for WCAG AA contrast. Never reintroduce
   other blues (e.g. `#3395ff`, `#3b7bff`) on solid text.
