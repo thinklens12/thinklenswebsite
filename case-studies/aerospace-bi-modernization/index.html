@@ -1388,18 +1388,6 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
 }
 
 
-/* ═══════════ ANCHOR COMPARE (contrast effect: expensive alternative first) ═══════════ */
-.anchor-compare{display:grid;grid-template-columns:1.05fr 1fr;gap:20px;max-width:1100px;margin:0 auto}
-.ac-card{border-radius:16px;padding:34px 30px;border:1px solid var(--border);background:var(--card);box-shadow:var(--card-shadow)}
-.ac-label{font-family:var(--mono);font-size:.6rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--g400);margin-bottom:12px}
-.ac-price{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:700;letter-spacing:-.02em;line-height:1;margin-bottom:14px}
-.ac-per{font-family:var(--mono);font-size:.85rem;font-weight:400;color:var(--g400);letter-spacing:.02em}
-.ac-p{font-size:.92rem;color:var(--g400);line-height:1.75}
-.ac-anchor .ac-price{color:var(--g300)}
-.ac-ours{border-color:rgba(0,122,255,.45);position:relative;overflow:hidden}
-.ac-ours::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--accent),transparent 70%)}
-.ac-ours .ac-price{color:var(--accent)}
-@media(max-width:780px){.anchor-compare{grid-template-columns:1fr}}
 
 /* ═══════════ PAGE TRANSITIONS ═══════════ */
 /* .js-fade is added to <html> by a tiny head script, so no-JS users are never
