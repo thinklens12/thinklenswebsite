@@ -83,10 +83,9 @@ document.addEventListener('DOMContentLoaded', function() {
       try { url = new URL(href, location.href); } catch (_) { return; }
       if (url.origin !== location.origin) return;            // external
       if (url.pathname === location.pathname) return;        // same page (hash/no change)
-      e.preventDefault();
+      // Not prevented: the next page starts loading at once, and this one fades out meanwhile.
       document.body.classList.remove('page-ready');
       document.body.classList.add('page-leaving');
-      setTimeout(() => { location.href = url.href; }, 320);
     });
   }
 
@@ -164,22 +163,6 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }, {threshold:0, rootMargin:'0px 0px -60px 0px'});
   document.querySelectorAll('.r').forEach(el => revealObs.observe(el));
-
-  /* ── Staggered card reveal ── */
-  function staggerReveal(selector, delayStep) {
-    const cards = document.querySelectorAll(selector);
-    const obs = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          const idx = Array.from(cards).indexOf(e.target);
-          setTimeout(() => e.target.classList.add('vis'), idx * delayStep);
-          obs.unobserve(e.target);
-        }
-      });
-    }, {threshold:.1, rootMargin:'0px 0px -40px 0px'});
-    cards.forEach(c => obs.observe(c));
-  }
-  staggerReveal('.tbadge', 100);
 
   /* ── 3D: the homepage's hero mark and services stack, and the case study pictures ──
      All are pre-rendered frames (scripts/gen-home-3d.py, gen-industry-3d.py) drawn on a canvas,
@@ -456,7 +439,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Consumer mail providers — anything else is treated as a corporate domain.
     const FREE_MAIL = ['gmail.com','yahoo.com','outlook.com','hotmail.com','live.com','icloud.com','proton.me','protonmail.com','aol.com','mail.com','gmx.com','yandex.com','zoho.com','rediffmail.com'];
 
-    const say = (text, bad) => { msg.textContent = text; msg.classList.toggle('bad', !!bad); };
+    const say = (text, bad) => { msg.textContent = text; msg.classList.remove('ok'); msg.classList.toggle('bad', !!bad); };
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       cta.disabled = true; cta.textContent = 'Sending…'; say('');
@@ -474,6 +457,7 @@ document.addEventListener('DOMContentLoaded', function() {
         track('generate_lead', { enquiry_type: type, lead_type: lead });
         form.reset();
         say("Thank you. We've received your message and will be in touch.");
+        msg.classList.add('ok');
       } catch (err) {
         say('Something went wrong. Please email thinklensconsulting@gmail.com', true);
       }

@@ -85,7 +85,7 @@ src/
   styles.css           ALL css  (inlined into <style> on every page)
   main.js              ALL js   (inlined into <script> on every page)
   partials/shared/     used on every page: body-open, nav, mobile-menu, footer, sticky-cta
-                       + page-top-vis (animated sub-page hero backdrop — added to
+                       + page-top-vis (still line-network backdrop for sub-page heroes — added to
                        every sub-page's partials[] right before its body partial)
   partials/common/     reused by 2+ pages:   trust, cta, contact
   partials/home/       homepage-only:        hero, citable, sectors, services,
@@ -146,6 +146,10 @@ package.json           npm run build
   the subtle surface tints, `--err` is the error red. Meets **WCAG 2.1 AA** — small/label
   text uses `--g400` (not `--g500/600`).
 - **Calm motion.** Scroll reveals, small hover lifts, and the 3D objects (below).
+  `--ease-out` for anything arriving, opening or being pressed; `--ease` for hovers and colour.
+  Hover *movement* goes in the one mouse-only block in `styles.css` (a tap would leave it stuck),
+  and only things you can click may lift. Presses use `scale`, reveals `translate`, hovers
+  `transform`, so they never fight.
   Motion has to explain something or answer the visitor; nothing loops for decoration. The
   custom cursor, film grain, magnetic/ripple buttons, and CTA shimmer were removed as
   "excessive animation" per the owner's brief — don't reintroduce them.
@@ -164,7 +168,8 @@ package.json           npm run build
   are preloaded in the heads. **No Google Fonts** — don't add the `<link>` back.
 - Brand spec: `Thinklens-Brand-Guidelines.docx` (Plus Jakarta Sans display, Inter body).
   The mono is a utility face added on top of that spec, not a replacement for either.
-- `prefers-reduced-motion` is respected; keep new animations behind it.
+- `prefers-reduced-motion` is respected; keep new animations behind it. Fades and colour changes
+  stay on, movement lands at once (the global rule limits `transition-property`).
 - **Favicons are transparent** (alpha 0 background). The SVG is the source of truth; PNGs
   + `.ico` are rasterized from it. If you regenerate them, keep the background transparent
   — don't bake a white tile back in (iOS will mask the apple-touch icon to whatever
@@ -213,7 +218,8 @@ scroll reveals (`.r`→`.vis`) · 3D objects (`#heroMark`, `.cs-art`, `#serviceS
   Each row has a line icon (`.cn-ico`, inline SVG, every path has `pathLength="1"`) that draws
   itself in once and acts out its method on hover or focus. CSS only, off under reduced motion.
 - **Scroll reveal** (`.r` → `.vis`): `.r` is hidden only under `.js-fade`, so pages read normally
-  without JS. Don't add `opacity:0` to `.r` itself.
+  without JS. Don't add `opacity:0` to `.r` itself. A component that is also `.r` and has its own
+  `transition` must end that list with `var(--reveal)`, or it pops in instead of fading.
 - **Contact form** → Formspree `xdapybyb` (the form's `action`; `main.js` sends it in place).
   Four fields: `name`, `email`, `enquiry_type`, `message`. The submit handler also does **lead
   tagging**: adds `lead_type` (`corporate`/`free`, via the `FREE_MAIL` domain list) and
