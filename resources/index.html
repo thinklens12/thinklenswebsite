@@ -153,9 +153,8 @@
   --overlay-soft:rgba(255,255,255,.022);
   --card-shadow:0 4px 18px rgba(0,0,0,.38);
   --card-shadow-hover:0 14px 38px rgba(0,0,0,.5);
-  --ease:cubic-bezier(.25,.1,.25,1);
-  --spring:cubic-bezier(.34,1.4,.64,1);
-  --slow-spring:cubic-bezier(.16,1,.3,1);
+  --ease:cubic-bezier(.25,.1,.25,1);          /* hovers and colour changes */
+  --ease-out:cubic-bezier(.23,1,.32,1);       /* anything arriving, opening or being pressed */
 }
 
 :root{color-scheme:dark}
@@ -237,8 +236,11 @@ button{font-family:inherit}
 .nav-cta{
   font-size:.8rem;font-weight:600;color:var(--on-accent);
   background:var(--accent-deep);padding:10px 22px;border-radius:100px;
-  transition:background .2s var(--ease),box-shadow .2s var(--ease);
+  transition:background .2s var(--ease),box-shadow .2s var(--ease),scale .16s var(--ease-out);
 }
+/* Press: every button dips a little. `scale` is its own property, so it never fights a hover lift
+   or an entrance. Hover movement lives in one block near the end of this file. */
+:is(.btn,.nav-cta,.sticky-cta,.mm-cta,.job-apply,.job-empty-cta,.ap-cta,.ct-cta):active:not(:disabled){scale:.97}
 .nav-cta:hover{background:var(--accent);box-shadow:0 6px 24px var(--accent-glow)}
 
 /* ── Hamburger toggle (hidden on desktop) ── */
@@ -250,16 +252,18 @@ button{font-family:inherit}
 .nav-toggle span{
   position:absolute;left:11px;right:11px;height:2px;
   background:var(--ink);border-radius:2px;
-  transition:transform .35s var(--ease),opacity .2s var(--ease),top .35s var(--ease);
+  transition:transform .25s var(--ease-out),opacity .2s var(--ease);
 }
 .nav-toggle span:nth-child(1){top:15px}
 .nav-toggle span:nth-child(2){top:21px}
 .nav-toggle span:nth-child(3){top:27px}
-body.menu-open .nav-toggle span:nth-child(1){top:21px;transform:rotate(45deg)}
+body.menu-open .nav-toggle span:nth-child(1){transform:translateY(6px) rotate(45deg)}
 body.menu-open .nav-toggle span:nth-child(2){opacity:0}
-body.menu-open .nav-toggle span:nth-child(3){top:21px;transform:rotate(-45deg)}
+body.menu-open .nav-toggle span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 
-/* ── Mobile menu panel ── */
+/* ── Mobile menu panel ──
+   Opens in under .4s. On closing, the contents hold still until the panel has faded (the .2s
+   delay below), so it leaves as one piece. */
 #mobileMenu{
   position:fixed;inset:0;z-index:899;
   background:rgba(var(--bg-rgb),.97);
@@ -268,7 +272,7 @@ body.menu-open .nav-toggle span:nth-child(3){top:21px;transform:rotate(-45deg)}
   display:flex;flex-direction:column;justify-content:center;
   padding:96px 32px 40px;
   opacity:0;visibility:hidden;transform:translateY(-10px);
-  transition:opacity .4s var(--ease),transform .4s var(--ease),visibility .4s;
+  transition:opacity .2s var(--ease-out),transform .2s var(--ease-out),visibility .2s;
 }
 body.menu-open{overflow:hidden}
 body.menu-open #mobileMenu{opacity:1;visibility:visible;transform:none}
@@ -280,37 +284,39 @@ body.menu-open #mobileMenu{opacity:1;visibility:visible;transform:none}
   color:var(--g300);padding:16px 0;
   border-bottom:1px solid var(--border);
   opacity:0;transform:translateY(14px);
-  transition:color .25s,padding-left .25s var(--ease);
+  transition:opacity 0s .2s,transform 0s .2s,color .2s;
 }
 .mm-links a::after{
   content:'→';font-size:1.1rem;color:var(--accent);
-  opacity:0;transform:translateX(-8px);transition:opacity .25s,transform .25s var(--ease);
+  opacity:0;transform:translateX(-8px);transition:opacity .2s,transform .2s var(--ease-out);
 }
-.mm-links a:hover,.mm-links a:active{color:var(--ink);padding-left:10px}
-.mm-links a:hover::after{opacity:1;transform:none}
+.mm-links a:hover,.mm-links a:active{color:var(--ink)}
+.mm-links a:hover::after,.mm-links a:active::after{opacity:1;transform:none}
 body.menu-open .mm-links a{opacity:1;transform:none;
-  transition:opacity .5s var(--ease),transform .5s var(--ease),color .25s,padding-left .25s var(--ease)}
-body.menu-open .mm-links li:nth-child(1) a{transition-delay:.06s}
-body.menu-open .mm-links li:nth-child(2) a{transition-delay:.12s}
-body.menu-open .mm-links li:nth-child(3) a{transition-delay:.18s}
-body.menu-open .mm-links li:nth-child(4) a{transition-delay:.24s}
-body.menu-open .mm-links li:nth-child(5) a{transition-delay:.30s}
+  transition:opacity .22s var(--wait) var(--ease-out),transform .22s var(--wait) var(--ease-out),color .2s}
+.mm-links li{--wait:.135s}                              /* the sixth link, and any added later */
+.mm-links li:nth-child(1){--wait:.01s}
+.mm-links li:nth-child(2){--wait:.035s}
+.mm-links li:nth-child(3){--wait:.06s}
+.mm-links li:nth-child(4){--wait:.085s}
+.mm-links li:nth-child(5){--wait:.11s}
 .mm-cta{
   display:flex;align-items:center;justify-content:center;gap:10px;
   background:var(--accent-deep);color:#fff;
   font-size:1rem;font-weight:700;
   padding:18px 28px;border-radius:100px;
   opacity:0;transform:translateY(14px);
-  transition:opacity .5s var(--ease) .36s,transform .5s var(--ease) .36s,background .25s;
+  transition:opacity 0s .2s,transform 0s .2s,background .2s,scale .16s var(--ease-out);
 }
-body.menu-open .mm-cta{opacity:1;transform:none}
+body.menu-open .mm-cta{opacity:1;transform:none;
+  transition:opacity .22s .155s var(--ease-out),transform .22s .155s var(--ease-out),background .2s,scale .16s var(--ease-out)}
 .mm-cta:active{background:var(--accent)}
 .mm-meta{
   margin-top:28px;display:flex;flex-direction:column;gap:6px;
   font-size:.8rem;color:var(--g400);
-  opacity:0;transition:opacity .5s var(--ease) .42s;
+  opacity:0;transition:opacity 0s .2s;
 }
-body.menu-open .mm-meta{opacity:1}
+body.menu-open .mm-meta{opacity:1;transition:opacity .22s .17s var(--ease-out)}
 /* Touch-first surface: grow the hit area without changing the type size. */
 .mm-meta a{color:var(--g300);display:inline-block;padding:6px 0}
 
@@ -323,11 +329,11 @@ body.menu-open .mm-meta{opacity:1}
   padding:13px 20px;min-height:44px;border-radius:100px;
   box-shadow:0 10px 34px rgba(0,122,255,.42);
   opacity:0;visibility:hidden;transform:translateY(20px) scale(.92);
-  transition:opacity .4s var(--ease),transform .45s var(--spring),visibility .4s,background .25s;
+  transition:opacity .4s var(--ease),transform .4s var(--ease-out),visibility .4s,background .25s,scale .16s var(--ease-out);
   will-change:transform,opacity;
 }
 .sticky-cta.show{opacity:1;visibility:visible;transform:none}
-.sticky-cta:hover{background:var(--accent);transform:translateY(-3px)}
+.sticky-cta:hover{background:var(--accent)}
 .sticky-cta svg{width:18px;height:18px;stroke:#fff;stroke-width:2;fill:none;flex-shrink:0}
 body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px) scale(.92)}
 @media(max-width:480px){
@@ -380,45 +386,43 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
 }
 .hero-brand{
   font-size:1.02rem;font-weight:600;line-height:1.5;color:var(--ink);margin-bottom:26px;
-  opacity:0;animation:fadeUp .8s .2s var(--ease) forwards;
+  opacity:0;animation:fadeUp .8s .2s var(--ease-out) forwards;
 }
 .hero-h1{
   font-family:var(--display);
   font-size:clamp(2.6rem,6.2vw,5.5rem);
   font-weight:800;line-height:1;letter-spacing:-.04em;
   color:var(--ink);max-width:800px;
-  opacity:0;animation:fadeUp .9s .35s var(--ease) forwards;
+  opacity:0;animation:fadeUp .9s .35s var(--ease-out) forwards;
 }
 .hero-h1 .accent{color:var(--accent)}
 .hero-tag{
   margin-top:28px;font-size:1.2rem;font-style:italic;line-height:1.5;color:var(--ink);
-  opacity:0;animation:fadeUp .9s .45s var(--ease) forwards;
+  opacity:0;animation:fadeUp .9s .45s var(--ease-out) forwards;
 }
 .hero-sub{
   margin-top:14px;font-size:1.1rem;font-weight:400;
   line-height:1.75;color:var(--g200);max-width:560px;
-  opacity:0;animation:fadeUp .9s .5s var(--ease) forwards;
+  opacity:0;animation:fadeUp .9s .5s var(--ease-out) forwards;
 }
 .hero-actions{
   margin-top:36px;display:flex;gap:14px;flex-wrap:wrap;
-  opacity:0;animation:fadeUp .9s .65s var(--ease) forwards;
+  opacity:0;animation:fadeUp .9s .65s var(--ease-out) forwards;
 }
 .btn{
   position:relative;overflow:hidden;
   display:inline-flex;align-items:center;gap:10px;
   font-size:.9rem;font-weight:600;
   padding:15px 28px;border-radius:100px;border:none;cursor:pointer;
-  transition:transform .15s var(--slow-spring),background .25s,color .25s,border-color .25s,box-shadow .3s;
+  transition:transform .15s var(--ease-out),scale .16s var(--ease-out),background .25s,color .25s,border-color .25s,box-shadow .3s;
 }
 .btn .arrow{
   width:14px;height:14px;transition:transform .3s var(--ease);
 }
-.btn:hover .arrow{transform:translate(3px,-3px)}
 .btn-primary{background:var(--ink);color:var(--bg);font-weight:700}
-.btn-primary:hover{background:var(--g100);transform:translateY(-2px);box-shadow:0 12px 28px rgba(255,255,255,.12)}
+.btn-primary:hover{background:var(--g100);box-shadow:0 12px 28px rgba(255,255,255,.12)}
 .btn-outline{background:transparent;color:var(--g200);border:1px solid var(--border)}
-.btn-outline:hover{border-color:var(--g400);color:var(--ink);transform:translateY(-2px)}
-/* Press feedback: the chip scales (below) and the solid CTA's shadow dips. */
+.btn-outline:hover{border-color:var(--g400);color:var(--ink)}
 .btn-primary:active{box-shadow:0 6px 16px rgba(255,255,255,.1)}
 /* Button-in-button: the trailing arrow rides in its own circular chip, flush
    with the right inner padding, and carries the hover motion so the glyph never
@@ -427,24 +431,18 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
 .btn-chip{
   display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
   width:30px;height:30px;margin-left:2px;border-radius:50%;
-  transition:transform .2s var(--slow-spring),background .25s var(--ease);
+  transition:transform .2s var(--ease-out),background .25s var(--ease);
 }
 .btn-chip .arrow{width:13px;height:13px}
 .btn-primary .btn-chip{background:rgba(10,10,11,.09)}
 .btn-outline .btn-chip{background:rgba(255,255,255,.09)}
-.btn-chip-host:hover .btn-chip{transform:translate(2px,-2px) scale(1.08)}
-.btn-chip-host:hover .btn-chip .arrow{transform:none} /* motion lives on the chip */
 .btn-chip-host:active .btn-chip{transform:scale(.94)}
-@media(prefers-reduced-motion:reduce){
-  .btn-chip{transition:none}
-  .btn-chip-host:hover .btn-chip{transform:none}
-}
 
 /* Facts under the hero */
 .hero-facts{
   position:relative;z-index:2;width:100%;max-width:1120px;margin:0 auto;padding:0 40px 40px;
   display:grid;grid-template-columns:repeat(4,1fr);gap:32px;
-  opacity:0;animation:fadeUp .9s .8s var(--ease) forwards;
+  opacity:0;animation:fadeUp .9s .8s var(--ease-out) forwards;
 }
 .hero-facts div{border-top:1px solid var(--border-hi);padding-top:18px}
 .hero-facts dt{font-weight:600;font-size:1.02rem;color:var(--ink);margin-bottom:6px}
@@ -458,7 +456,6 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
 .hm-head .section-h2{margin-bottom:0}
 .hm-deck{font-size:1.02rem;line-height:1.7;color:var(--g300);max-width:46ch}
 .hm-link{display:inline-flex;margin-top:48px}
-.r.hm-link{transition:opacity .7s var(--ease),transform .7s var(--ease),gap .25s}
 .hm-mail{margin-top:16px;font-size:1rem;line-height:1.7;color:var(--g300)}
 .hm-mail a,.exp-foot-mail a{color:var(--accent2);font-weight:600;text-decoration:underline;text-underline-offset:3px;transition:color .2s}
 .hm-mail a:hover,.exp-foot-mail a:hover{color:var(--ink)}
@@ -623,17 +620,16 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   font-size:.9rem;font-weight:600;color:var(--accent);
   display:inline-flex;align-items:center;gap:8px;min-height:32px;
   border-bottom:1px solid var(--accent);padding-bottom:3px;
-  transition:gap .25s,opacity .2s;
+  transition:opacity .2s;
 }
-.trust-link:hover{opacity:.8;gap:14px}
+.trust-link svg{transition:transform .2s var(--ease-out)}
+.trust-link:hover{opacity:.8}
 .trust-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .tbadge{
   background:var(--card);border-radius:16px;padding:28px;
   border:1px solid var(--border);position:relative;overflow:hidden;
-  opacity:0;transform:scale(.96);
-  transition:opacity .5s var(--ease),transform .5s var(--ease),border-color .25s,background .25s;
 }
-.tbadge.vis{opacity:1;transform:scale(1)}
+.tbadge.r{transition:border-color .25s,background .25s,var(--reveal)}
 .tbadge:hover{border-color:var(--border-hi);background:var(--card-hi)}
 .tbadge::after{
   content:'';position:absolute;top:0;right:0;width:80px;height:80px;
@@ -702,10 +698,10 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
 .cn-head h3{
   display:flex;align-items:center;gap:18px;
   font-family:var(--display);font-size:clamp(1.45rem,2.5vw,2.05rem);font-weight:700;line-height:1.2;letter-spacing:-.03em;
-  transition:color .2s var(--ease),transform .35s var(--slow-spring);
+  transition:color .2s var(--ease),transform .35s var(--ease-out);
 }
 .cn-sub{font-size:1.02rem;line-height:1.5;color:var(--g300)}
-.cn-plus,.cn-arrow{width:26px;height:26px;color:var(--g300);transition:transform .35s var(--slow-spring),color .2s var(--ease)}
+.cn-plus,.cn-arrow{width:26px;height:26px;color:var(--g300);transition:transform .35s var(--ease-out),color .2s var(--ease)}
 .cn-plus{position:relative}
 .cn-plus::before,.cn-plus::after{content:'';position:absolute;left:3px;right:3px;top:12px;height:2px;border-radius:2px;background:currentColor}
 .cn-plus::after{transform:rotate(90deg)}
@@ -754,7 +750,7 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
 /* Same expand as the FAQ. The 4px either side leaves room for the fields' focus ring. */
 .cn-row::details-content{
   height:0;overflow:hidden;margin:0 -4px;padding:0 4px;
-  transition:height .4s var(--slow-spring),content-visibility .4s allow-discrete;
+  transition:height .35s var(--ease-out),content-visibility .35s allow-discrete;
   content-visibility:hidden;
 }
 .cn-row[open]::details-content{height:auto;content-visibility:visible}
@@ -785,11 +781,20 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
 .cn-send .btn:disabled{opacity:.6;cursor:default;transform:none;box-shadow:none}
 .cn-msg{font-size:.95rem;line-height:1.5;color:var(--g200)}
 .cn-msg.bad{color:var(--err)}
+.cn-msg:is(.ok,.bad){animation:cnSay .3s var(--ease-out)}
+.cn-msg.ok::before{                                    /* a tick that draws itself, left to right */
+  content:'';display:inline-block;width:20px;height:20px;margin-right:9px;vertical-align:-4px;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%234da2ff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='m3.5 10.5 4.3 4.3 8.7-9.3'/></svg>");
+  animation:cnTick .4s .15s var(--ease-out) backwards;
+}
+@keyframes cnSay{from{opacity:0;transform:translateY(6px)}}
+@keyframes cnTick{from{clip-path:inset(0 100% 0 0)}}
 
 /* Cal.com calendar: full width, so the month and the times sit side by side */
 .cn-cal{grid-column:1/-1;position:relative;min-height:480px;border-radius:16px;overflow:hidden;background:#111113}
 .cn-cal.ready{min-height:0}
-.cn-cal iframe{display:block;width:100% !important;border:0;background:transparent}
+.cn-cal iframe{display:block;width:100% !important;border:0;background:transparent;opacity:0;transition:opacity .3s var(--ease-out)}
+.cn-cal.ready iframe{opacity:1}
 .cn-cal-wait{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font-size:.98rem}
 .cn-cal.ready .cn-cal-wait{display:none}
 .cn-cal-wait a{color:var(--accent2);text-decoration:underline;text-underline-offset:4px}
@@ -817,7 +822,7 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   .cn-reach{grid-template-columns:1fr;gap:18px}
 }
 @media(prefers-reduced-motion:reduce){
-  .cn-head h3,.cn-plus,.cn-arrow,.cn-ico path,.cn-row::details-content{transition:none}
+  .cn-row::details-content{transition:none}
   .cn-head:hover :is(h3,.cn-arrow){transform:none}
 }
 
@@ -841,11 +846,11 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
 }
 .foot-col a{
   font-size:.85rem;font-weight:500;color:var(--g300);
-  transition:color .2s,padding-left .2s;width:fit-content;
+  transition:color .2s,transform .2s var(--ease-out);width:fit-content;
   /* Hit area, not type size: these stack tightly in the footer. */
   display:block;padding:5px 0;
 }
-.foot-col a:hover{color:var(--ink);padding-left:4px}
+.foot-col a:hover{color:var(--ink)}
 .foot-bottom{
   display:flex;align-items:center;gap:32px;
   padding-top:32px;border-top:1px solid var(--border);
@@ -857,12 +862,12 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   display:grid;place-items:center;
   background:var(--card);border:1px solid var(--border);
   color:var(--g400);
-  transition:background .25s,border-color .25s,color .25s,transform .25s var(--spring);
+  transition:background .25s,border-color .25s,color .25s,transform .2s var(--ease-out);
 }
 .foot-social a svg{width:16px;height:16px;fill:currentColor;display:block}
 .foot-social a:hover{
   background:var(--accent);border-color:var(--accent);color:#fff;
-  transform:translateY(-2px);box-shadow:0 8px 20px var(--accent-glow);
+  box-shadow:0 8px 20px var(--accent-glow);
 }
 .foot-mail{font-size:.85rem;font-weight:500;color:var(--g300);padding:12px 0;transition:color .2s}
 .foot-mail:hover{color:var(--ink)}
@@ -874,9 +879,19 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 /* Hidden only when JS is there to reveal it. :where() keeps the rule's weight unchanged. */
-:where(.js-fade) .r{opacity:0;transform:translateY(20px)}
-.r{transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.r.vis{opacity:1;transform:none}
+:where(.js-fade) .r{opacity:0;translate:0 20px}
+.r.vis{opacity:1;translate:none}
+/* A component with its own `transition` must end the list with var(--reveal), or its fade is lost.
+   `translate` is separate from `transform`, so an entrance and a hover never fight. */
+.r{
+  --wait:0s;--reveal:opacity .6s var(--wait) var(--ease-out),translate .6s var(--wait) var(--ease-out);
+  transition:var(--reveal);
+}
+@media(min-width:781px){                               /* cards in a grid arrive 60ms apart */
+  :is(.exp-grid,.res-grid,.cs-grid,.trust-grid) > .r:nth-child(4n+2){--wait:.06s}
+  :is(.exp-grid,.res-grid,.cs-grid,.trust-grid) > .r:nth-child(4n+3){--wait:.12s}
+  :is(.exp-grid,.res-grid,.cs-grid,.trust-grid) > .r:nth-child(4n+4){--wait:.18s}
+}
 
 /* ═══════════ RESPONSIVE ═══════════ */
 @media(max-width:900px){
@@ -907,14 +922,29 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   will-change:transform;
 }
 
-/* Reduced motion */
+/* Hover movement: only for a real pointer (after a tap it would stay stuck), and never under
+   reduced motion. Colour changes stay with each component. */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  :is(.btn-primary,.btn-outline,.foot-social a):hover{transform:translateY(-2px)}
+  :is(.sticky-cta.show,.res-card):hover{transform:translateY(-3px)}
+  :is(.job-apply,.job-empty-cta,.ap-cta,.ct-cta):hover:not(:disabled){transform:translateY(-1px)}
+  .btn:not(.btn-chip-host):hover .arrow{transform:translate(3px,-3px)}
+  .btn-chip-host:hover:not(:active) .btn-chip{transform:translate(2px,-2px) scale(1.08)}
+  .trust-link:hover svg,.foot-col a:hover,.cs-card:hover .cs-card-go::after{transform:translateX(4px)}
+}
+
+/* Reduced motion: things still fade and change colour, but nothing travels, grows or waits its
+   turn. Limiting the property list makes every movement land at once. */
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{
     animation-duration:.01ms !important;
+    animation-delay:0s !important;
     animation-iteration-count:1 !important;
-    transition-duration:.01ms !important;
+    transition-property:opacity,color,background-color,border-color,box-shadow,fill,stroke,visibility !important;
+    transition-delay:0s !important;
     scroll-behavior:auto !important;
   }
+  .mm-links a,.mm-cta,.mm-meta{opacity:1;transform:none}   /* the menu fades as one */
 }
 
 /* ═══════════ FAQ ═══════════ */
@@ -955,7 +985,7 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
    answer as a fallback for engines that don't yet animate height. */
 .faq-item::details-content{
   height:0;overflow:hidden;
-  transition:height .35s var(--ease),content-visibility .35s allow-discrete;
+  transition:height .35s var(--ease-out),content-visibility .35s allow-discrete;
   content-visibility:hidden;
 }
 .faq-item[open]::details-content{height:auto;content-visibility:visible}
@@ -963,12 +993,11 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   padding:0 28px 24px;
   font-size:.96rem;line-height:1.75;color:var(--g300);
 }
-.faq-item[open] .faq-a{animation:faqReveal .4s var(--ease) .04s both}
+.faq-item[open] .faq-a{animation:faqReveal .35s var(--ease-out) both}
 @keyframes faqReveal{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .faq-a p{margin:0}
 .faq-a b{color:var(--g100);font-weight:600}
 @media(prefers-reduced-motion:reduce){
-  .faq-q::after,.faq-item{transition:none}
   .faq-item::details-content{transition:none}
   .faq-item[open] .faq-a{animation:none}
 }
@@ -1022,9 +1051,9 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   display:flex;flex-direction:column;gap:12px;
   padding:28px;border:1px solid var(--border);border-radius:16px;
   background:var(--card);text-decoration:none;
-  transition:border-color .25s,transform .25s var(--ease),background .25s;
+  transition:border-color .25s,transform .2s var(--ease-out),background .25s,var(--reveal);
 }
-.res-card:hover{border-color:var(--accent);transform:translateY(-3px);background:var(--card-hi)}
+.res-card:hover{border-color:var(--accent);background:var(--card-hi)}
 .res-card-tag{
   font-family:var(--mono);
   font-size:.63rem;font-weight:500;letter-spacing:.09em;text-transform:uppercase;
@@ -1093,9 +1122,6 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
 }
 .page-vis svg{width:100%;height:100%;display:block}
 .page-top{z-index:1}
-@media(prefers-reduced-motion:reduce){
-  .page-vis{display:none}
-}
 
 /* ═══════════ VECTOR NETWORK (hero + page-top backdrops) ═══════════
    Theme-driven so the constellation reads on BOTH canvases. Colors come
@@ -1105,7 +1131,6 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
 .vec-line{stroke:var(--accent);stroke-width:1.25;fill:none}
 .vec-node{fill:var(--accent)}
 .vec-node--soft{fill:var(--accent3)}
-.vec-packet{fill:var(--accent);filter:drop-shadow(0 0 5px var(--accent-glow))}
 .vec-mesh{fill:var(--accent);opacity:.045}
 .page-net{opacity:1}
 
@@ -1142,7 +1167,7 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   /* Double-bezel: outer border + inner hairline (concentric edges) + a top
      highlight for the machined-hardware read, over a soft tinted ambient. */
   box-shadow:inset 0 1px 0 rgba(255,255,255,.05), inset 0 0 0 1px rgba(255,255,255,.02), 0 6px 20px rgba(0,0,0,.22);
-  transition:border-color .25s var(--ease),background .25s var(--ease),transform .25s var(--ease),box-shadow .3s var(--ease);
+  transition:border-color .25s var(--ease),var(--reveal);
 }
 /* Top-edge accent line that brightens on hover (Wibify service-card-accent) */
 .exp-card::before{
@@ -1151,12 +1176,7 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   opacity:.45;transition:opacity .25s var(--ease);
 }
 .exp-card:hover::before{opacity:1}
-.exp-card:hover{
-  border-color:var(--border-hi);
-  background:var(--card-hi);
-  transform:translateY(-3px);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.07), inset 0 0 0 1px rgba(255,255,255,.03), 0 16px 36px rgba(0,0,0,.32);
-}
+.exp-card:hover{border-color:var(--border-hi)}         /* not a link, so it brightens but never lifts */
 .exp-card-eyebrow{
   font-family:var(--mono);
   font-size:.66rem;font-weight:500;letter-spacing:.14em;
@@ -1178,10 +1198,6 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
 }
 .exp-foot p{margin:0}
 .exp-foot p + p{margin-top:12px}
-@media(prefers-reduced-motion:reduce){
-  .exp-card{transition:none}
-  .exp-card:hover{transform:none}
-}
 @media(max-width:780px){
   #about-expertise{padding:60px 0}
   .exp-grid{grid-template-columns:1fr;gap:16px}
@@ -1205,9 +1221,9 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
 /* ═══════════ PAGE TRANSITIONS ═══════════ */
 /* .js-fade is added to <html> by a tiny head script, so no-JS users are never
    left with a hidden page. Body fades in on load and out on internal nav. */
-.js-fade body{opacity:0;transition:opacity .5s var(--ease)}
+.js-fade body{opacity:0;transition:opacity .2s var(--ease-out)}
 .js-fade body.page-ready{opacity:1}
-.js-fade body.page-leaving{opacity:0;transition:opacity .32s var(--ease)}
+.js-fade body.page-leaving{opacity:0;transition:opacity .12s var(--ease-out)}
 @media(prefers-reduced-motion:reduce){
   .js-fade body{opacity:1 !important}
 }
@@ -1218,13 +1234,9 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
 .nav-logo svg > g{fill:var(--ink)}
 .nav-logo svg > path[stroke="#ffffff"]{stroke:var(--ink)}
 
-@media (prefers-reduced-motion:reduce){
-  html,body,#nav,.nav-cta,.btn,.exp-card,.res-card,.tbadge,.faq-item{transition:none}
-}
-
 /* Soft elevation (Apple/Linear): cards are shadow-led */
 .exp-card,.res-card,.tbadge,.article-cta{box-shadow:var(--card-shadow)}
-.exp-card:hover,.res-card:hover,.tbadge:hover{box-shadow:var(--card-shadow-hover)}
+.res-card:hover{box-shadow:var(--card-shadow-hover)}
 .faq-item{box-shadow:var(--card-shadow)}
 .faq-item[open]{box-shadow:var(--card-shadow-hover)}
 
@@ -1325,11 +1337,11 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   color:#fff;background:var(--ct-blue-chip);border:1px solid var(--ct-blue-chip);
   border-radius:12px;padding:14px 30px;cursor:pointer;
   box-shadow:0 10px 26px -12px rgba(0,122,255,.8);
-  transition:transform .18s var(--ease),box-shadow .2s,background .2s,opacity .2s;
+  transition:transform .18s var(--ease-out),scale .16s var(--ease-out),box-shadow .2s,background .2s,opacity .2s;
 }
 .ct-cta:hover{
   background:var(--accent);border-color:var(--accent);
-  transform:translateY(-1px);box-shadow:0 14px 30px -12px rgba(0,122,255,.9);
+  box-shadow:0 14px 30px -12px rgba(0,122,255,.9);
 }
 .ct-cta:disabled{opacity:.6;cursor:default;transform:none}
 .ct-cta.ct-cta-ok{background:#1f9d55;border-color:#1f9d55;box-shadow:none}
@@ -1342,10 +1354,6 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   .ct-form{padding:28px 22px 26px}
   .ct-grid{grid-template-columns:1fr;gap:20px}
 }
-@media (prefers-reduced-motion:reduce){
-  .ct-cta{transition:none}
-  .ct-cta:hover{transform:none}
-}
 
 /* ═══════════ CASE STUDIES — cards + detail pages ═══════════ */
 .cs-list{padding-top:24px}
@@ -1353,7 +1361,7 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
 .cs-card{
   position:relative;display:flex;flex-direction:column;overflow:hidden;
   background:var(--card);border:1px solid var(--border);border-radius:16px;
-  transition:opacity .7s var(--ease),transform .7s var(--ease),border-color .25s var(--ease);
+  transition:border-color .25s var(--ease),var(--reveal);
 }
 .cs-card:hover{border-color:rgba(0,122,255,.5)}
 /* The picture. Pointing at the card sweeps its wireframe into a solid object: real to the left of
@@ -1389,7 +1397,6 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
 }
 .cs-card-go{margin-top:16px;padding-top:18px;border-top:1px solid var(--border);font-size:.92rem;font-weight:600;color:var(--ink)}
 .cs-card-go::after{content:'→';display:inline-block;margin-left:8px;color:var(--accent2);transition:transform .25s var(--ease)}
-.cs-card:hover .cs-card-go::after{transform:translateX(4px)}
 
 .cs-tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
 .cs-tags li{
@@ -1455,7 +1462,6 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   .cs-value > div{grid-template-columns:1fr;gap:6px}
   .cs-card-body{padding:22px}
 }
-@media(prefers-reduced-motion:reduce){.cs-card,.cs-card-go::after{transition:none}}
 
 /* ═══════════ CAREERS — job list + application form ═══════════ */
 /* `hidden` must beat the author `display` on .ap-drop / .ap-file below —
@@ -1465,7 +1471,7 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
 .job{
   background:var(--card);border:1px solid var(--border);border-radius:16px;
   box-shadow:var(--card-shadow);overflow:hidden;
-  transition:border-color .3s var(--ease),box-shadow .3s var(--ease);
+  transition:border-color .3s var(--ease),box-shadow .3s var(--ease),var(--reveal);
 }
 .job:hover{border-color:rgba(0,122,255,.35);box-shadow:var(--card-shadow-hover)}
 .job[open]{border-color:rgba(0,122,255,.35)}
@@ -1498,11 +1504,11 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
 .job-body{padding:0 26px 26px;border-top:1px solid var(--border)}
 .job::details-content{
   height:0;overflow:hidden;
-  transition:height .35s var(--ease),content-visibility .35s allow-discrete;
+  transition:height .35s var(--ease-out),content-visibility .35s allow-discrete;
   content-visibility:hidden;
 }
 .job[open]::details-content{height:auto;content-visibility:visible}
-.job[open] .job-body{animation:faqReveal .4s var(--ease) .04s both}
+.job[open] .job-body{animation:faqReveal .35s var(--ease-out) both}
 .job-summary{font-size:1rem;line-height:1.7;color:var(--g300);margin:22px 0 26px;max-width:70ch}
 .job-cols{display:grid;grid-template-columns:1fr 1fr;gap:32px}
 .job-h4{
@@ -1519,9 +1525,9 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   margin-top:28px;font-family:var(--body);font-weight:600;font-size:.94rem;
   color:#fff;background:var(--accent-deep);border:1px solid var(--accent-deep);
   border-radius:11px;padding:13px 26px;cursor:pointer;
-  transition:background .2s,transform .18s var(--ease);
+  transition:background .2s,transform .18s var(--ease-out),scale .16s var(--ease-out);
 }
-.job-apply:hover{background:var(--accent);transform:translateY(-1px)}
+.job-apply:hover{background:var(--accent)}
 
 /* Empty state */
 .job-empty{
@@ -1533,9 +1539,9 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
 .job-empty-cta{
   display:inline-block;font-family:var(--body);font-weight:600;font-size:.94rem;
   color:#fff;background:var(--accent-deep);border-radius:11px;padding:13px 28px;
-  transition:background .2s,transform .18s var(--ease);
+  transition:background .2s,transform .18s var(--ease-out),scale .16s var(--ease-out);
 }
-.job-empty-cta:hover{background:var(--accent);transform:translateY(-1px)}
+.job-empty-cta:hover{background:var(--accent)}
 
 /* ── Application form ── */
 .ap-wrap{max-width:900px}
@@ -1615,9 +1621,9 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   color:#fff;background:var(--accent-deep);border:1px solid var(--accent-deep);
   border-radius:12px;padding:15px 34px;cursor:pointer;
   box-shadow:0 10px 26px -12px rgba(0,122,255,.8);
-  transition:transform .18s var(--ease),box-shadow .2s,background .2s,opacity .2s;
+  transition:transform .18s var(--ease-out),scale .16s var(--ease-out),box-shadow .2s,background .2s,opacity .2s;
 }
-.ap-cta:hover{background:var(--accent);transform:translateY(-1px);box-shadow:0 14px 30px -12px rgba(0,122,255,.9)}
+.ap-cta:hover{background:var(--accent);box-shadow:0 14px 30px -12px rgba(0,122,255,.9)}
 .ap-cta:disabled{opacity:.6;cursor:default;transform:none}
 .ap-cta.ap-cta-ok{background:#1f9d55;border-color:#1f9d55;box-shadow:none}
 .ap-reply{font-size:.86rem;color:var(--g400)}
@@ -1630,8 +1636,6 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   .ap-grid{grid-template-columns:1fr;gap:20px}
 }
 @media (prefers-reduced-motion:reduce){
-  .job-apply,.ap-cta,.job-empty-cta,.job-chev{transition:none}
-  .job-apply:hover,.ap-cta:hover,.job-empty-cta:hover{transform:none}
   .job::details-content{transition:none}
   .job[open] .job-body{animation:none}
 }
@@ -1702,33 +1706,26 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
 <div class="page-vis" aria-hidden="true">
   <svg class="page-net" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMin slice">
     <g>
-      <polygon class="vec-mesh" points="1060,120 1240,200 1160,320">
-        <animate attributeName="opacity" values=".02;.06;.02" dur="10s" repeatCount="indefinite"/>
-      </polygon>
-      <polygon class="vec-mesh" points="1240,200 1320,360 1160,320">
-        <animate attributeName="opacity" values=".015;.05;.015" dur="12s" repeatCount="indefinite" begin="2s"/>
-      </polygon>
+      <polygon class="vec-mesh" points="1060,120 1240,200 1160,320"/>
+      <polygon class="vec-mesh" points="1240,200 1320,360 1160,320"/>
     </g>
     <g class="vec-line">
-      <line x1="1060" y1="120" x2="1240" y2="200"><animate attributeName="stroke-opacity" values=".25;.7;.25" dur="5s" repeatCount="indefinite"/></line>
-      <line x1="1240" y1="200" x2="1320" y2="360"><animate attributeName="stroke-opacity" values=".25;.7;.25" dur="6s" repeatCount="indefinite" begin=".8s"/></line>
-      <line x1="1060" y1="120" x2="1160" y2="320"><animate attributeName="stroke-opacity" values=".2;.6;.2" dur="7s" repeatCount="indefinite" begin="1.6s"/></line>
-      <line x1="1160" y1="320" x2="1320" y2="360"><animate attributeName="stroke-opacity" values=".2;.6;.2" dur="5.5s" repeatCount="indefinite" begin="2.4s"/></line>
-      <line x1="1240" y1="200" x2="1160" y2="320"><animate attributeName="stroke-opacity" values=".15;.5;.15" dur="6.5s" repeatCount="indefinite" begin="3.2s"/></line>
-      <line x1="900" y1="260" x2="1060" y2="120"><animate attributeName="stroke-opacity" values=".12;.45;.12" dur="7s" repeatCount="indefinite" begin="1.2s"/></line>
+      <line x1="1060" y1="120" x2="1240" y2="200" stroke-opacity=".47"/>
+      <line x1="1240" y1="200" x2="1320" y2="360" stroke-opacity=".47"/>
+      <line x1="1060" y1="120" x2="1160" y2="320" stroke-opacity=".4"/>
+      <line x1="1160" y1="320" x2="1320" y2="360" stroke-opacity=".4"/>
+      <line x1="1240" y1="200" x2="1160" y2="320" stroke-opacity=".33"/>
+      <line x1="900" y1="260" x2="1060" y2="120" stroke-opacity=".29"/>
     </g>
     <g class="vec-node">
-      <circle cx="1060" cy="120" r="4"><animate attributeName="r" values="3;5;3" dur="4s" repeatCount="indefinite"/></circle>
-      <circle cx="1240" cy="200" r="5"><animate attributeName="r" values="4;6;4" dur="4.5s" repeatCount="indefinite" begin=".8s"/></circle>
-      <circle cx="1320" cy="360" r="4"><animate attributeName="r" values="3;5;3" dur="4.2s" repeatCount="indefinite" begin="1.6s"/></circle>
-      <circle cx="1160" cy="320" r="5"><animate attributeName="r" values="4;6;4" dur="5s" repeatCount="indefinite" begin="2.4s"/></circle>
+      <circle cx="1060" cy="120" r="4"/>
+      <circle cx="1240" cy="200" r="5"/>
+      <circle cx="1320" cy="360" r="4"/>
+      <circle cx="1160" cy="320" r="5"/>
     </g>
     <g class="vec-node--soft">
-      <circle cx="900" cy="260" r="3"><animate attributeName="r" values="2;3.5;2" dur="4.8s" repeatCount="indefinite" begin="2s"/></circle>
+      <circle cx="900" cy="260" r="3"/>
     </g>
-    <circle class="vec-packet" r="3">
-      <animateMotion dur="11s" repeatCount="indefinite" path="M1060,120 L1240,200 L1320,360 L1160,320 Z"/>
-    </circle>
   </svg>
 </div>
 
@@ -2034,10 +2031,9 @@ document.addEventListener('DOMContentLoaded', function() {
       try { url = new URL(href, location.href); } catch (_) { return; }
       if (url.origin !== location.origin) return;            // external
       if (url.pathname === location.pathname) return;        // same page (hash/no change)
-      e.preventDefault();
+      // Not prevented: the next page starts loading at once, and this one fades out meanwhile.
       document.body.classList.remove('page-ready');
       document.body.classList.add('page-leaving');
-      setTimeout(() => { location.href = url.href; }, 320);
     });
   }
 
@@ -2115,22 +2111,6 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }, {threshold:0, rootMargin:'0px 0px -60px 0px'});
   document.querySelectorAll('.r').forEach(el => revealObs.observe(el));
-
-  /* ── Staggered card reveal ── */
-  function staggerReveal(selector, delayStep) {
-    const cards = document.querySelectorAll(selector);
-    const obs = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          const idx = Array.from(cards).indexOf(e.target);
-          setTimeout(() => e.target.classList.add('vis'), idx * delayStep);
-          obs.unobserve(e.target);
-        }
-      });
-    }, {threshold:.1, rootMargin:'0px 0px -40px 0px'});
-    cards.forEach(c => obs.observe(c));
-  }
-  staggerReveal('.tbadge', 100);
 
   /* ── 3D: the homepage's hero mark and services stack, and the case study pictures ──
      All are pre-rendered frames (scripts/gen-home-3d.py, gen-industry-3d.py) drawn on a canvas,
@@ -2407,7 +2387,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Consumer mail providers — anything else is treated as a corporate domain.
     const FREE_MAIL = ['gmail.com','yahoo.com','outlook.com','hotmail.com','live.com','icloud.com','proton.me','protonmail.com','aol.com','mail.com','gmx.com','yandex.com','zoho.com','rediffmail.com'];
 
-    const say = (text, bad) => { msg.textContent = text; msg.classList.toggle('bad', !!bad); };
+    const say = (text, bad) => { msg.textContent = text; msg.classList.remove('ok'); msg.classList.toggle('bad', !!bad); };
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       cta.disabled = true; cta.textContent = 'Sending…'; say('');
@@ -2425,6 +2405,7 @@ document.addEventListener('DOMContentLoaded', function() {
         track('generate_lead', { enquiry_type: type, lead_type: lead });
         form.reset();
         say("Thank you. We've received your message and will be in touch.");
+        msg.classList.add('ok');
       } catch (err) {
         say('Something went wrong. Please email thinklensconsulting@gmail.com', true);
       }
