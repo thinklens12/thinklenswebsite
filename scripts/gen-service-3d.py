@@ -6,13 +6,15 @@
   python3 scripts/gen-service-3d.py --draft DIR [name…]   first, middle and last frame, small and quick
 
 Writes images/services/<name>/NN.webp and skips frames that exist, so delete the ones you want
-to redo. Budget 1-4 seconds a frame on an M3 Pro. Frame 00 is "before" and the last frame is "after", which is also the still picture.
+to redo. small/NN.webp is the same film at 480 px, for the services overview page on small
+screens; it is made from the big frames and follows them. Budget 1-4 seconds a frame on an M3 Pro. Frame 00 is "before" and the last frame is "after", which is also the still picture.
 Same tools and studio as gen-home-3d.py: see its header. Rendered on --bg, like the homepage.
 
 A scene is a function of t, 0 to 1. Lengths are in mm, Y is up. The camera looks from the
 right, front and above, so +x runs right and towards you, and +z runs left and towards you.
 """
 import importlib.util, json, math, os, random, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 _spec = importlib.util.spec_from_file_location("home3d", os.path.join(HERE, "gen-home-3d.py"))
@@ -309,6 +311,17 @@ def frame(name, t, out, width=WIDTH, spp=SPP):
     subprocess.run(["cwebp", "-quiet", "-q", str(QUALITY.get(name, 74)), "-m", "6", base + ".png", "-o", out], check=True)
 
 
+def shrink(folder):
+    """Copy a film into small/ at 480 px, wherever the copy is missing or older than its frame."""
+    os.makedirs(os.path.join(folder, "small"), exist_ok=True)
+    pairs = [(os.path.join(folder, f), os.path.join(folder, "small", f)) for f in sorted(os.listdir(folder)) if f.endswith(".webp")]
+    stale = [(a, b) for a, b in pairs if not os.path.exists(b) or os.path.getmtime(b) < os.path.getmtime(a)]
+    with ThreadPoolExecutor(6) as pool:
+        list(pool.map(lambda p: subprocess.run(["cwebp", "-quiet", "-q", "66", "-m", "6", "-resize", "480", "480", p[0], "-o", p[1]], check=True), stale))
+    if stale:
+        print("shrunk", len(stale), "frames into", os.path.relpath(os.path.join(folder, "small"), ROOT), flush=True)
+
+
 def main(args):
     os.makedirs(WORK, exist_ok=True)
     hdr = os.path.join(WORK, "studio.hdr")
@@ -331,6 +344,7 @@ def main(args):
             if not os.path.exists(out):
                 frame(name, i / last, out)
                 print("rendered", os.path.relpath(out, ROOT), flush=True)
+        shrink(dest)
 
 
 if __name__ == "__main__":

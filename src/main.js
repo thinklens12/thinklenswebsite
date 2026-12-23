@@ -165,14 +165,14 @@ document.addEventListener('DOMContentLoaded', function() {
   document.querySelectorAll('.r').forEach(el => revealObs.observe(el));
 
   /* ── 3D: the homepage's hero mark and services stack, the case study pictures and the service
-     page objects. All are pre-rendered frames (scripts/gen-home-3d.py, gen-industry-3d.py, gen-service-3d.py) drawn on a canvas,
+     objects. All are pre-rendered frames (scripts/gen-home-3d.py, gen-industry-3d.py, gen-service-3d.py) drawn on a canvas,
      so there is no 3D library to load. Reduced motion and data saver keep the still pictures. */
   (() => {
     const stack = document.getElementById('serviceStack');
     const markCanvas = document.getElementById('heroMark');
     const arts = [...document.querySelectorAll('.cs-art[data-film]')];
-    const svc = document.querySelector('.svc-art');
-    if (!stack && !markCanvas && !arts.length && !svc) return;
+    const svc = document.querySelector('.svc-art'), cards = [...document.querySelectorAll('.sh-art')];
+    if (!stack && !markCanvas && !arts.length && !svc && !cards.length) return;
     const saver = !!(navigator.connection && navigator.connection.saveData);
     const still = reduceMotion || saver;
     const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -202,9 +202,9 @@ document.addEventListener('DOMContentLoaded', function() {
       return {
         show(p) { want = clamp(p, 0, count - 1); draw(); },
         // Fetch frames `from` to `limit`, once each. Resolves to whether there is anything to show.
-        load(from = 0, limit = count) {
-          return Promise.all(Array.from({ length: limit - from }, (_, n) => {
-            const i = from + n;
+        load(from = 0, limit = count, every = 1) {
+          return Promise.all(Array.from({ length: Math.ceil((limit - from) / every) }, (_, n) => {
+            const i = from + n * every;
             if (frames[i]) return frames[i].done;
             const img = frames[i] = new Image();
             img.src = dir + String(i).padStart(2, '0') + '.webp';
@@ -296,18 +296,23 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     }
 
+    // A service's object: its film, and the line and labels under it that say how far along it is.
+    const object = (el, dir) => {
+      const LAST = el.dataset.frames - 1;
+      const film = reel(el.querySelector('canvas'), dir, LAST + 1, true);
+      return { LAST, film, show(v) {
+        film.show(v);
+        el.style.setProperty('--p', (v / LAST).toFixed(3));
+        el.classList.toggle('before', v < LAST / 2);
+      } };
+    };
+
     /* Service pages: the object acts out its page's promise once, from before to after. After that
        the visitor can run it back and forth by moving (or swiping) across it. */
     if (svc && !still) {
-      const LAST = svc.dataset.frames - 1, PLAY = 2300;
-      const film = reel(svc.querySelector('canvas'), svc.dataset.film, LAST + 1, true);
+      const PLAY = 2300, { LAST, film, show: draw } = object(svc, svc.dataset.film);
       let at = 0, playing = false, ready = false, startX = null;
-      const show = (v) => {
-        at = v;
-        film.show(v);
-        svc.style.setProperty('--p', (v / LAST).toFixed(3));
-        svc.classList.toggle('before', v < LAST / 2);
-      };
+      const show = (v) => { at = v; draw(v); };
       const glide = follow(0, 120, (v) => { if (!playing) show(v); });
       const play = () => {
         const from = performance.now();
@@ -345,11 +350,58 @@ document.addEventListener('DOMContentLoaded', function() {
       }));
     }
 
+    const touch = !window.matchMedia('(hover:hover)').matches;
+
+    /* Services overview: every object rests on its "after". Pointing at a card runs its object
+       back to the "before", then forward again, and it always finishes. On touch screens each does
+       it once, on reaching mid-screen. The way back needs only every fourth frame, so it starts
+       early and waits at the "before" for the rest. */
+    (still ? [] : cards).forEach((el) => {
+      const card = el.closest('.sh-card'), BACK = 520, PLAY = 1900;
+      const small = touch || el.offsetWidth * devicePixelRatio <= 520;         // 480 px frames are enough
+      const { LAST, film, show } = object(el, el.dataset.film + (small ? 'small/' : ''));
+      let at = LAST, way = 0, speed = 0, last = 0, wanted = false, full = false;
+      const step = (t) => {
+        const dt = Math.min(50, t - last);
+        last = t;
+        speed += ((way < 0 ? -LAST / BACK : full ? LAST / PLAY : 0) - speed) * (1 - Math.exp(-dt / 70));
+        at = clamp(at + speed * dt, 0, LAST);
+        if (at === 0 && way < 0) { way = 1; speed = 0; }
+        if (at === LAST && way > 0) { way = 0; speed = 0; }
+        show(at);
+        if (way) requestAnimationFrame(step);
+      };
+      const play = () => {
+        wanted = true;
+        if (way) return;
+        film.load(LAST % 4, LAST + 1, 4).then((ok) => {
+          Promise.race([film.load(), new Promise((r) => setTimeout(r, 5000))]).then(() => { full = true; });
+          if (!ok || !wanted || way) return;                                   // no picture, or the visitor has moved on
+          show(LAST);
+          el.classList.add('film');
+          way = -1; last = performance.now();
+          requestAnimationFrame(step);
+        });
+      };
+      if (touch) {
+        new IntersectionObserver((entries, io) => {                            // ready before it gets there
+          if (entries.some((e) => e.isIntersecting)) { io.disconnect(); film.load(); }
+        }, { rootMargin: '300px' }).observe(el);
+        new IntersectionObserver((entries, io) => {
+          if (entries.some((e) => e.intersectionRatio > .6)) { io.disconnect(); play(); }
+        }, { rootMargin: '-15% 0px -25% 0px', threshold: [0, .6, 1] }).observe(el);
+      } else {
+        card.addEventListener('pointerenter', play);
+        card.addEventListener('pointerleave', () => { wanted = false; });
+      }
+      card.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) play(); });
+      card.addEventListener('focusout', () => { wanted = false; });
+    });
+
     /* Case study pictures, on cards and at the top of each case study: pointing at one (or
        anywhere on its card) turns the wireframe solid, then the object does its one
        thing: the fan spins, the scanner bed slides in, the jar and the capsule open. Frame 0 has
        the wireframe's exact pose, so nothing moves until the scan line has passed. */
-    const touch = !window.matchMedia('(hover:hover)').matches;
     (saver ? [] : arts).forEach((art) => {
       const card = art.closest('.cs-card') || art, count = +art.dataset.frames, loop = 'loop' in art.dataset;
       const film = reel(art.querySelector('canvas'), '/images/industries/' + art.dataset.film + '/', count, false);

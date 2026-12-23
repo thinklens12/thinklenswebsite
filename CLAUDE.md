@@ -1,7 +1,7 @@
 # CLAUDE.md — Thinklens website
 
 Marketing site for **Thinklens Consulting LLP** (`https://www.thinklens.in`).
-Multi-page static site (23 URLs) + a custom 404. **Positioning (Dec 2026, from the
+Multi-page static site (24 URLs) + a custom 404. **Positioning (Dec 2026, from the
 owner's brief):** "Enterprise data. Trusted delivery." A founder-led specialist data consulting
 firm: data governance & MDM, data quality, BI & analytics, technical business analysis, SAP
 data, ETL testing. Works directly with enterprises and through consulting partners. Say
@@ -12,6 +12,7 @@ training are engagement options, not core services. Live routes:
 
 - `/` — homepage (positioning, industries, six service categories, how we work, FAQ, contact)
 - `/about/` — who Thinklens is, how the practice was built
+- `/services/` — overview: all eight services as cards, each with its object and the situation it suits
 - `/services/etl-testing-report-qa/` — ETL pipeline validation + BI Report QA
 - `/services/sap-workday-data/` — SAP S/4HANA/ECC/MM + Workday data services
 - `/services/power-bi-tableau-spotfire/` — enterprise BI delivery on the three tools
@@ -92,6 +93,7 @@ src/
                                              why, faq
   partials/about/      /about/ body sections: intro, story, expertise
   partials/services/<slug>/body.html    one body partial per service page
+  partials/services/index.html + cta.html   /services/ (cards render from SERVICES in build.js)
   partials/case-studies/body.html       /case-studies/ body
   partials/engagement-models/body.html  /engagement-models/ body
   partials/resources/index.html         /resources/ hub (article cards)
@@ -199,9 +201,15 @@ library, and the frames load after the page (the lower ones only as they get nea
 - **Service page objects** (`{{SERVICE_OBJECT}}`, `renderServiceObject()`, `.svc-art`,
   `images/services/<name>/`, 45 or 67 frames): each acts out its page's promise once, from before to
   after, then runs back and forth as the visitor moves or swipes across it. The labels, the
-  picture descriptions and which page gets which object are in `SERVICE_OBJECTS` in `build.js`.
+  picture descriptions and which page gets which object are in `SERVICES` in `build.js`, which also
+  holds the `/services/` card copy and order, and feeds that page's JSON-LD.
   Frame `00` is "before"; the last frame is "after" and is also the still picture. The scenes are in
   `scripts/gen-service-3d.py` (`--draft` for quick previews): generic shapes only, **no vendor logos**.
+- **Services overview** (`/services/`, `.sh-*`): the same eight objects, straight on the page with no
+  boxes, because the frames are rendered on `--bg` (so put nothing behind them). They rest on
+  "after"; pointing at a card, or tabbing to it, runs the object back to "before" and forward again.
+  On touch screens each does it once, in mid-screen. Phones and small cards use the 480 px copies in
+  `images/services/<name>/small/`, which the same script makes.
 - **Regenerate** the first two with `scripts/gen-home-3d.py` (needs Prisma and `cwebp`, see its header). The
   connecting lines and lit edges are drawn by `main.js` from the same numbers (layer gaps,
   timing, camera, crop). **Change one and you must change the other**, or the lines drift off
@@ -213,7 +221,7 @@ library, and the frames load after the page (the lower ones only as they get nea
 
 Nav scroll bg · page transitions (fade in/out via `.js-fade`/`.page-ready`/`.page-leaving`) ·
 scroll progress bar · mobile hamburger menu · sticky "Talk to us" CTA ·
-scroll reveals (`.r`→`.vis`) · 3D objects (`#heroMark`, `.cs-art`, `.svc-art`, `#serviceStack`).
+scroll reveals (`.r`→`.vis`) · 3D objects (`#heroMark`, `.cs-art`, `.svc-art`, `.sh-art`, `#serviceStack`).
 
 ## Integrations
 
@@ -291,7 +299,7 @@ capabilities the business doesn't actually deliver.
 ## Root assets (served as-is)
 
 `CNAME` (www.thinklens.in), favicons (`favicon.*`, `apple-touch-icon.png` — all transparent
-PNG/ICO rasterized from `favicon.svg`), `og-image.png` (homepage OG image, drawn by `scripts/gen-case-study-og.js`; .jpg was removed as a duplicate), `og/<slug>.png` (per-sub-page OG
+PNG/ICO rasterized from `favicon.svg`), `og-image.png` (homepage OG image, drawn by `scripts/gen-case-study-og.js`, like `og/services.png`; .jpg was removed as a duplicate), `og/<slug>.png` (per-sub-page OG
 images, 1200×630 — regenerate with `python3 scripts/gen-og-images.py` after adding a
 page; needs `pip install --user pillow fonttools brotli`), `robots.txt`
 (hand-edited — explicit AI-crawler Allow/Disallow blocks), `llms.txt` (hand-edited —
