@@ -210,6 +210,10 @@ scroll reveals (`.r`→`.vis`) · 3D objects (`#heroMark`, `.cs-art`, `#serviceS
   it that quiet: no meters, badges, extra links or reply-time promises. Rows are native
   `<details>`, so they work without JS, and more than one can be open (closing one row when
   another opens would make the page jump).
+  Each row has a line icon (`.cn-ico`, inline SVG, every path has `pathLength="1"`) that draws
+  itself in once and acts out its method on hover or focus. CSS only, off under reduced motion.
+- **Scroll reveal** (`.r` → `.vis`): `.r` is hidden only under `.js-fade`, so pages read normally
+  without JS. Don't add `opacity:0` to `.r` itself.
 - **Contact form** → Formspree `xdapybyb` (the form's `action`; `main.js` sends it in place).
   Four fields: `name`, `email`, `enquiry_type`, `message`. The submit handler also does **lead
   tagging**: adds `lead_type` (`corporate`/`free`, via the `FREE_MAIL` domain list) and
