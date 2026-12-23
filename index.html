@@ -949,280 +949,135 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
 .cta-sub{font-size:1rem;color:var(--g400);line-height:1.75;margin-bottom:44px;max-width:520px;margin-left:auto;margin-right:auto}
 .cta-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 
-/* ═══════════ CONTACT — "Contact Section v2" (imported design) ═══════════
-   A self-contained dark editorial band: sticky left rail + right brief
-   builder. Renders dark in BOTH themes (the design is dark-only), with its
-   type scale, now on the brand faces (Plus Jakarta Sans / Inter, with the
-   mono for labels) and the single brand blue. */
-#contact{
-  --cx-blue:var(--accent);--cx-blue-chip:var(--accent-deep);
-  --cx-link:var(--accent2);--cx-link-hi:var(--accent3);
-  --cx-ink:#eef0f4;--cx-head:#f6f7f9;--cx-body:#9a9da6;
-  --cx-mut:#8a8d96;--cx-mut2:#7c7f89;--cx-mut3:#5d616b;--cx-mut4:#4d505a;
-  --cx-line:rgba(255,255,255,.09);--cx-line2:rgba(255,255,255,.06);
-  position:relative;overflow:hidden;
-  padding:0 0 96px;color:var(--cx-ink);
-  font-family:var(--body);
-  -webkit-font-smoothing:antialiased;
-  background:
-    radial-gradient(900px 600px at 85% -10%, rgba(0,122,255,.16), transparent 60%),
-    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px),
-    #0a0b0e;
-  background-size:auto,72px 72px,72px 72px,auto;
+/* ═══════════ CONTACT — one question, three rows ═══════════ */
+#contact{padding:120px 0 72px;interpolate-size:allow-keywords}
+#contact .section-h2{margin-bottom:0}
+.cn-rows{margin-top:52px;border-bottom:1px solid var(--border)}
+.cn-row{display:block;border-top:1px solid var(--border)}
+.cn-head,.cn-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) 26px;column-gap:24px}
+.cn-head{align-items:center;padding:34px 0;list-style:none;cursor:pointer;color:var(--ink);user-select:none}
+.cn-head::-webkit-details-marker{display:none}
+.cn-head h3{
+  display:flex;align-items:center;gap:18px;
+  font-family:var(--display);font-size:clamp(1.45rem,2.5vw,2.05rem);font-weight:700;line-height:1.2;letter-spacing:-.03em;
+  transition:color .2s var(--ease),transform .35s var(--slow-spring);
 }
-.cx{max-width:1360px;margin:0 auto;padding:0 56px;position:relative;z-index:1}
-.cx a{color:var(--cx-link)}
-.cx a:hover{color:var(--cx-link-hi)}
+.cn-sub{font-size:1.02rem;line-height:1.5;color:var(--g300)}
+.cn-plus,.cn-arrow{width:26px;height:26px;color:var(--g300);transition:transform .35s var(--slow-spring),color .2s var(--ease)}
+.cn-plus{position:relative}
+.cn-plus::before,.cn-plus::after{content:'';position:absolute;left:3px;right:3px;top:12px;height:2px;border-radius:2px;background:currentColor}
+.cn-plus::after{transform:rotate(90deg)}
+.cn-head:hover :is(h3,.cn-ico),.cn-row[open] :is(h3,.cn-ico){color:var(--accent)}
+.cn-head:hover :is(.cn-plus,.cn-arrow){color:var(--ink)}
+#waOpen:hover :is(h3,.cn-ico,.cn-arrow){color:#25d366}          /* WhatsApp's own green */
+.cn-row[open] .cn-plus{transform:rotate(45deg)}
+/* Icons. They draw themselves once when the rows scroll into view, then act out the method each
+   time a row is pointed at or focused: the pen writes, the date gets ticked, the phone rings.
+   Every action ends where it began, so a pointer that leaves early never strands one half-drawn. */
+.cn-ico{
+  flex:none;width:36px;height:36px;overflow:visible;color:var(--g200);
+  fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;
+  transition:color .2s var(--ease);
+}
+.cn-ico path{stroke-dasharray:1;transform-box:fill-box;transform-origin:center;transition:stroke-dashoffset 1.1s var(--ease)}
+.cn-row:nth-child(2) .cn-ico path{transition-delay:.15s}
+.cn-row:nth-child(3) .cn-ico path{transition-delay:.3s}
+:where(.js-fade) .cn-rows:not(.vis) .cn-ico path{stroke-dashoffset:1}
+.cn-ico .tel{fill:currentColor;stroke-width:.6}
+@media(prefers-reduced-motion:no-preference){
+  .cn-head:is(:hover,:focus-visible) .pen{animation:cnPen .9s var(--ease)}
+  .cn-head:is(:hover,:focus-visible) .ln{animation:cnDraw .7s .08s var(--ease) backwards}
+  .cn-head:is(:hover,:focus-visible) .ring{animation:cnRing .45s var(--ease)}
+  .cn-head:is(:hover,:focus-visible) .tick{animation:cnDraw .5s .15s var(--ease) backwards}
+  .cn-head:is(:hover,:focus-visible) .bub{animation:cnPop .5s var(--ease)}
+  .cn-head:is(:hover,:focus-visible) .tel{animation:cnTel .8s .05s ease-in-out}
+}
+@keyframes cnDraw{from{stroke-dashoffset:1}}
+@keyframes cnPen{
+  0%,100%{transform:none}
+  12%{transform:translate(-1px,2.6px)}
+  30%{transform:translate(1px,1.9px) rotate(-4deg)}
+  45%{transform:translate(2.6px,2.7px) rotate(2deg)}
+  60%{transform:translate(4.4px,1.9px) rotate(-4deg)}
+  75%{transform:translate(6px,2.6px)}
+}
+@keyframes cnRing{40%{transform:translateY(-1.6px)}}
+@keyframes cnPop{40%{transform:scale(1.07)}}
+@keyframes cnTel{15%,45%,75%{transform:rotate(-16deg)}30%,60%{transform:rotate(14deg)}90%{transform:rotate(6deg)}}
+.cn-head:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:8px}
+@media(hover:hover){
+  .cn-head:hover h3{transform:translateX(6px)}
+  .cn-head:hover .cn-arrow{transform:translateX(4px)}
+}
+/* Same expand as the FAQ. The 4px either side leaves room for the fields' focus ring. */
+.cn-row::details-content{
+  height:0;overflow:hidden;margin:0 -4px;padding:0 4px;
+  transition:height .4s var(--slow-spring),content-visibility .4s allow-discrete;
+  content-visibility:hidden;
+}
+.cn-row[open]::details-content{height:auto;content-visibility:visible}
+.cn-body{padding:4px 0 48px}
 
-/* Top strip */
-.cx-top{
-  display:flex;align-items:center;justify-content:space-between;gap:24px;
-  padding:30px 0;border-bottom:1px solid var(--cx-line);
+/* Form: lines up with the descriptions above it */
+.cn-form{grid-column:2/-1;display:grid;grid-template-columns:1fr 1fr;gap:22px 20px}
+.cn-full,.cn-send{grid-column:1/-1}
+.cn-f{display:flex;flex-direction:column;gap:9px;min-width:0}
+.cn-f label{font-size:.92rem;font-weight:500;color:var(--g200)}
+.cn-f :is(input,select,textarea){
+  width:100%;padding:13px 14px;border:1px solid var(--g500);border-radius:10px;appearance:none;
+  background-color:transparent;color:var(--ink);font-family:var(--body);font-size:1rem;line-height:1.4;
+  transition:border-color .2s var(--ease),box-shadow .2s var(--ease);
 }
-.cx-eyebrow{
-  display:flex;align-items:center;gap:12px;
-  font-family:var(--mono);font:600 12px/1 var(--mono);
-  letter-spacing:.26em;text-transform:uppercase;color:var(--cx-mut);
+.cn-f textarea{resize:vertical;min-height:112px;line-height:1.55}
+.cn-f :is(input,select,textarea):hover{border-color:var(--g400)}
+.cn-f :is(input,select,textarea):focus{outline:2px solid transparent;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+.cn-f select{
+  padding-right:40px;cursor:pointer;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23a4a4ac' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 6l4 4 4-4'/></svg>");
+  background-repeat:no-repeat;background-position:right 14px center;
 }
-.cx-eyebrow-line{width:26px;height:1px;background:var(--cx-blue);flex:0 0 auto}
-.cx-trust{
-  font-family:var(--mono);font-weight:500;font-size:12px;line-height:1;
-  letter-spacing:.18em;text-transform:uppercase;color:var(--cx-mut2);text-align:right;
-}
+.cn-f select:invalid{color:var(--g400)}
+.cn-f select option{background:var(--card);color:var(--ink)}
+.cn-send{display:flex;align-items:center;flex-wrap:wrap;gap:14px 20px;margin-top:4px}
+.cn-send .btn{font-size:1rem;padding:16px 30px}
+.cn-send .btn:disabled{opacity:.6;cursor:default;transform:none;box-shadow:none}
+.cn-msg{font-size:.95rem;line-height:1.5;color:var(--g200)}
+.cn-msg.bad{color:var(--err)}
 
-/* Two-column grid */
-.cx-grid{
-  display:grid;grid-template-columns:0.92fr 1.08fr;gap:88px;align-items:start;
-  padding-top:64px;
-}
+/* Cal.com calendar: full width, so the month and the times sit side by side */
+.cn-cal{grid-column:1/-1;position:relative;min-height:480px;border-radius:16px;overflow:hidden;background:#111113}
+.cn-cal.ready{min-height:0}
+.cn-cal iframe{display:block;width:100% !important;border:0;background:transparent}
+.cn-cal-wait{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font-size:.98rem}
+.cn-cal.ready .cn-cal-wait{display:none}
+.cn-cal-wait a{color:var(--accent2);text-decoration:underline;text-underline-offset:4px}
 
-/* ── Left rail ── */
-.cx-rail{position:sticky;top:24px;display:flex;flex-direction:column;padding-top:8px}
-.cx-h{
-  margin:0 0 28px;font-family:var(--display);font-weight:700;
-  font-size:clamp(3rem,4.6vw,5.25rem);line-height:.94;letter-spacing:-.035em;color:var(--cx-head);
-}
-/* Accent word — matches the site-wide `.a` pattern: same face and weight as the
-   heading, distinguished by colour alone. (Plus Jakarta ships 700–800 normal
-   only, so a lighter or italic setting here would be browser-synthesised.) */
-.cx-serif{color:var(--cx-blue)}
-.cx-deck{font-size:18px;line-height:1.6;color:var(--cx-body);margin:0 0 52px;max-width:24em}
+.cn-reach{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 40px;margin-top:72px}
+.cn-reach dt{margin-bottom:5px;font-size:.88rem;color:var(--g400)}
+.cn-reach a{font-size:.98rem;color:var(--g200);transition:color .2s var(--ease)}
+.cn-reach a:hover{color:var(--accent2)}
 
-/* Reach us */
-.cx-reach{border-top:1px solid var(--cx-line);padding:26px 0 30px}
-.cx-reach-label,.cx-guides-label{
-  font-family:var(--mono);font-weight:600;font-size:11px;line-height:1;
-  letter-spacing:.24em;text-transform:uppercase;color:var(--cx-mut2);
+@media(max-width:900px){
+  #contact{padding:84px 0 56px}
+  .cn-form{grid-column:1/-1}
+  .cn-reach{display:grid;grid-template-columns:1fr 1fr;margin-top:56px}
 }
-.cx-reach-label{display:block;margin-bottom:16px}
-.cx-reach-row{
-  display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:10px 0;
-  color:var(--cx-ink);font-family:var(--body);font-size:21px;font-weight:500;
-  letter-spacing:-.01em;transition:color .18s;text-decoration:none;
+@media(max-width:560px){
+  .cn-rows{margin-top:36px}
+  .cn-head{grid-template-columns:minmax(0,1fr) 26px;row-gap:4px;padding:26px 0}
+  .cn-head h3{gap:14px}
+  .cn-ico{width:30px;height:30px}
+  .cn-sub{grid-area:2/1;padding-left:44px}
+  .cn-plus,.cn-arrow{grid-area:1/2/3}
+  .cn-body{display:block;padding-bottom:36px}
+  .cn-form{grid-template-columns:1fr}
+  .cn-send .btn{width:100%;justify-content:center}
+  .cn-reach{grid-template-columns:1fr;gap:18px}
 }
-.cx-reach-row:hover{color:var(--cx-link)}
-.cx-reach-for{flex:none;font-size:15px;letter-spacing:0;color:var(--cx-mut2)}
-
-/* Give-first guides */
-.cx-guides{border-top:1px solid var(--cx-line);padding:26px 0 0}
-.cx-guides-label{display:block;margin-bottom:6px}
-.cx-guides-p{font-size:15px;color:var(--cx-mut2);margin:8px 0 14px}
-.cx-guide{
-  display:flex;align-items:center;gap:18px;padding:15px 0;
-  border-top:1px solid var(--cx-line2);color:#c7c9d1;
-  font-size:16.5px;font-weight:600;text-decoration:none;transition:color .18s;
+@media(prefers-reduced-motion:reduce){
+  .cn-head h3,.cn-plus,.cn-arrow,.cn-ico path,.cn-row::details-content{transition:none}
+  .cn-head:hover :is(h3,.cn-arrow){transform:none}
 }
-.cx-guide:hover{color:var(--cx-link)}
-.cx-guide-num{
-  flex:none;font-family:var(--mono);font-weight:500;font-size:12px;line-height:1;
-  color:var(--cx-blue);letter-spacing:.08em;
-}
-.cx-guide-label{flex:1}
-
-/* ── Right: brief builder ── */
-.cx-form{display:flex;flex-direction:column;min-width:0}
-
-/* Channel tabs — icon pill buttons (segmented control) with a sliding thumb */
-.cx-tabs{
-  position:relative;
-  display:grid;grid-template-columns:repeat(3,1fr);gap:6px;
-  background:rgba(255,255,255,.03);border:1px solid var(--cx-line);
-  border-radius:14px;padding:6px;margin-bottom:26px;
-}
-/* The blue "thumb" that slides behind the active tab (positioned by JS) */
-.cx-tab-thumb{
-  position:absolute;top:0;left:0;width:0;height:0;border-radius:10px;
-  background:var(--cx-blue-chip);box-shadow:0 8px 22px -8px rgba(0,122,255,.7);
-  transition:transform .34s var(--spring),width .34s var(--ease),height .34s var(--ease);
-  pointer-events:none;z-index:0;
-}
-.cx-tab{
-  position:relative;z-index:1;
-  display:flex;align-items:center;justify-content:center;gap:9px;
-  padding:13px 10px;border:0;border-radius:10px;
-  background:transparent;color:var(--cx-mut2);cursor:pointer;
-  font-family:var(--body);font-size:14.5px;font-weight:600;letter-spacing:.01em;
-  transition:color .22s var(--ease);
-}
-.cx-tab-ic{width:17px;height:17px;flex:0 0 auto}
-.cx-tab:hover:not(.is-active){color:var(--cx-ink)}
-.cx-tab.is-active{color:#fff}
-.cx-tab:focus-visible{outline:2px solid var(--cx-blue);outline-offset:2px}
-/* Panel switch: the incoming body fades + slides in (replays each time a
-   panel un-hides, i.e. on every tab change). */
-@keyframes cxPanelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-#briefBody,#calBody,#waBody{animation:cxPanelIn .3s var(--ease) both}
-@media(prefers-reduced-motion:reduce){#briefBody,#calBody,#waBody{animation:none}}
-
-/* Progress: 5 dots + label */
-.cx-progress{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 0 30px}
-.cx-dots{display:flex;gap:7px}
-.cx-dots span{width:26px;height:4px;border-radius:4px;background:rgba(255,255,255,.12);transition:background .25s}
-.cx-dots span.on{background:var(--cx-blue)}
-.cx-progress-label{
-  font-family:var(--mono);font-weight:500;font-size:12px;line-height:1;
-  letter-spacing:.14em;text-transform:uppercase;color:var(--cx-mut2);text-align:right;
-}
-
-/* Steps */
-.cx-step{
-  display:grid;grid-template-columns:96px 1fr;gap:18px;
-  border-top:1px solid var(--cx-line);padding:26px 0 30px;
-}
-.cx-step:last-of-type{padding-bottom:8px}
-.cx-step-n{
-  font-family:var(--mono);font-weight:700;font-size:15px;line-height:1.1;
-  color:var(--cx-blue);letter-spacing:.04em;padding-top:6px;
-}
-.cx-step-n span{
-  display:block;margin-top:6px;font-weight:600;font-size:10.5px;line-height:1.4;
-  letter-spacing:.13em;text-transform:uppercase;color:var(--cx-mut2);
-}
-
-/* Chips */
-.cx-chips{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start}
-.cx-chips .chip{
-  border-radius:10px;padding:12px 20px;
-  font-family:var(--body);font-size:14.5px;font-weight:600;letter-spacing:.01em;
-  background:transparent;color:var(--cx-body);border:1px solid rgba(255,255,255,.14);
-  cursor:pointer;transition:all .16s;
-}
-.cx-chips .chip:hover{border-color:rgba(255,255,255,.28);color:var(--cx-ink)}
-.cx-chips .chip.on{
-  background:var(--cx-blue-chip);color:#fff;border-color:var(--cx-blue-chip);
-  box-shadow:0 6px 20px -6px rgba(0,122,255,.65);
-}
-
-/* Fields */
-.cx-fields{display:grid;grid-template-columns:1fr 1fr;gap:26px 32px}
-.cx-fg{display:flex;flex-direction:column;min-width:0}
-.cx-fg-full{grid-column:1 / -1}
-.cx-fg label{
-  font-family:var(--mono);font-weight:600;font-size:11px;line-height:1;
-  letter-spacing:.18em;text-transform:uppercase;color:var(--cx-mut2);margin-bottom:4px;
-}
-.cx-fg input,.cx-fg select,.cx-fg textarea{
-  width:100%;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.16);
-  border-radius:0;padding:11px 2px 13px;
-  font-family:var(--body);font-size:17px;color:var(--cx-ink);
-  outline:none;transition:border-color .16s,background .16s;appearance:none;
-}
-.cx-fg textarea{resize:vertical;min-height:84px;line-height:1.5;font-size:16px}
-.cx-fg input::placeholder,.cx-fg textarea::placeholder{color:var(--cx-mut2)}
-.cx-fg input:focus,.cx-fg select:focus,.cx-fg textarea:focus{
-  border-bottom-color:var(--cx-blue);background:rgba(0,122,255,.04);
-}
-.cx-fg select{
-  cursor:pointer;padding-right:30px;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235d616b' stroke-width='2' stroke-linecap='round'><path d='M4 6l4 4 4-4'/></svg>");
-  background-repeat:no-repeat;background-position:right 2px center;
-}
-.cx-fg select option{background:#111318;color:var(--cx-ink)}
-
-/* Live brief */
-.cx-brief{
-  margin-top:34px;border:1px solid rgba(0,122,255,.28);background:rgba(0,122,255,.07);
-  border-radius:16px;padding:18px 22px;display:flex;align-items:baseline;gap:14px;
-}
-.cx-brief-label{
-  flex:none;font-family:var(--mono);font-weight:600;font-size:10.5px;line-height:1;
-  letter-spacing:.22em;text-transform:uppercase;color:var(--cx-link);
-}
-.cx-brief-line{
-  font-family:var(--body);font-size:16px;font-weight:500;color:#c7c9d1;
-  letter-spacing:-.005em;min-width:0;
-}
-
-/* CTA */
-.cx-cta{
-  position:relative;overflow:hidden;margin-top:18px;width:100%;
-  border:none;border-radius:999px;padding:20px;
-  background:var(--cx-head);color:#0a0b0e;
-  font-family:var(--display);font-size:17px;font-weight:700;letter-spacing:.01em;
-  cursor:pointer;transition:transform .12s,box-shadow .2s,background .2s;
-  box-shadow:0 10px 34px -12px rgba(246,247,249,.35);
-}
-.cx-cta:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 14px 40px -12px rgba(246,247,249,.45)}
-.cx-cta:active{transform:translateY(0)}
-.cx-cta:disabled{opacity:.6;cursor:wait}
-.cx-cta.cx-cta-wa{background:#25d366;color:#062012;box-shadow:0 10px 34px -12px rgba(37,211,102,.5)}
-.cx-cta.cx-cta-wa:hover:not(:disabled){background:#1ebe5a;box-shadow:0 14px 40px -12px rgba(37,211,102,.6)}
-.cx-cta.cx-cta-ok{background:var(--cx-blue-chip);color:#fff}
-.cx-reply{margin-top:14px;text-align:center;font-size:13.5px;color:var(--cx-mut2)}
-#formMsg{display:none;margin-top:10px;font-size:13.5px;text-align:center;color:var(--cx-body)}
-
-/* Book-a-call body: Cal.com inline calendar */
-.cx-cal-deck{font-size:16px;line-height:1.6;color:var(--cx-body);margin:0 0 18px}
-.cal-embed{border:1px solid var(--cx-line);border-radius:16px;overflow:hidden;background:#111318}
-#cal-inline-form{position:relative;width:100%;min-height:560px;background:#111318}
-.cal-embed.is-loaded #cal-inline-form{min-height:0}
-#cal-inline-form iframe{width:100% !important;border:0;display:block;background:transparent}
-.cal-loading{
-  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:12px;
-  color:var(--cx-body);font-size:14px;pointer-events:none;
-}
-.cal-spinner{
-  width:22px;height:22px;border:2px solid var(--cx-line);border-top-color:var(--cx-blue);
-  border-radius:50%;animation:calSpin .8s linear infinite;
-}
-@keyframes calSpin{to{transform:rotate(360deg)}}
-
-/* WhatsApp body: chat preview card + green handoff button */
-.cx-wa{display:flex;flex-direction:column}
-/* author display: must not defeat the [hidden] attribute on inactive panels */
-#contact [hidden]{display:none}
-.cx-wa-card{border:1px solid var(--cx-line);border-radius:16px;overflow:hidden;background:#111318}
-.cx-wa-head{
-  display:flex;align-items:center;gap:12px;padding:14px 16px;
-  background:rgba(255,255,255,.02);border-bottom:1px solid var(--cx-line2);
-}
-.cx-wa-avatar{
-  width:42px;height:42px;flex:0 0 auto;border-radius:50%;overflow:hidden;
-  background:radial-gradient(circle at 50% 40%,#1a2740,#0c1526);
-  display:flex;align-items:center;justify-content:center;
-}
-.cx-wa-avatar svg{width:62%;height:62%;display:block}
-.cx-wa-id{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
-.cx-wa-name{font-family:var(--body);font-weight:600;font-size:15px;color:#fff}
-.cx-wa-status{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#25d366}
-.cx-wa-dot{width:7px;height:7px;border-radius:50%;background:#25d366;flex:0 0 auto;animation:cxBlink 1.6s ease-in-out infinite}
-.cx-wa-glyph{color:#25d366;flex:0 0 auto}
-.cx-wa-glyph svg{width:22px;height:22px;display:block}
-.cx-wa-thread{
-  display:flex;flex-direction:column;padding:22px 18px;
-  background:radial-gradient(circle at 18% 8%, rgba(37,211,102,.05), transparent 42%),#0b0f14;
-}
-.cx-wa-bubble{
-  margin:0;align-self:flex-end;max-width:84%;
-  background:#005c4b;color:#e9edef;padding:11px 14px;border-radius:12px 12px 3px 12px;
-  font-family:var(--body);font-size:15px;line-height:1.5;
-}
-.cx-wa-hint{margin:16px 0 0;font-size:12.5px;color:var(--cx-mut2);line-height:1.5}
-@keyframes cxBlink{0%,100%{opacity:1}50%{opacity:.35}}
-@media(prefers-reduced-motion:reduce){.cx-wa-dot{animation:none}}
-.cx-cta-wa{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
-.cx-cta-wa svg{width:19px;height:19px}
 
 /* ═══════════ FOOTER ═══════════ */
 #footer{
@@ -1276,7 +1131,9 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
 /* ═══════════ ANIMATIONS ═══════════ */
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-.r{opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+/* Hidden only when JS is there to reveal it. :where() keeps the rule's weight unchanged. */
+:where(.js-fade) .r{opacity:0;transform:translateY(20px)}
+.r{transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .r.vis{opacity:1;transform:none}
 
 /* ═══════════ RESPONSIVE ═══════════ */
@@ -1289,25 +1146,11 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   .hero-facts{padding-left:24px;padding-right:24px}
   .trust-layout{grid-template-columns:1fr;gap:48px}
   .trust-grid{grid-template-columns:1fr}
-  /* Contact v2 → single column: form under the headline, rail below */
-  .cx-grid{grid-template-columns:1fr;gap:48px;padding-top:44px}
-  .cx-rail{position:static;top:auto;order:2}
-  .cx-form{order:1}
-  .cx-h{font-size:clamp(2.7rem,11vw,3.6rem)}
-  .cx-deck{margin-bottom:40px}
-  .cx-reach-row{flex-direction:column;gap:2px}
-  .cx-top{flex-direction:column;align-items:flex-start;gap:12px}
-  .cx-trust{text-align:left}
-  .cx-fields{grid-template-columns:1fr}
-  .cx-tabs{gap:4px;padding:5px}
-  .cx-tab{flex-direction:column;gap:6px;font-size:12px;padding:10px 4px;line-height:1.25;text-align:center}
-  .cx-tab-ic{width:18px;height:18px}
   .foot-inner{gap:36px}
   .foot-cols{grid-template-columns:1fr 1fr;gap:28px}
   .foot-bottom{flex-direction:column;align-items:flex-start;gap:20px}
   .foot-bottom .foot-copy{margin-left:0;text-align:left}
   #trust,#cta-section{padding-left:24px;padding-right:24px}
-  .cx{padding:0 24px}
   .wrap{padding:0 24px}
 }
 
@@ -1604,10 +1447,6 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
 }
 
 
-/* Contact-form chips (brief builder) — keyboard focus ring.
-   All other chip/journey/give-first styling now lives in the #contact block. */
-.cx-chips .chip:focus-visible{outline:2px solid var(--cx-blue);outline-offset:2px}
-
 /* ═══════════ ANCHOR COMPARE (contrast effect: expensive alternative first) ═══════════ */
 .anchor-compare{display:grid;grid-template-columns:1.05fr 1fr;gap:20px;max-width:1100px;margin:0 auto}
 .ac-card{border-radius:16px;padding:34px 30px;border:1px solid var(--border);background:var(--card);box-shadow:var(--card-shadow)}
@@ -1654,7 +1493,7 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
 #faq .wrap,#trust .wrap,#contact .wrap{position:relative;z-index:1}
 
 /* ═══════════ CANDIDATE TRACKER — unlisted vendor intake ═══════════
-   Self-contained dark editorial band, mirrors #contact's palette/type.
+   Self-contained dark editorial band with its own palette and type.
    Scoped entirely to #ctrack so it never touches the marketing pages. */
 #ctrack{
   --ct-blue:var(--accent);--ct-blue-chip:var(--accent-deep);
@@ -2460,209 +2299,79 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   </div>
 </div>
 
-<!-- ══════════ CONTACT ══════════ -->
-<section id="contact">
-  <div class="cx">
+<!-- ══════════ CONTACT ══════════
+     One question, three answers. The rows are native <details>, so they open without JS, and the
+     form still posts to Formspree. main.js adds the calendar and sends the form in place. -->
+<section id="contact" aria-labelledby="contactHeading">
+  <div class="wrap">
+    <h2 id="contactHeading" class="section-h2 r">How would you like <span class="a">to talk?</span></h2>
 
-    <!-- Top strip -->
-    <div class="cx-top">
-      <div class="cx-eyebrow"><span class="cx-eyebrow-line" aria-hidden="true"></span>Get in touch</div>
-      <div class="cx-trust">India-based · IEC-authorized · Serving global partners</div>
+    <div class="cn-rows r">
+      <details class="cn-row">
+        <summary class="cn-head">
+          <h3><svg class="cn-ico cn-ico-write" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12.5 4H6a2.5 2.5 0 0 0-2.5 2.5V18A2.5 2.5 0 0 0 6 20.5h11.5A2.5 2.5 0 0 0 20 18v-6.5"/><path class="ln" pathLength="1" d="M7.5 17h7"/><path class="pen" pathLength="1" d="m8.5 13.7.8-3.1 7.9-7.9a1.65 1.65 0 0 1 2.3 2.3l-7.9 7.9Z"/></svg>Write to us</h3>
+          <span class="cn-sub">A short form with four fields</span>
+          <span class="cn-plus" aria-hidden="true"></span>
+        </summary>
+        <div class="cn-body">
+          <form class="cn-form" id="contactForm" action="https://formspree.io/f/xdapybyb" method="POST">
+            <div class="cn-f"><label for="fname">Name</label><input id="fname" name="name" type="text" autocomplete="name" required></div>
+            <div class="cn-f"><label for="femail">Work email</label><input id="femail" name="email" type="email" autocomplete="email" required></div>
+            <div class="cn-f cn-full">
+              <label for="fenquiry">What do you need help with?</label>
+              <select id="fenquiry" name="enquiry_type" required>
+                <option value="">Choose one</option>
+                <option>Business intelligence and reporting</option>
+                <option>Business analysis</option>
+                <option>Data governance and master data</option>
+                <option>ETL testing and validation</option>
+                <option>Data quality</option>
+                <option>SAP data</option>
+                <option>Project support, maintenance or training</option>
+                <option>A partnership or sub-contract (MSA)</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="cn-f cn-full"><label for="fmessage">Tell us a little about it</label><textarea id="fmessage" name="message" rows="4"></textarea></div>
+
+            <!-- Formspree plumbing -->
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+            <input type="hidden" name="_subject" value="New Enquiry — Thinklens Website">
+
+            <div class="cn-send">
+              <button type="submit" class="btn btn-primary">Send enquiry</button>
+              <p class="cn-msg" id="formMsg" role="status"></p>
+            </div>
+          </form>
+        </div>
+      </details>
+
+      <details class="cn-row" id="callRow">
+        <summary class="cn-head">
+          <h3><svg class="cn-ico cn-ico-call" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M6 5h12a2.5 2.5 0 0 1 2.5 2.5V18a2.5 2.5 0 0 1-2.5 2.5H6A2.5 2.5 0 0 1 3.5 18V7.5A2.5 2.5 0 0 1 6 5Z"/><path pathLength="1" d="M3.5 9.8h17"/><path class="ring" pathLength="1" d="M8 2.8v4"/><path class="ring" pathLength="1" d="M16 2.8v4"/><path class="tick" pathLength="1" d="m8.8 15 2.2 2.2 4.3-4.3"/></svg>Book a call</h3>
+          <span class="cn-sub">30 minutes, by video</span>
+          <span class="cn-plus" aria-hidden="true"></span>
+        </summary>
+        <div class="cn-body">
+          <div class="cn-cal" id="calInline" role="region" aria-label="Booking calendar">
+            <p class="cn-cal-wait"><a href="https://cal.com/think-lens-consulting-kui4bb/30min" target="_blank" rel="noopener">Open the booking calendar in a new tab</a></p>
+          </div>
+        </div>
+      </details>
+
+      <a class="cn-row cn-head" id="waOpen" href="https://wa.me/919676291788?text=Hi%20Thinklens%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">
+        <h3><svg class="cn-ico cn-ico-wa" viewBox="0 0 24 24" aria-hidden="true"><path class="bub" pathLength="1" d="m3 21 1.5-4.6a9.1 9.1 0 1 1 3.2 3.2Z"/><path class="tel" pathLength="1" d="m8.6 8.2 1.1-.3a.6.6 0 0 1 .7.4l.6 1.5a.6.6 0 0 1-.2.7l-.7.6a5.6 5.6 0 0 0 2.8 2.8l.6-.7a.6.6 0 0 1 .7-.2l1.5.6a.6.6 0 0 1 .4.7l-.3 1.1a.9.9 0 0 1-.9.7 7.4 7.4 0 0 1-7-7 .9.9 0 0 1 .7-.9Z"/></svg>WhatsApp</h3>
+        <span class="cn-sub">Opens a chat with us</span>
+        <svg class="cn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
     </div>
 
-    <div class="cx-grid">
-
-      <!-- ══ Left rail ══ -->
-      <div class="cx-rail r">
-        <h2 class="cx-h">Ready to<br>expand your<br><span class="cx-serif">capacity?</span></h2>
-        <p class="cx-deck">Tell us about the reporting, data quality or analytics work you have in mind, and how you'd like to engage.</p>
-
-        <!-- Reach us -->
-        <div class="cx-reach">
-          <div class="cx-reach-label">Reach us</div>
-          <a class="cx-reach-row" href="mailto:hello@thinklens.in"><span class="cx-reach-for">New projects</span> hello@thinklens.in</a>
-          <a class="cx-reach-row" href="mailto:partnerships@thinklens.in"><span class="cx-reach-for">Partnerships</span> partnerships@thinklens.in</a>
-          <a class="cx-reach-row" href="mailto:info@thinklens.in"><span class="cx-reach-for">General enquiries</span> info@thinklens.in</a>
-          <a class="cx-reach-row" href="tel:+919676291788"><span class="cx-reach-for">Phone</span> +91 96762 91788</a>
-        </div>
-
-        <!-- Give-first: free guides, no email wall -->
-        <div class="cx-guides">
-          <div class="cx-guides-label">Before you even say hello</div>
-          <p class="cx-guides-p">Take these with you — free, no email wall, no strings:</p>
-          <a class="cx-guide" href="resources/etl-testing-tools-checklist/">
-            <span class="cx-guide-num">01</span>
-            <span class="cx-guide-label">ETL Testing Tools Checklist</span>
-          </a>
-          <a class="cx-guide" href="resources/power-bi-vs-tableau-vs-spotfire/">
-            <span class="cx-guide-num">02</span>
-            <span class="cx-guide-label">Power BI vs Tableau vs Spotfire</span>
-          </a>
-          <a class="cx-guide" href="resources/what-is-etl-testing/">
-            <span class="cx-guide-num">03</span>
-            <span class="cx-guide-label">What is ETL Testing? A plain-English guide</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- ══ Right: brief builder ══ -->
-      <form class="cx-form r" id="contactForm" data-mode="enquiry">
-
-        <!-- Channel tabs — pick how you'd like to reach us -->
-        <div class="cx-tabs" role="tablist" aria-label="How would you like to start?">
-          <span class="cx-tab-thumb" aria-hidden="true"></span>
-          <button type="button" class="cx-tab is-active" id="tabEnquiry" role="tab" aria-selected="true" data-mode="enquiry">
-            <svg class="cx-tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-            <span>Send an enquiry</span>
-          </button>
-          <button type="button" class="cx-tab" id="tabCall" role="tab" aria-selected="false" data-mode="call">
-            <svg class="cx-tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 3v3M16 3v3"/></svg>
-            <span>Book a call</span>
-          </button>
-          <button type="button" class="cx-tab" id="tabWhatsapp" role="tab" aria-selected="false" data-mode="whatsapp">
-            <svg class="cx-tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-            <span>WhatsApp Chat</span>
-          </button>
-        </div>
-
-        <!-- Progress: 5 quick steps, dots fill as they're completed -->
-        <div class="cx-progress">
-          <div class="cx-dots" id="fjDots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-          <div class="cx-progress-label" id="fjLabel" aria-live="polite"></div>
-        </div>
-
-        <!-- Brief body: shown for enquiry + WhatsApp -->
-        <div id="briefBody">
-
-          <!-- Step 01 · Engagement -->
-          <div class="cx-step">
-            <div class="cx-step-n">01<span>Engagement</span></div>
-            <div class="cx-chips" data-multi="0">
-              <input type="hidden" name="engagement_model" id="fjModel" value="Time & Materials">
-              <button type="button" class="chip on">Time &amp; Materials</button>
-              <button type="button" class="chip">Fixed-Scope</button>
-              <button type="button" class="chip">MSA Sub-Contract</button>
-            </div>
-          </div>
-
-          <!-- Step 02 · Expertise -->
-          <div class="cx-step">
-            <div class="cx-step-n">02<span>Expertise</span></div>
-            <div class="cx-chips" data-multi="1">
-              <input type="hidden" name="expertise" id="fjSkills" value="">
-              <button type="button" class="chip">Power BI</button>
-              <button type="button" class="chip">Tableau</button>
-              <button type="button" class="chip">ETL Testing</button>
-              <button type="button" class="chip">Data Engineering</button>
-              <button type="button" class="chip">Technical BA</button>
-              <button type="button" class="chip">Training</button>
-            </div>
-          </div>
-
-          <!-- Step 03 · Start window -->
-          <div class="cx-step">
-            <div class="cx-step-n">03<span>Start window</span></div>
-            <div class="cx-chips" data-multi="0">
-              <input type="hidden" name="start_window" id="fjStart" value="">
-              <button type="button" class="chip">ASAP</button>
-              <button type="button" class="chip">2&#8211;4 weeks</button>
-              <button type="button" class="chip">Just exploring</button>
-            </div>
-          </div>
-
-          <!-- Step 04 · Details -->
-          <div class="cx-step">
-            <div class="cx-step-n">04<span>Details</span></div>
-            <div class="cx-fields">
-              <div class="cx-fg"><label for="fname">Name</label><input id="fname" name="name" type="text" placeholder="John Smith" required></div>
-              <div class="cx-fg"><label for="fcompany">Company</label><input id="fcompany" name="company" type="text" placeholder="Staffing Agency Inc." required></div>
-              <div class="cx-fg cx-fg-full"><label for="femail">Business email</label><input id="femail" name="email" type="email" placeholder="john@company.com" required></div>
-              <div class="cx-fg">
-                <label for="fregion">Region</label>
-                <select id="fregion" name="region" required>
-                  <option value="">Select region…</option>
-                  <option selected>United States</option><option>United Kingdom</option><option>Canada</option>
-                  <option>Australia</option><option>Germany</option><option>Netherlands</option>
-                  <option>Singapore</option><option>UAE / Middle East</option><option>Other</option>
-                </select>
-              </div>
-              <div class="cx-fg">
-                <label for="fenquiry">Enquiry type</label>
-                <select id="fenquiry" name="enquiry_type" required>
-                  <option value="">Select type…</option>
-                  <option selected>Project Support / Overflow</option>
-                  <option>Support &amp; Maintenance</option>
-                  <option>Training &amp; Enablement</option>
-                  <option>Data &amp; BI Project</option>
-                  <option>MSA / Sub-Contracting (agencies)</option>
-                  <option>General Enquiry</option>
-                </select>
-              </div>
-              <div class="cx-fg cx-fg-full"><label for="fmessage">Message</label><textarea id="fmessage" name="message" rows="3" placeholder="e.g., We need a data governance consultant on a Time &amp; Materials basis — plus any client or pipeline context."></textarea></div>
-            </div>
-          </div>
-
-          <!-- Live brief -->
-          <div class="cx-brief">
-            <span class="cx-brief-label">Your brief</span>
-            <span class="cx-brief-line" id="fjBrief"></span>
-          </div>
-
-          <!-- Formspree plumbing -->
-          <input type="text" name="_gotcha" style="display:none">
-          <input type="hidden" name="_subject" value="New Enquiry — Thinklens Website">
-          <input type="hidden" name="_replyto" id="replyto">
-
-          <!-- Primary action (enquiry only) -->
-          <button type="submit" class="cx-cta" id="submitBtn">Send Enquiry</button>
-          <div class="cx-reply">Typically replies within the hour.</div>
-          <p id="formMsg"></p>
-        </div><!-- /briefBody -->
-
-        <!-- Call body: Cal.com inline calendar (lazy-mounted on first open) -->
-        <div id="calBody" class="cx-cal" hidden>
-          <p class="cx-cal-deck">Pick a 30-minute slot that suits you — we'll meet remotely, no prep needed.</p>
-          <div class="cal-embed" id="calForm">
-            <div id="cal-inline-form" role="region" aria-label="Booking calendar">
-              <div class="cal-loading"><span class="cal-spinner" aria-hidden="true"></span><span>Loading calendar…</span></div>
-            </div>
-          </div>
-        </div><!-- /calBody -->
-
-        <!-- WhatsApp body: a chat preview + one-tap handoff to wa.me -->
-        <div id="waBody" class="cx-wa" hidden>
-          <p class="cx-cal-deck">Prefer a quick chat? Message us on WhatsApp — we usually reply within the hour.</p>
-          <div class="cx-wa-card">
-            <div class="cx-wa-head">
-              <span class="cx-wa-avatar" aria-hidden="true">
-                <svg viewBox="0 0 139 144" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="m69.5 139.9c36.451 0 66-29.303 66-65.45s-29.549-65.45-66-65.45c-36.4508 0-66 29.303-66 65.45s29.5492 65.45 66 65.45z" stroke="#fff" stroke-width="9"/>
-                  <circle cx="69.5" cy="75" r="38.5" fill="#007AFF"/>
-                  <circle cx="25" cy="23.5" r="13.5" fill="#007AFF"/>
-                  <circle cx="110" cy="127.5" r="13.5" fill="#007AFF"/>
-                </svg>
-              </span>
-              <span class="cx-wa-id">
-                <span class="cx-wa-name">Thinklens Consulting</span>
-                <span class="cx-wa-status"><span class="cx-wa-dot"></span>online</span>
-              </span>
-              <span class="cx-wa-glyph" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-              </span>
-            </div>
-            <div class="cx-wa-thread">
-              <p class="cx-wa-bubble" id="waPreview">Hi Thinklens — I'd like to discuss an engagement.</p>
-              <p class="cx-wa-hint">Tip: pick your engagement and expertise on the enquiry tab first and we'll add them to your message.</p>
-            </div>
-          </div>
-          <a class="cx-cta cx-cta-wa" id="waOpen" href="https://wa.me/919676291788" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-            Open WhatsApp Chat
-          </a>
-        </div><!-- /waBody -->
-      </form>
-
-    </div>
+    <dl class="cn-reach r">
+      <div><dt>New projects</dt><dd><a href="mailto:hello@thinklens.in">hello@thinklens.in</a></dd></div>
+      <div><dt>Partnerships</dt><dd><a href="mailto:partnerships@thinklens.in">partnerships@thinklens.in</a></dd></div>
+      <div><dt>General enquiries</dt><dd><a href="mailto:info@thinklens.in">info@thinklens.in</a></dd></div>
+      <div><dt>Phone</dt><dd><a href="tel:+919676291788">+91 96762 91788</a></dd></div>
+    </dl>
   </div>
 </section>
 
@@ -3187,41 +2896,50 @@ document.addEventListener('DOMContentLoaded', function() {
     track('cta_click', { label: (cta.textContent || '').trim().slice(0, 60) });
   });
 
-  /* ── Contact: brief builder (imported "Contact Section v2" design) ──
-     One unified form; three channels via the tabs. The 5-dot meter + live
-     "Your brief" line update as chips/fields are filled. The primary button
-     routes by channel: Send an enquiry → Formspree; Book a call → Cal.com
-     inline calendar (lazy-mounted); WhatsApp Chat → wa.me with the brief
-     prefilled. Smart defaults keep the meter off zero. */
+  /* ── Contact: three ways to talk ──
+     The rows are native <details>. "Write to us" posts to Formspree without leaving the page,
+     "Book a call" mounts the Cal.com calendar the first time it opens, WhatsApp is a plain link. */
   (() => {
     const form = document.getElementById('contactForm');
     if (!form) return;
-    const $ = (id) => document.getElementById(id);
-    const val = (id) => ($(id) || { value: '' }).value;
-
-    const cta = $('submitBtn'), msg = $('formMsg');
-    const briefBody = $('briefBody'), calBody = $('calBody'), waBody = $('waBody');
-    const progress = form.querySelector('.cx-progress');
-    const waPreview = $('waPreview'), waOpen = $('waOpen');
-    const tabs = [...document.querySelectorAll('.cx-tab')];
-    const groups = [...form.querySelectorAll('.cx-chips')];
-    const dots = $('fjDots') ? [...$('fjDots').children] : [];
-    const progLabel = $('fjLabel'), briefLine = $('fjBrief');
-    const msgField = $('fmessage');
-
-    const CAL_LINK = 'think-lens-consulting-kui4bb/30min';
-    const WA_BASE = 'https://wa.me/919676291788';
-    const FORMSPREE_ID = 'xdapybyb';
+    const cta = form.querySelector('[type="submit"]'), label = cta.textContent;
+    const msg = document.getElementById('formMsg');
     // Consumer mail providers — anything else is treated as a corporate domain.
     const FREE_MAIL = ['gmail.com','yahoo.com','outlook.com','hotmail.com','live.com','icloud.com','proton.me','protonmail.com','aol.com','mail.com','gmx.com','yandex.com','zoho.com','rediffmail.com'];
-    let mode = 'enquiry';
 
-    /* ── Cal.com lazy mount (only when "Book a call" is first opened) ── */
-    const calForm = $('calForm'), calMount = $('cal-inline-form'), tabCall = $('tabCall');
-    let scriptReady = false, mounted = false;
+    const say = (text, bad) => { msg.textContent = text; msg.classList.toggle('bad', !!bad); };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      cta.disabled = true; cta.textContent = 'Sending…'; say('');
+      const data = new FormData(form);
+      const type = data.get('enquiry_type');
+      const domain = (data.get('email').split('@')[1] || '').toLowerCase();
+      const lead = FREE_MAIL.includes(domain) ? 'free' : 'corporate';
+      if (type.includes('MSA')) data.set('_subject', 'MSA / Partnership Enquiry — Thinklens Website');
+      data.set('_replyto', data.get('email'));
+      data.set('lead_type', lead);
+      data.set('email_domain', domain);
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error('Server error');
+        track('generate_lead', { enquiry_type: type, lead_type: lead });
+        form.reset();
+        say("Thank you. We've received your message and will be in touch.");
+      } catch (err) {
+        say('Something went wrong. Please email thinklensconsulting@gmail.com', true);
+      }
+      cta.disabled = false; cta.textContent = label;
+    });
+
+    document.getElementById('waOpen').addEventListener('click', () => track('generate_lead', { method: 'whatsapp' }));
+
+    /* Cal.com: fetch its script when the visitor reaches for the row, mount on first open. */
+    const row = document.getElementById('callRow'), box = document.getElementById('calInline');
+    const CAL_LINK = 'think-lens-consulting-kui4bb/30min';
+    let warm = false, mounted = false;
     const warmCal = () => {
-      if (scriptReady || !calForm) return;
-      scriptReady = true;
+      if (warm) return;
+      warm = true;
       (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement('script')).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === 'string') { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ['initNamespace', namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, 'https://app.cal.com/embed/embed.js', 'init');
       window.Cal('init', { origin: 'https://cal.com' });
       window.Cal('ui', {
@@ -3232,184 +2950,16 @@ document.addEventListener('DOMContentLoaded', function() {
       });
       window.Cal('preload', { calLink: CAL_LINK });
     };
-    const mountCal = () => {
-      if (mounted || !calForm) return;
+    row.querySelector('summary').addEventListener('pointerenter', warmCal, { once: true });
+    row.addEventListener('toggle', () => {
+      if (!row.open || mounted) return;
       mounted = true;
       warmCal();
-      window.Cal('inline', {
-        elementOrSelector: '#cal-inline-form',
-        calLink: CAL_LINK,
-        layout: 'month_view',
-        config: { theme: 'dark' },
-      });
-      window.Cal('on', { action: 'linkReady', callback: () => {
-        calForm.classList.add('is-loaded');
-        const l = calMount.querySelector('.cal-loading');
-        if (l) l.style.display = 'none';
-      }});
-      window.Cal('on', { action: 'bookingSuccessful', callback: () => {
-        track('book_appointment', { method: 'cal.com' });
-      }});
-    };
-
-    /* ── Chips → hidden inputs ── */
-    groups.forEach((g) => {
-      const multi = g.dataset.multi === '1';
-      const hidden = g.querySelector('input[type="hidden"]');
-      g.querySelectorAll('.chip').forEach((ch) => ch.addEventListener('click', () => {
-        if (multi) ch.classList.toggle('on');
-        else { g.querySelectorAll('.chip').forEach((c) => c.classList.remove('on')); ch.classList.add('on'); }
-        hidden.value = [...g.querySelectorAll('.chip.on')].map((c) => c.textContent.trim()).join(', ');
-        update();
-      }));
+      window.Cal('inline', { elementOrSelector: '#calInline', calLink: CAL_LINK, layout: 'month_view', config: { theme: 'dark' } });
+      // Until then the link to the calendar stays, so a blocked script is not a dead end.
+      window.Cal('on', { action: 'linkReady', callback: () => box.classList.add('ready') });
+      window.Cal('on', { action: 'bookingSuccessful', callback: () => track('book_appointment', { method: 'cal.com' }) });
     });
-
-    /* ── 5-dot progress + live brief line ── */
-    function update() {
-      const checks = [
-        !!val('fname').trim(),
-        !!val('femail').trim(),
-        !!val('fjSkills'),
-        !!val('fjStart'),
-        !!(msgField && msgField.value.trim()),
-      ];
-      const done = checks.filter(Boolean).length, left = checks.length - done;
-      dots.forEach((d, i) => d.classList.toggle('on', checks[i]));
-      if (progLabel) progLabel.textContent = left === 0
-        ? 'All set — ready to send'
-        : left + ' quick step' + (left === 1 ? '' : 's') + ' left';
-      const eng = val('fjModel'), skills = val('fjSkills'), start = val('fjStart'), region = val('fregion');
-      const parts = [];
-      if (eng) parts.push(eng);
-      if (skills) parts.push(skills);
-      if (start) parts.push('starting ' + (start === 'Just exploring' ? 'whenever — just exploring' : start));
-      if (region) parts.push('for ' + region);
-      if (briefLine) briefLine.textContent = parts.join(' · ');
-    }
-    form.addEventListener('input', update);
-
-    /* ── Sliding "thumb" that tracks the active tab ── */
-    const tabsEl = form.querySelector('.cx-tabs');
-    const thumb = tabsEl ? tabsEl.querySelector('.cx-tab-thumb') : null;
-    const moveThumb = (animate) => {
-      if (!thumb || !tabsEl) return;
-      const active = tabsEl.querySelector('.cx-tab.is-active');
-      if (!active) return;
-      const cr = tabsEl.getBoundingClientRect(), tr = active.getBoundingClientRect();
-      const x = tr.left - cr.left - tabsEl.clientLeft;
-      const y = tr.top - cr.top - tabsEl.clientTop;
-      if (!animate) thumb.style.transition = 'none';
-      thumb.style.width = tr.width + 'px';
-      thumb.style.height = tr.height + 'px';
-      thumb.style.transform = 'translate(' + x + 'px,' + y + 'px)';
-      if (!animate) { void thumb.offsetWidth; thumb.style.transition = ''; } // reflow, then re-enable
-    };
-    // Keep it aligned on viewport/layout changes and once fonts settle.
-    window.addEventListener('resize', () => moveThumb(false), { passive: true });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => moveThumb(false));
-
-    /* ── Channel tabs → swap the body: enquiry form / Cal calendar / WhatsApp ── */
-    const setMode = (m, animate) => {
-      mode = m;
-      form.dataset.mode = m;
-      tabs.forEach((t) => {
-        const active = t.dataset.mode === m;
-        t.classList.toggle('is-active', active);
-        t.setAttribute('aria-selected', active ? 'true' : 'false');
-      });
-      moveThumb(animate !== false);
-      if (briefBody) briefBody.toggleAttribute('hidden', m !== 'enquiry');
-      if (calBody) calBody.toggleAttribute('hidden', m !== 'call');
-      if (waBody) waBody.toggleAttribute('hidden', m !== 'whatsapp');
-      // The 5-dot meter only tracks the enquiry form — hide it for call/WhatsApp.
-      if (progress) progress.toggleAttribute('hidden', m !== 'enquiry');
-      if (m === 'call') mountCal();
-      if (m === 'whatsapp') syncWhatsapp();
-    };
-    tabs.forEach((t) => t.addEventListener('click', () => setMode(t.dataset.mode)));
-    if (tabCall) {
-      tabCall.addEventListener('pointerenter', warmCal, { once: true });
-      tabCall.addEventListener('focus', warmCal, { once: true });
-    }
-
-    /* ── Keep the WhatsApp preview + wa.me link in sync with the brief ── */
-    function syncWhatsapp() {
-      const text = waMessage();
-      if (waPreview) waPreview.textContent = text;
-      if (waOpen) waOpen.href = WA_BASE + '?text=' + encodeURIComponent(text);
-    }
-    if (waOpen) waOpen.addEventListener('click', () => {
-      track('generate_lead', { method: 'whatsapp', region: val('fregion') });
-    });
-
-    /* ── Build a WhatsApp opener message from the brief ── */
-    function waMessage() {
-      const name = val('fname').trim(), eng = val('fjModel'), skills = val('fjSkills'),
-            start = val('fjStart'), region = val('fregion');
-      let m = 'Hi Thinklens — ' + (name ? name + ' here. ' : '') + "I'd like to discuss an engagement";
-      const b = [];
-      if (eng) b.push(eng);
-      if (skills) b.push(skills);
-      if (start) b.push('starting ' + start);
-      if (region) b.push(region);
-      if (b.length) m += ' (' + b.join(' · ') + ')';
-      return m + '.';
-    }
-
-    /* ── Reset restores chip defaults + smart defaults ── */
-    const origReset = form.reset.bind(form);
-    form.reset = () => {
-      origReset();
-      groups.forEach((g) => {
-        const hidden = g.querySelector('input[type="hidden"]');
-        g.querySelectorAll('.chip').forEach((c) => c.classList.toggle('on', !!hidden.defaultValue && c.textContent.trim() === hidden.defaultValue));
-        hidden.value = hidden.defaultValue;
-      });
-      update();
-    };
-
-    /* ── Enquiry submit → Formspree (Book-a-call and WhatsApp have their own
-         actions in their panels) ── */
-    form.addEventListener('submit', async function (e) {
-      e.preventDefault();
-      $('replyto').value = val('femail');
-      if (!val('fregion') || !val('fenquiry')) {
-        msg.style.display = 'block'; msg.style.color = 'var(--err)';
-        msg.textContent = 'Please select your region and enquiry type.'; return;
-      }
-      cta.textContent = 'Sending…'; cta.disabled = true; msg.style.display = 'none';
-      const emailDomain = (val('femail').split('@')[1] || '').toLowerCase();
-      const leadType = FREE_MAIL.includes(emailDomain) ? 'free' : 'corporate';
-      const enquiryType = val('fenquiry');
-      const isMsa = /^(MSA|Master Service Agreement|Sub-Contracting)/.test(enquiryType);
-      form.querySelector('[name="_subject"]').value = isMsa
-        ? 'MSA / Partnership Enquiry — Thinklens Website'
-        : 'New Enquiry — Thinklens Website';
-      const data = new FormData(form);
-      data.append('lead_type', leadType);
-      data.append('email_domain', emailDomain);
-      try {
-        const res = await fetch('https://formspree.io/f/' + FORMSPREE_ID, {
-          method: 'POST', body: data, headers: { 'Accept': 'application/json' }
-        });
-        if (res.ok) {
-          track('generate_lead', { enquiry_type: enquiryType, region: val('fregion'), lead_type: leadType });
-          cta.classList.add('cx-cta-ok');
-          cta.textContent = '✓ Enquiry sent';
-          msg.style.display = 'block'; msg.style.color = '';
-          msg.textContent = "We've received your message — we'll be in touch shortly.";
-          form.reset();
-        } else { throw new Error('Server error'); }
-      } catch (err) {
-        cta.disabled = false;
-        cta.textContent = 'Send Enquiry';
-        msg.style.display = 'block'; msg.style.color = 'var(--err)';
-        msg.textContent = 'Something went wrong. Please email thinklensconsulting@gmail.com';
-      }
-    });
-
-    setMode('enquiry', false); // place the thumb without sliding on first load
-    update();
   })();
 
   /* ── Candidate Tracker (unlisted vendor intake → Formspree) ── */

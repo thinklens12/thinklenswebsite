@@ -1,205 +1,75 @@
-<!-- ══════════ CONTACT ══════════ -->
-<section id="contact">
-  <div class="cx">
+<!-- ══════════ CONTACT ══════════
+     One question, three answers. The rows are native <details>, so they open without JS, and the
+     form still posts to Formspree. main.js adds the calendar and sends the form in place. -->
+<section id="contact" aria-labelledby="contactHeading">
+  <div class="wrap">
+    <h2 id="contactHeading" class="section-h2 r">How would you like <span class="a">to talk?</span></h2>
 
-    <!-- Top strip -->
-    <div class="cx-top">
-      <div class="cx-eyebrow"><span class="cx-eyebrow-line" aria-hidden="true"></span>Get in touch</div>
-      <div class="cx-trust">India-based · IEC-authorized · Serving global partners</div>
+    <div class="cn-rows r">
+      <details class="cn-row">
+        <summary class="cn-head">
+          <h3><svg class="cn-ico cn-ico-write" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12.5 4H6a2.5 2.5 0 0 0-2.5 2.5V18A2.5 2.5 0 0 0 6 20.5h11.5A2.5 2.5 0 0 0 20 18v-6.5"/><path class="ln" pathLength="1" d="M7.5 17h7"/><path class="pen" pathLength="1" d="m8.5 13.7.8-3.1 7.9-7.9a1.65 1.65 0 0 1 2.3 2.3l-7.9 7.9Z"/></svg>Write to us</h3>
+          <span class="cn-sub">A short form with four fields</span>
+          <span class="cn-plus" aria-hidden="true"></span>
+        </summary>
+        <div class="cn-body">
+          <form class="cn-form" id="contactForm" action="https://formspree.io/f/xdapybyb" method="POST">
+            <div class="cn-f"><label for="fname">Name</label><input id="fname" name="name" type="text" autocomplete="name" required></div>
+            <div class="cn-f"><label for="femail">Work email</label><input id="femail" name="email" type="email" autocomplete="email" required></div>
+            <div class="cn-f cn-full">
+              <label for="fenquiry">What do you need help with?</label>
+              <select id="fenquiry" name="enquiry_type" required>
+                <option value="">Choose one</option>
+                <option>Business intelligence and reporting</option>
+                <option>Business analysis</option>
+                <option>Data governance and master data</option>
+                <option>ETL testing and validation</option>
+                <option>Data quality</option>
+                <option>SAP data</option>
+                <option>Project support, maintenance or training</option>
+                <option>A partnership or sub-contract (MSA)</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="cn-f cn-full"><label for="fmessage">Tell us a little about it</label><textarea id="fmessage" name="message" rows="4"></textarea></div>
+
+            <!-- Formspree plumbing -->
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+            <input type="hidden" name="_subject" value="New Enquiry — Thinklens Website">
+
+            <div class="cn-send">
+              <button type="submit" class="btn btn-primary">Send enquiry</button>
+              <p class="cn-msg" id="formMsg" role="status"></p>
+            </div>
+          </form>
+        </div>
+      </details>
+
+      <details class="cn-row" id="callRow">
+        <summary class="cn-head">
+          <h3><svg class="cn-ico cn-ico-call" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M6 5h12a2.5 2.5 0 0 1 2.5 2.5V18a2.5 2.5 0 0 1-2.5 2.5H6A2.5 2.5 0 0 1 3.5 18V7.5A2.5 2.5 0 0 1 6 5Z"/><path pathLength="1" d="M3.5 9.8h17"/><path class="ring" pathLength="1" d="M8 2.8v4"/><path class="ring" pathLength="1" d="M16 2.8v4"/><path class="tick" pathLength="1" d="m8.8 15 2.2 2.2 4.3-4.3"/></svg>Book a call</h3>
+          <span class="cn-sub">30 minutes, by video</span>
+          <span class="cn-plus" aria-hidden="true"></span>
+        </summary>
+        <div class="cn-body">
+          <div class="cn-cal" id="calInline" role="region" aria-label="Booking calendar">
+            <p class="cn-cal-wait"><a href="https://cal.com/think-lens-consulting-kui4bb/30min" target="_blank" rel="noopener">Open the booking calendar in a new tab</a></p>
+          </div>
+        </div>
+      </details>
+
+      <a class="cn-row cn-head" id="waOpen" href="https://wa.me/919676291788?text=Hi%20Thinklens%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">
+        <h3><svg class="cn-ico cn-ico-wa" viewBox="0 0 24 24" aria-hidden="true"><path class="bub" pathLength="1" d="m3 21 1.5-4.6a9.1 9.1 0 1 1 3.2 3.2Z"/><path class="tel" pathLength="1" d="m8.6 8.2 1.1-.3a.6.6 0 0 1 .7.4l.6 1.5a.6.6 0 0 1-.2.7l-.7.6a5.6 5.6 0 0 0 2.8 2.8l.6-.7a.6.6 0 0 1 .7-.2l1.5.6a.6.6 0 0 1 .4.7l-.3 1.1a.9.9 0 0 1-.9.7 7.4 7.4 0 0 1-7-7 .9.9 0 0 1 .7-.9Z"/></svg>WhatsApp</h3>
+        <span class="cn-sub">Opens a chat with us</span>
+        <svg class="cn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
     </div>
 
-    <div class="cx-grid">
-
-      <!-- ══ Left rail ══ -->
-      <div class="cx-rail r">
-        <h2 class="cx-h">Ready to<br>expand your<br><span class="cx-serif">capacity?</span></h2>
-        <p class="cx-deck">Tell us about the reporting, data quality or analytics work you have in mind, and how you'd like to engage.</p>
-
-        <!-- Reach us -->
-        <div class="cx-reach">
-          <div class="cx-reach-label">Reach us</div>
-          <a class="cx-reach-row" href="mailto:hello@thinklens.in"><span class="cx-reach-for">New projects</span> hello@thinklens.in</a>
-          <a class="cx-reach-row" href="mailto:partnerships@thinklens.in"><span class="cx-reach-for">Partnerships</span> partnerships@thinklens.in</a>
-          <a class="cx-reach-row" href="mailto:info@thinklens.in"><span class="cx-reach-for">General enquiries</span> info@thinklens.in</a>
-          <a class="cx-reach-row" href="tel:+919676291788"><span class="cx-reach-for">Phone</span> +91 96762 91788</a>
-        </div>
-
-        <!-- Give-first: free guides, no email wall -->
-        <div class="cx-guides">
-          <div class="cx-guides-label">Before you even say hello</div>
-          <p class="cx-guides-p">Take these with you — free, no email wall, no strings:</p>
-          <a class="cx-guide" href="{{HOME}}resources/etl-testing-tools-checklist/">
-            <span class="cx-guide-num">01</span>
-            <span class="cx-guide-label">ETL Testing Tools Checklist</span>
-          </a>
-          <a class="cx-guide" href="{{HOME}}resources/power-bi-vs-tableau-vs-spotfire/">
-            <span class="cx-guide-num">02</span>
-            <span class="cx-guide-label">Power BI vs Tableau vs Spotfire</span>
-          </a>
-          <a class="cx-guide" href="{{HOME}}resources/what-is-etl-testing/">
-            <span class="cx-guide-num">03</span>
-            <span class="cx-guide-label">What is ETL Testing? A plain-English guide</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- ══ Right: brief builder ══ -->
-      <form class="cx-form r" id="contactForm" data-mode="enquiry">
-
-        <!-- Channel tabs — pick how you'd like to reach us -->
-        <div class="cx-tabs" role="tablist" aria-label="How would you like to start?">
-          <span class="cx-tab-thumb" aria-hidden="true"></span>
-          <button type="button" class="cx-tab is-active" id="tabEnquiry" role="tab" aria-selected="true" data-mode="enquiry">
-            <svg class="cx-tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-            <span>Send an enquiry</span>
-          </button>
-          <button type="button" class="cx-tab" id="tabCall" role="tab" aria-selected="false" data-mode="call">
-            <svg class="cx-tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 3v3M16 3v3"/></svg>
-            <span>Book a call</span>
-          </button>
-          <button type="button" class="cx-tab" id="tabWhatsapp" role="tab" aria-selected="false" data-mode="whatsapp">
-            <svg class="cx-tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-            <span>WhatsApp Chat</span>
-          </button>
-        </div>
-
-        <!-- Progress: 5 quick steps, dots fill as they're completed -->
-        <div class="cx-progress">
-          <div class="cx-dots" id="fjDots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-          <div class="cx-progress-label" id="fjLabel" aria-live="polite"></div>
-        </div>
-
-        <!-- Brief body: shown for enquiry + WhatsApp -->
-        <div id="briefBody">
-
-          <!-- Step 01 · Engagement -->
-          <div class="cx-step">
-            <div class="cx-step-n">01<span>Engagement</span></div>
-            <div class="cx-chips" data-multi="0">
-              <input type="hidden" name="engagement_model" id="fjModel" value="Time & Materials">
-              <button type="button" class="chip on">Time &amp; Materials</button>
-              <button type="button" class="chip">Fixed-Scope</button>
-              <button type="button" class="chip">MSA Sub-Contract</button>
-            </div>
-          </div>
-
-          <!-- Step 02 · Expertise -->
-          <div class="cx-step">
-            <div class="cx-step-n">02<span>Expertise</span></div>
-            <div class="cx-chips" data-multi="1">
-              <input type="hidden" name="expertise" id="fjSkills" value="">
-              <button type="button" class="chip">Power BI</button>
-              <button type="button" class="chip">Tableau</button>
-              <button type="button" class="chip">ETL Testing</button>
-              <button type="button" class="chip">Data Engineering</button>
-              <button type="button" class="chip">Technical BA</button>
-              <button type="button" class="chip">Training</button>
-            </div>
-          </div>
-
-          <!-- Step 03 · Start window -->
-          <div class="cx-step">
-            <div class="cx-step-n">03<span>Start window</span></div>
-            <div class="cx-chips" data-multi="0">
-              <input type="hidden" name="start_window" id="fjStart" value="">
-              <button type="button" class="chip">ASAP</button>
-              <button type="button" class="chip">2&#8211;4 weeks</button>
-              <button type="button" class="chip">Just exploring</button>
-            </div>
-          </div>
-
-          <!-- Step 04 · Details -->
-          <div class="cx-step">
-            <div class="cx-step-n">04<span>Details</span></div>
-            <div class="cx-fields">
-              <div class="cx-fg"><label for="fname">Name</label><input id="fname" name="name" type="text" placeholder="John Smith" required></div>
-              <div class="cx-fg"><label for="fcompany">Company</label><input id="fcompany" name="company" type="text" placeholder="Staffing Agency Inc." required></div>
-              <div class="cx-fg cx-fg-full"><label for="femail">Business email</label><input id="femail" name="email" type="email" placeholder="john@company.com" required></div>
-              <div class="cx-fg">
-                <label for="fregion">Region</label>
-                <select id="fregion" name="region" required>
-                  <option value="">Select region…</option>
-                  <option selected>United States</option><option>United Kingdom</option><option>Canada</option>
-                  <option>Australia</option><option>Germany</option><option>Netherlands</option>
-                  <option>Singapore</option><option>UAE / Middle East</option><option>Other</option>
-                </select>
-              </div>
-              <div class="cx-fg">
-                <label for="fenquiry">Enquiry type</label>
-                <select id="fenquiry" name="enquiry_type" required>
-                  <option value="">Select type…</option>
-                  <option selected>Project Support / Overflow</option>
-                  <option>Support &amp; Maintenance</option>
-                  <option>Training &amp; Enablement</option>
-                  <option>Data &amp; BI Project</option>
-                  <option>MSA / Sub-Contracting (agencies)</option>
-                  <option>General Enquiry</option>
-                </select>
-              </div>
-              <div class="cx-fg cx-fg-full"><label for="fmessage">Message</label><textarea id="fmessage" name="message" rows="3" placeholder="e.g., We need a data governance consultant on a Time &amp; Materials basis — plus any client or pipeline context."></textarea></div>
-            </div>
-          </div>
-
-          <!-- Live brief -->
-          <div class="cx-brief">
-            <span class="cx-brief-label">Your brief</span>
-            <span class="cx-brief-line" id="fjBrief"></span>
-          </div>
-
-          <!-- Formspree plumbing -->
-          <input type="text" name="_gotcha" style="display:none">
-          <input type="hidden" name="_subject" value="New Enquiry — Thinklens Website">
-          <input type="hidden" name="_replyto" id="replyto">
-
-          <!-- Primary action (enquiry only) -->
-          <button type="submit" class="cx-cta" id="submitBtn">Send Enquiry</button>
-          <div class="cx-reply">Typically replies within the hour.</div>
-          <p id="formMsg"></p>
-        </div><!-- /briefBody -->
-
-        <!-- Call body: Cal.com inline calendar (lazy-mounted on first open) -->
-        <div id="calBody" class="cx-cal" hidden>
-          <p class="cx-cal-deck">Pick a 30-minute slot that suits you — we'll meet remotely, no prep needed.</p>
-          <div class="cal-embed" id="calForm">
-            <div id="cal-inline-form" role="region" aria-label="Booking calendar">
-              <div class="cal-loading"><span class="cal-spinner" aria-hidden="true"></span><span>Loading calendar…</span></div>
-            </div>
-          </div>
-        </div><!-- /calBody -->
-
-        <!-- WhatsApp body: a chat preview + one-tap handoff to wa.me -->
-        <div id="waBody" class="cx-wa" hidden>
-          <p class="cx-cal-deck">Prefer a quick chat? Message us on WhatsApp — we usually reply within the hour.</p>
-          <div class="cx-wa-card">
-            <div class="cx-wa-head">
-              <span class="cx-wa-avatar" aria-hidden="true">
-                <svg viewBox="0 0 139 144" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="m69.5 139.9c36.451 0 66-29.303 66-65.45s-29.549-65.45-66-65.45c-36.4508 0-66 29.303-66 65.45s29.5492 65.45 66 65.45z" stroke="#fff" stroke-width="9"/>
-                  <circle cx="69.5" cy="75" r="38.5" fill="#007AFF"/>
-                  <circle cx="25" cy="23.5" r="13.5" fill="#007AFF"/>
-                  <circle cx="110" cy="127.5" r="13.5" fill="#007AFF"/>
-                </svg>
-              </span>
-              <span class="cx-wa-id">
-                <span class="cx-wa-name">Thinklens Consulting</span>
-                <span class="cx-wa-status"><span class="cx-wa-dot"></span>online</span>
-              </span>
-              <span class="cx-wa-glyph" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-              </span>
-            </div>
-            <div class="cx-wa-thread">
-              <p class="cx-wa-bubble" id="waPreview">Hi Thinklens — I'd like to discuss an engagement.</p>
-              <p class="cx-wa-hint">Tip: pick your engagement and expertise on the enquiry tab first and we'll add them to your message.</p>
-            </div>
-          </div>
-          <a class="cx-cta cx-cta-wa" id="waOpen" href="https://wa.me/919676291788" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-            Open WhatsApp Chat
-          </a>
-        </div><!-- /waBody -->
-      </form>
-
-    </div>
+    <dl class="cn-reach r">
+      <div><dt>New projects</dt><dd><a href="mailto:hello@thinklens.in">hello@thinklens.in</a></dd></div>
+      <div><dt>Partnerships</dt><dd><a href="mailto:partnerships@thinklens.in">partnerships@thinklens.in</a></dd></div>
+      <div><dt>General enquiries</dt><dd><a href="mailto:info@thinklens.in">info@thinklens.in</a></dd></div>
+      <div><dt>Phone</dt><dd><a href="tel:+919676291788">+91 96762 91788</a></dd></div>
+    </dl>
   </div>
 </section>

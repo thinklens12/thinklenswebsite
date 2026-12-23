@@ -445,41 +445,50 @@ document.addEventListener('DOMContentLoaded', function() {
     track('cta_click', { label: (cta.textContent || '').trim().slice(0, 60) });
   });
 
-  /* ── Contact: brief builder (imported "Contact Section v2" design) ──
-     One unified form; three channels via the tabs. The 5-dot meter + live
-     "Your brief" line update as chips/fields are filled. The primary button
-     routes by channel: Send an enquiry → Formspree; Book a call → Cal.com
-     inline calendar (lazy-mounted); WhatsApp Chat → wa.me with the brief
-     prefilled. Smart defaults keep the meter off zero. */
+  /* ── Contact: three ways to talk ──
+     The rows are native <details>. "Write to us" posts to Formspree without leaving the page,
+     "Book a call" mounts the Cal.com calendar the first time it opens, WhatsApp is a plain link. */
   (() => {
     const form = document.getElementById('contactForm');
     if (!form) return;
-    const $ = (id) => document.getElementById(id);
-    const val = (id) => ($(id) || { value: '' }).value;
-
-    const cta = $('submitBtn'), msg = $('formMsg');
-    const briefBody = $('briefBody'), calBody = $('calBody'), waBody = $('waBody');
-    const progress = form.querySelector('.cx-progress');
-    const waPreview = $('waPreview'), waOpen = $('waOpen');
-    const tabs = [...document.querySelectorAll('.cx-tab')];
-    const groups = [...form.querySelectorAll('.cx-chips')];
-    const dots = $('fjDots') ? [...$('fjDots').children] : [];
-    const progLabel = $('fjLabel'), briefLine = $('fjBrief');
-    const msgField = $('fmessage');
-
-    const CAL_LINK = 'think-lens-consulting-kui4bb/30min';
-    const WA_BASE = 'https://wa.me/919676291788';
-    const FORMSPREE_ID = 'xdapybyb';
+    const cta = form.querySelector('[type="submit"]'), label = cta.textContent;
+    const msg = document.getElementById('formMsg');
     // Consumer mail providers — anything else is treated as a corporate domain.
     const FREE_MAIL = ['gmail.com','yahoo.com','outlook.com','hotmail.com','live.com','icloud.com','proton.me','protonmail.com','aol.com','mail.com','gmx.com','yandex.com','zoho.com','rediffmail.com'];
-    let mode = 'enquiry';
 
-    /* ── Cal.com lazy mount (only when "Book a call" is first opened) ── */
-    const calForm = $('calForm'), calMount = $('cal-inline-form'), tabCall = $('tabCall');
-    let scriptReady = false, mounted = false;
+    const say = (text, bad) => { msg.textContent = text; msg.classList.toggle('bad', !!bad); };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      cta.disabled = true; cta.textContent = 'Sending…'; say('');
+      const data = new FormData(form);
+      const type = data.get('enquiry_type');
+      const domain = (data.get('email').split('@')[1] || '').toLowerCase();
+      const lead = FREE_MAIL.includes(domain) ? 'free' : 'corporate';
+      if (type.includes('MSA')) data.set('_subject', 'MSA / Partnership Enquiry — Thinklens Website');
+      data.set('_replyto', data.get('email'));
+      data.set('lead_type', lead);
+      data.set('email_domain', domain);
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error('Server error');
+        track('generate_lead', { enquiry_type: type, lead_type: lead });
+        form.reset();
+        say("Thank you. We've received your message and will be in touch.");
+      } catch (err) {
+        say('Something went wrong. Please email thinklensconsulting@gmail.com', true);
+      }
+      cta.disabled = false; cta.textContent = label;
+    });
+
+    document.getElementById('waOpen').addEventListener('click', () => track('generate_lead', { method: 'whatsapp' }));
+
+    /* Cal.com: fetch its script when the visitor reaches for the row, mount on first open. */
+    const row = document.getElementById('callRow'), box = document.getElementById('calInline');
+    const CAL_LINK = 'think-lens-consulting-kui4bb/30min';
+    let warm = false, mounted = false;
     const warmCal = () => {
-      if (scriptReady || !calForm) return;
-      scriptReady = true;
+      if (warm) return;
+      warm = true;
       (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement('script')).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === 'string') { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ['initNamespace', namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, 'https://app.cal.com/embed/embed.js', 'init');
       window.Cal('init', { origin: 'https://cal.com' });
       window.Cal('ui', {
@@ -490,184 +499,16 @@ document.addEventListener('DOMContentLoaded', function() {
       });
       window.Cal('preload', { calLink: CAL_LINK });
     };
-    const mountCal = () => {
-      if (mounted || !calForm) return;
+    row.querySelector('summary').addEventListener('pointerenter', warmCal, { once: true });
+    row.addEventListener('toggle', () => {
+      if (!row.open || mounted) return;
       mounted = true;
       warmCal();
-      window.Cal('inline', {
-        elementOrSelector: '#cal-inline-form',
-        calLink: CAL_LINK,
-        layout: 'month_view',
-        config: { theme: 'dark' },
-      });
-      window.Cal('on', { action: 'linkReady', callback: () => {
-        calForm.classList.add('is-loaded');
-        const l = calMount.querySelector('.cal-loading');
-        if (l) l.style.display = 'none';
-      }});
-      window.Cal('on', { action: 'bookingSuccessful', callback: () => {
-        track('book_appointment', { method: 'cal.com' });
-      }});
-    };
-
-    /* ── Chips → hidden inputs ── */
-    groups.forEach((g) => {
-      const multi = g.dataset.multi === '1';
-      const hidden = g.querySelector('input[type="hidden"]');
-      g.querySelectorAll('.chip').forEach((ch) => ch.addEventListener('click', () => {
-        if (multi) ch.classList.toggle('on');
-        else { g.querySelectorAll('.chip').forEach((c) => c.classList.remove('on')); ch.classList.add('on'); }
-        hidden.value = [...g.querySelectorAll('.chip.on')].map((c) => c.textContent.trim()).join(', ');
-        update();
-      }));
+      window.Cal('inline', { elementOrSelector: '#calInline', calLink: CAL_LINK, layout: 'month_view', config: { theme: 'dark' } });
+      // Until then the link to the calendar stays, so a blocked script is not a dead end.
+      window.Cal('on', { action: 'linkReady', callback: () => box.classList.add('ready') });
+      window.Cal('on', { action: 'bookingSuccessful', callback: () => track('book_appointment', { method: 'cal.com' }) });
     });
-
-    /* ── 5-dot progress + live brief line ── */
-    function update() {
-      const checks = [
-        !!val('fname').trim(),
-        !!val('femail').trim(),
-        !!val('fjSkills'),
-        !!val('fjStart'),
-        !!(msgField && msgField.value.trim()),
-      ];
-      const done = checks.filter(Boolean).length, left = checks.length - done;
-      dots.forEach((d, i) => d.classList.toggle('on', checks[i]));
-      if (progLabel) progLabel.textContent = left === 0
-        ? 'All set — ready to send'
-        : left + ' quick step' + (left === 1 ? '' : 's') + ' left';
-      const eng = val('fjModel'), skills = val('fjSkills'), start = val('fjStart'), region = val('fregion');
-      const parts = [];
-      if (eng) parts.push(eng);
-      if (skills) parts.push(skills);
-      if (start) parts.push('starting ' + (start === 'Just exploring' ? 'whenever — just exploring' : start));
-      if (region) parts.push('for ' + region);
-      if (briefLine) briefLine.textContent = parts.join(' · ');
-    }
-    form.addEventListener('input', update);
-
-    /* ── Sliding "thumb" that tracks the active tab ── */
-    const tabsEl = form.querySelector('.cx-tabs');
-    const thumb = tabsEl ? tabsEl.querySelector('.cx-tab-thumb') : null;
-    const moveThumb = (animate) => {
-      if (!thumb || !tabsEl) return;
-      const active = tabsEl.querySelector('.cx-tab.is-active');
-      if (!active) return;
-      const cr = tabsEl.getBoundingClientRect(), tr = active.getBoundingClientRect();
-      const x = tr.left - cr.left - tabsEl.clientLeft;
-      const y = tr.top - cr.top - tabsEl.clientTop;
-      if (!animate) thumb.style.transition = 'none';
-      thumb.style.width = tr.width + 'px';
-      thumb.style.height = tr.height + 'px';
-      thumb.style.transform = 'translate(' + x + 'px,' + y + 'px)';
-      if (!animate) { void thumb.offsetWidth; thumb.style.transition = ''; } // reflow, then re-enable
-    };
-    // Keep it aligned on viewport/layout changes and once fonts settle.
-    window.addEventListener('resize', () => moveThumb(false), { passive: true });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => moveThumb(false));
-
-    /* ── Channel tabs → swap the body: enquiry form / Cal calendar / WhatsApp ── */
-    const setMode = (m, animate) => {
-      mode = m;
-      form.dataset.mode = m;
-      tabs.forEach((t) => {
-        const active = t.dataset.mode === m;
-        t.classList.toggle('is-active', active);
-        t.setAttribute('aria-selected', active ? 'true' : 'false');
-      });
-      moveThumb(animate !== false);
-      if (briefBody) briefBody.toggleAttribute('hidden', m !== 'enquiry');
-      if (calBody) calBody.toggleAttribute('hidden', m !== 'call');
-      if (waBody) waBody.toggleAttribute('hidden', m !== 'whatsapp');
-      // The 5-dot meter only tracks the enquiry form — hide it for call/WhatsApp.
-      if (progress) progress.toggleAttribute('hidden', m !== 'enquiry');
-      if (m === 'call') mountCal();
-      if (m === 'whatsapp') syncWhatsapp();
-    };
-    tabs.forEach((t) => t.addEventListener('click', () => setMode(t.dataset.mode)));
-    if (tabCall) {
-      tabCall.addEventListener('pointerenter', warmCal, { once: true });
-      tabCall.addEventListener('focus', warmCal, { once: true });
-    }
-
-    /* ── Keep the WhatsApp preview + wa.me link in sync with the brief ── */
-    function syncWhatsapp() {
-      const text = waMessage();
-      if (waPreview) waPreview.textContent = text;
-      if (waOpen) waOpen.href = WA_BASE + '?text=' + encodeURIComponent(text);
-    }
-    if (waOpen) waOpen.addEventListener('click', () => {
-      track('generate_lead', { method: 'whatsapp', region: val('fregion') });
-    });
-
-    /* ── Build a WhatsApp opener message from the brief ── */
-    function waMessage() {
-      const name = val('fname').trim(), eng = val('fjModel'), skills = val('fjSkills'),
-            start = val('fjStart'), region = val('fregion');
-      let m = 'Hi Thinklens — ' + (name ? name + ' here. ' : '') + "I'd like to discuss an engagement";
-      const b = [];
-      if (eng) b.push(eng);
-      if (skills) b.push(skills);
-      if (start) b.push('starting ' + start);
-      if (region) b.push(region);
-      if (b.length) m += ' (' + b.join(' · ') + ')';
-      return m + '.';
-    }
-
-    /* ── Reset restores chip defaults + smart defaults ── */
-    const origReset = form.reset.bind(form);
-    form.reset = () => {
-      origReset();
-      groups.forEach((g) => {
-        const hidden = g.querySelector('input[type="hidden"]');
-        g.querySelectorAll('.chip').forEach((c) => c.classList.toggle('on', !!hidden.defaultValue && c.textContent.trim() === hidden.defaultValue));
-        hidden.value = hidden.defaultValue;
-      });
-      update();
-    };
-
-    /* ── Enquiry submit → Formspree (Book-a-call and WhatsApp have their own
-         actions in their panels) ── */
-    form.addEventListener('submit', async function (e) {
-      e.preventDefault();
-      $('replyto').value = val('femail');
-      if (!val('fregion') || !val('fenquiry')) {
-        msg.style.display = 'block'; msg.style.color = 'var(--err)';
-        msg.textContent = 'Please select your region and enquiry type.'; return;
-      }
-      cta.textContent = 'Sending…'; cta.disabled = true; msg.style.display = 'none';
-      const emailDomain = (val('femail').split('@')[1] || '').toLowerCase();
-      const leadType = FREE_MAIL.includes(emailDomain) ? 'free' : 'corporate';
-      const enquiryType = val('fenquiry');
-      const isMsa = /^(MSA|Master Service Agreement|Sub-Contracting)/.test(enquiryType);
-      form.querySelector('[name="_subject"]').value = isMsa
-        ? 'MSA / Partnership Enquiry — Thinklens Website'
-        : 'New Enquiry — Thinklens Website';
-      const data = new FormData(form);
-      data.append('lead_type', leadType);
-      data.append('email_domain', emailDomain);
-      try {
-        const res = await fetch('https://formspree.io/f/' + FORMSPREE_ID, {
-          method: 'POST', body: data, headers: { 'Accept': 'application/json' }
-        });
-        if (res.ok) {
-          track('generate_lead', { enquiry_type: enquiryType, region: val('fregion'), lead_type: leadType });
-          cta.classList.add('cx-cta-ok');
-          cta.textContent = '✓ Enquiry sent';
-          msg.style.display = 'block'; msg.style.color = '';
-          msg.textContent = "We've received your message — we'll be in touch shortly.";
-          form.reset();
-        } else { throw new Error('Server error'); }
-      } catch (err) {
-        cta.disabled = false;
-        cta.textContent = 'Send Enquiry';
-        msg.style.display = 'block'; msg.style.color = 'var(--err)';
-        msg.textContent = 'Something went wrong. Please email thinklensconsulting@gmail.com';
-      }
-    });
-
-    setMode('enquiry', false); // place the thumb without sliding on first load
-    update();
   })();
 
   /* ── Candidate Tracker (unlisted vendor intake → Formspree) ── */
