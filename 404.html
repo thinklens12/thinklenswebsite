@@ -300,6 +300,8 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   opacity:0;animation:fadeIn 1s .2s var(--ease) forwards;
 }
 .hero-mark img,.hero-mark canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-mark canvas,.hero-mark.live img{opacity:0}       /* the still, until every frame is in; never both */
+.hero-mark.live canvas{opacity:1}
 @media(max-width:900px){
   .hero-mark{position:relative;top:auto;right:auto;transform:none;width:min(80vw,340px);margin:84px auto -24px;order:-1}
 }
@@ -1974,9 +1976,10 @@ document.addEventListener('DOMContentLoaded', function() {
       };
       return {
         show(p) { want = clamp(p, 0, count - 1); draw(); },
-        // Fetch the first `limit` frames, once each. Resolves to whether there is anything to show.
-        load(limit = count) {
-          return Promise.all(Array.from({ length: limit }, (_, i) => {
+        // Fetch frames `from` to `limit`, once each. Resolves to whether there is anything to show.
+        load(from = 0, limit = count) {
+          return Promise.all(Array.from({ length: limit - from }, (_, n) => {
+            const i = from + n;
             if (frames[i]) return frames[i].done;
             const img = frames[i] = new Image();
             img.src = dir + String(i).padStart(2, '0') + '.webp';
@@ -2004,21 +2007,67 @@ document.addEventListener('DOMContentLoaded', function() {
       return go;
     };
 
-    /* Hero: the mark turns to follow the pointer, or turns with the scroll on touch screens. */
+    // Like follow(), for several values at once, but it also builds up speed gently: a spring that
+    // never overshoots. `rate` is how eager it is. Exact at any frame rate.
+    const spring = (start, rate, apply) => {
+      const now = [...start], speed = start.map(() => 0);
+      let target = [...start], running = false, last = 0;
+      const step = (t) => {
+        const dt = Math.min(.1, (t - last) / 1000), k = Math.exp(-rate * dt);
+        last = t;
+        running = false;
+        now.forEach((v, i) => {
+          const gap = v - target[i], push = (speed[i] + rate * gap) * dt;
+          now[i] = target[i] + (gap + push) * k;
+          speed[i] = (speed[i] - rate * push) * k;
+          if (Math.abs(now[i] - target[i]) > .002 || Math.abs(speed[i]) > .02) running = true;
+          else { now[i] = target[i]; speed[i] = 0; }
+        });
+        apply(now);
+        if (running) requestAnimationFrame(step);
+      };
+      return (to) => {
+        target = to;
+        if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
+      };
+    };
+
+    /* Hero: the mark turns to face the pointer, or turns with the scroll on touch screens. The
+       frames turn it left and right; a slight tilt of the canvas does up and down. */
     if (markCanvas && !still) {
-      const LAST = 12, MID = LAST / 2;
+      const LAST = 40, MID = LAST / 2, TILT = 7;
+      const hover = window.matchMedia('(hover:hover)').matches;
       const mark = reel(markCanvas, '/images/home/mark/', LAST + 1, true);
-      const turn = follow(MID, 190, mark.show);
-      const hero = document.getElementById('hero');
+      const turn = spring([MID, 0], 7.5, ([frame, tilt]) => {
+        mark.show(frame);
+        markCanvas.style.transform = tilt || frame !== MID
+          ? 'perspective(1100px) translate(' + ((frame - MID) / MID * 8).toFixed(2) + 'px,' + (-tilt).toFixed(2) + 'px) rotateX(' + tilt.toFixed(3) + 'deg)' : '';
+      });
+      // Rest on a whole frame, never on a blend of two.
+      const face = (x, y) => turn([Math.round(MID + clamp(x, -1, 1) * MID), clamp(y, -1, 1) * -TILT]);
+      let ready = false, pointer = null;
+      const aim = () => {                                                      // full turn half a screen away
+        const box = markCanvas.parentElement.getBoundingClientRect();
+        const curve = (v) => Math.sin(clamp(v, -1, 1) * Math.PI / 2);
+        face(curve((pointer[0] - box.left - box.width / 2) / (innerWidth * .6)), curve((pointer[1] - box.top - box.height / 2) / (innerHeight * .7)));
+      };
+      const scrolled = () => { if (scrollY < innerHeight) face(scrollY / innerHeight, scrollY / innerHeight * .6); };
       mark.show(MID);
-      window.addEventListener('load', () => mark.load());
-      if (window.matchMedia('(hover:hover)').matches) {
-        hero.addEventListener('pointermove', (e) => turn(e.clientX / innerWidth * LAST));
-        hero.addEventListener('pointerleave', () => turn(MID));
+      window.addEventListener('load', () => mark.load(hover ? 0 : MID).then((ok) => {   // scrolling only turns it one way
+        if (!ok) return;
+        ready = true;
+        markCanvas.parentElement.classList.add('live');
+        if (!hover) scrolled(); else if (pointer) aim();
+      }));
+      if (hover) {
+        window.addEventListener('pointermove', (e) => {
+          if (scrollY > innerHeight) return;
+          pointer = [e.clientX, e.clientY];
+          if (ready) aim();
+        });
+        document.documentElement.addEventListener('pointerleave', () => { pointer = null; if (ready) face(0, 0); });
       } else {
-        window.addEventListener('scroll', () => {
-          if (scrollY < innerHeight) turn(MID + clamp(scrollY / innerHeight, 0, 1) * MID);
-        }, { passive: true });
+        window.addEventListener('scroll', () => { if (ready) scrolled(); }, { passive: true });
       }
     }
 
@@ -2046,7 +2095,7 @@ document.addEventListener('DOMContentLoaded', function() {
         };
         requestAnimationFrame(step);
       };
-      film.load(1).then((ok) => {
+      film.load(0, 1).then((ok) => {
         if (!ok) return;                                                       // no picture: the still stays
         show(0);
         svc.classList.add('film');
@@ -2102,7 +2151,7 @@ document.addEventListener('DOMContentLoaded', function() {
       const set = (v) => {
         if (v === on) return;
         on = v;
-        film.load(1).then((ok) => {
+        film.load(0, 1).then((ok) => {
           if (!ok || v !== on) return;                                         // no picture: the wireframe stays
           if (reduceMotion) { wipe(+on); return; }                             // solid at once, and still
           run();
@@ -2110,7 +2159,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
       };
       new IntersectionObserver((entries, io) => {                              // one frame each, ready early
-        if (entries.some((e) => e.isIntersecting)) { io.disconnect(); film.load(1); }
+        if (entries.some((e) => e.isIntersecting)) { io.disconnect(); film.load(0, 1); }
       }, { rootMargin: '600px' }).observe(art);
       if (touch) {                                                             // no pointer: the card in mid-screen
         new IntersectionObserver((entries) => set(entries[entries.length - 1].intersectionRatio > .6),

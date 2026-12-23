@@ -264,6 +264,8 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   opacity:0;animation:fadeIn 1s .2s var(--ease) forwards;
 }
 .hero-mark img,.hero-mark canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-mark canvas,.hero-mark.live img{opacity:0}       /* the still, until every frame is in; never both */
+.hero-mark.live canvas{opacity:1}
 @media(max-width:900px){
   .hero-mark{position:relative;top:auto;right:auto;transform:none;width:min(80vw,340px);margin:84px auto -24px;order:-1}
 }

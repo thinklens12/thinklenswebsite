@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render the homepage's 3D frames: the hero mark and the services stack.
 
-  python3 scripts/gen-home-3d.py mark      13 frames, the logo turning -13 to +13 degrees
+  python3 scripts/gen-home-3d.py mark      41 frames, the logo turning -16 to +16 degrees
   python3 scripts/gen-home-3d.py stack     41 frames, the six layers opening
   python3 scripts/gen-home-3d.py scene stack 1.0 out.json    write one scene, render nothing
 
@@ -110,7 +110,8 @@ def mark(yaw):
     }
     for name, pos in [("d1", [-44.5, 51.5, 0]), ("d2", [40.5, -52.5, 0])]:
         parts[name] = {"parent": "root", "shape": "sphere", "radius": 13.5, "sides": 128, "material": "blue", "pos": pos}
-    parts["core"] = {"parent": "root", "pos": [0, 0, 0], "rot": [0, -14, 0]}   # brightest side forward
+    # Brightest side forward. The core turns 65% as far as the ring, so the two slide past each other.
+    parts["core"] = {"parent": "root", "pos": [0, 0, 0], "rot": [0, round(-14 - .35 * yaw, 3), 0]}
     parts["ax"] = {"parent": "core", "pos": [0, 0, 0], "rot": [0, 0, -62]}
     for i in range(n):
         lo, hi = cuts[i] + .35 * (i > 0), cuts[i + 1] - .35 * (i < n - 1)
@@ -178,7 +179,7 @@ def write_panorama(path, softboxes=SOFTBOXES, width=1024, height=512):
 
 # ── Render ──────────────────────────────────────────────────────────────────
 JOBS = {   # value of each frame, render width, samples per pixel, WebP quality, crop
-    "mark": ([round(-13 + i * 26 / 12, 3) for i in range(13)], 1000, 128, 80, None),
+    "mark": ([round(-16 + i * .8, 3) for i in range(41)], 1000, 128, 74, None),
     "stack": ([round(i / 40, 4) for i in range(41)], 900, 96, 78, CROP),
 }
 
