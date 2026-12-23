@@ -53,6 +53,7 @@ Typical start: 1–2 weeks from signed SOW; 5 business days for pre-vetted skill
 - [/case-studies/medical-technology-data-reporting/](https://www.thinklens.in/case-studies/medical-technology-data-reporting/) — Medical technology, completed: functional specifications, data models, source precedence rules and Power BI report definitions across SAP and Salesforce.
 - [/case-studies/cpg-master-data-governance/](https://www.thinklens.in/case-studies/cpg-master-data-governance/) — Consumer packaged goods, completed: Material Master stewardship, lineage and data quality reviews across SAP ECC and SAP S/4HANA, with Informatica IDMC and Databricks.
 - [/case-studies/pharmaceutical-data-quality/](https://www.thinklens.in/case-studies/pharmaceutical-data-quality/) — Pharmaceuticals & life sciences, ongoing: data quality metrics, validation rules, root cause analysis and governance documentation.
+- [/partnerships/](https://www.thinklens.in/partnerships/) — Three ways to work with Thinklens: direct enterprise engagements, partner-led engagements (a staffing agency, consulting company or technology service provider brings Thinklens to its own client and keeps the relationship), and offshore delivery from India. Includes what a partner can rely on and what to send first.
 - [/engagement-models/](https://www.thinklens.in/engagement-models/) — The four engagement shapes Thinklens supports: T&M, Fixed-Scope, MSA Sub-Contracting (the primary shape), and B2B Freelance Consultant. Also documents the kickoff sequence (discovery → CV/scope → SOW + NDA).
 
 ## Resources (guides)

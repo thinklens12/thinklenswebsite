@@ -959,8 +959,8 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   transition:var(--reveal);
 }
 @media(min-width:781px){                               /* cards in a grid arrive 60ms apart */
-  :is(.exp-grid,.res-grid,.cs-grid,.sh-grid,.trust-grid,.ab-parts) > .r:nth-child(4n+2){--wait:.06s}
-  :is(.exp-grid,.res-grid,.cs-grid,.sh-grid,.trust-grid,.ab-parts) > .r:nth-child(4n+3){--wait:.12s}
+  :is(.exp-grid,.res-grid,.cs-grid,.sh-grid,.trust-grid,.ab-parts,.pt-grid,.pt-list) > .r:nth-child(4n+2){--wait:.06s}
+  :is(.exp-grid,.res-grid,.cs-grid,.sh-grid,.trust-grid,.ab-parts,.pt-grid,.pt-list) > .r:nth-child(4n+3){--wait:.12s}
   :is(.exp-grid,.res-grid,.cs-grid,.sh-grid,.trust-grid) > .r:nth-child(4n+4){--wait:.18s}
 }
 
@@ -1328,6 +1328,47 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   .ab-parts img{grid-row:1/3;width:128px;margin:-8px 0 0 -14px}
   .ab-parts h3{align-self:end}
   .ab-parts p{margin-top:6px;align-self:start}
+}
+
+/* ═══════════ PARTNERSHIPS ═══════════ */
+.pt-models{padding-bottom:112px}
+:is(.pt-terms,.pt-start){padding:112px 0}
+/* Three models side by side. Subgrid keeps the same line level across the columns. */
+.pt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+.pt-grid article{display:grid;grid-template-rows:subgrid;grid-row:span 6;align-content:start}
+.pt-pic{margin-bottom:32px}
+.pt-pic img{display:block;width:100%;height:auto;aspect-ratio:1/.5;object-fit:cover;object-position:50% 42%}
+.pt-tags{display:grid;grid-template-columns:repeat(3,1fr);font-size:.85rem;font-weight:500;line-height:1.4;text-align:center;color:var(--g300)}
+.pt-tags span:last-child{color:var(--accent2)}
+.pt-grid h3{font-family:var(--display);font-size:1.3rem;font-weight:700;letter-spacing:-.02em;line-height:1.25;color:var(--ink);text-wrap:balance}
+.pt-grid article > p{margin-top:12px;font-size:1rem;line-height:1.65;color:var(--g300)}
+.pt-grid dl{display:grid;grid-template-rows:subgrid;grid-row:span 3;margin-top:24px}
+:is(.pt-grid,.pt-start) dl > div{border-top:1px solid var(--border);padding:16px 0}
+:is(.pt-grid,.pt-start) dt{font-size:.85rem;color:var(--g400);margin-bottom:4px}
+:is(.pt-grid,.pt-start) dd{font-size:1rem;line-height:1.55;color:var(--g100)}
+.pt-terms .hm-deck a{color:var(--accent2);text-decoration:underline;text-underline-offset:3px;transition:color .2s}
+.pt-terms .hm-deck a:hover{color:var(--ink)}
+.pt-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+.pt-list > div{border-top:1px solid var(--border);padding:28px 0 36px}
+.pt-list h3{font-family:var(--display);font-size:1.25rem;font-weight:700;letter-spacing:-.02em;line-height:1.3;color:var(--ink);margin-bottom:10px}
+.pt-list p{font-size:1rem;line-height:1.7;color:var(--g300);max-width:48ch}
+/* First message: the five things to send, beside the ways to send them (.ab-two layout) */
+.pt-start .section-h2{margin-bottom:24px}
+.pt-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.pt-start dl > div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:baseline}
+.pt-start dl > div:last-child{border-bottom:1px solid var(--border)}
+.pt-start dt{margin:0}
+@media(max-width:900px){
+  .pt-models{padding-bottom:80px}
+  :is(.pt-terms,.pt-start){padding:80px 0}
+  .pt-grid{grid-template-columns:minmax(0,1fr);gap:64px;max-width:560px}
+  .pt-grid article{display:block}
+}
+@media(max-width:640px){
+  .pt-list{grid-template-columns:minmax(0,1fr)}
+  .pt-list > div{padding:24px 0 28px}
+  .pt-start dl > div{grid-template-columns:88px minmax(0,1fr)}
+  .pt-actions .btn{width:100%}
 }
 
 /* ═══════════ CAPABILITY CARDS (service pages, engagement models) ═══════════ */
@@ -1851,7 +1892,7 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
       <li><a href="/about/">About</a></li>
       <li><a href="/services/">Services</a></li>
       <li><a href="/case-studies/">Case Studies</a></li>
-      <li><a href="/#why">Partnership</a></li>
+      <li><a href="/partnerships/">Partnerships</a></li>
       <li><a href="/#contact">Contact</a></li>
     </ul>
     <a href="/#contact" class="nav-cta">Partner With Us</a>
@@ -1867,8 +1908,8 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
     <li><a href="/about/">About</a></li>
     <li><a href="/services/">Services</a></li>
     <li><a href="/case-studies/">Case Studies</a></li>
+    <li><a href="/partnerships/">Partnerships</a></li>
     <li><a href="/engagement-models/">Engagement Models</a></li>
-    <li><a href="/#why">Partnership</a></li>
     <li><a href="/#contact">Contact</a></li>
   </ul>
   <a href="/#contact" class="mm-cta">
@@ -2155,6 +2196,7 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
         <div class="foot-col-h">Company</div>
         <a href="/about/">About</a>
         <a href="/case-studies/">Case Studies</a>
+        <a href="/partnerships/">Partnerships</a>
         <a href="/engagement-models/">Engagement Models</a>
         <a href="/resources/">Resources</a>
         <a href="/careers/">Careers</a>
@@ -2798,6 +2840,13 @@ document.addEventListener('DOMContentLoaded', function() {
     const msg = document.getElementById('formMsg');
     // Consumer mail providers — anything else is treated as a corporate domain.
     const FREE_MAIL = ['gmail.com','yahoo.com','outlook.com','hotmail.com','live.com','icloud.com','proton.me','protonmail.com','aol.com','mail.com','gmx.com','yandex.com','zoho.com','rediffmail.com'];
+
+    // A link can name the enquiry it is for: open the form with it picked, unless the visitor already chose.
+    document.querySelectorAll('[data-enquiry]').forEach((a) => a.addEventListener('click', () => {
+      const field = form.elements.enquiry_type;
+      if (!field.value) field.value = a.dataset.enquiry;
+      form.closest('details').open = true;
+    }));
 
     const say = (text, bad) => { msg.textContent = text; msg.classList.remove('ok'); msg.classList.toggle('bad', !!bad); };
     form.addEventListener('submit', async (e) => {

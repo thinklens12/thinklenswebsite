@@ -590,6 +590,13 @@ document.addEventListener('DOMContentLoaded', function() {
     // Consumer mail providers — anything else is treated as a corporate domain.
     const FREE_MAIL = ['gmail.com','yahoo.com','outlook.com','hotmail.com','live.com','icloud.com','proton.me','protonmail.com','aol.com','mail.com','gmx.com','yandex.com','zoho.com','rediffmail.com'];
 
+    // A link can name the enquiry it is for: open the form with it picked, unless the visitor already chose.
+    document.querySelectorAll('[data-enquiry]').forEach((a) => a.addEventListener('click', () => {
+      const field = form.elements.enquiry_type;
+      if (!field.value) field.value = a.dataset.enquiry;
+      form.closest('details').open = true;
+    }));
+
     const say = (text, bad) => { msg.textContent = text; msg.classList.remove('ok'); msg.classList.toggle('bad', !!bad); };
     form.addEventListener('submit', async (e) => {
       e.preventDefault();

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Render the object at the top of each service page, which acts out its page's promise, and the
-ones on the About page.
+ones on the About and Partnerships pages.
 
   python3 scripts/gen-service-3d.py                    every missing frame of all of them
   python3 scripts/gen-service-3d.py etl training       some of them
   python3 scripts/gen-service-3d.py --draft DIR [name…]   first, middle and last frame, small and quick
 
-Writes images/services/<name>/NN.webp (`about` goes to images/about/) and skips frames that exist, so delete the ones you want
+Writes images/services/<name>/NN.webp (`about` and `join` go to images/about/ and images/partnerships/) and skips frames that exist, so delete the ones you want
 to redo. small/NN.webp is the same film at 480 px, for the services overview page on small
 screens; it is made from the big frames and follows them. Budget 1-4 seconds a frame on an M3 Pro. Frame 00 is "before" and the last frame is "after", which is also the still picture.
 Same tools and studio as gen-home-3d.py: see its header. Rendered on --bg, like the homepage.
@@ -27,7 +27,7 @@ BASE = {**home3d.MATERIALS,
         "panel": {"color": [.115, .125, .15], "metal": .35, "rough": .42, "coat": .35}}
 WORK = os.path.join(PRISMA, "out", "thinklens-services")
 WIDTH, SPP = 760, 56
-FRAMES = {"sap": 67, "training": 67, "about": 67}                               # the others have 45. Fast parts need more, or they ghost
+FRAMES = {"sap": 67, "training": 67, "about": 67, "join": 67}                               # the others have 45. Fast parts need more, or they ghost
 SAMPLES = {"about": 96}                                           # the others need 56. Glass shows more grain
 QUALITY = {"quality": 48, "about": 68}                                         # WebP; the others are 74. Busy frames weigh more
 
@@ -329,13 +329,57 @@ def lit(part):
     return s
 
 
-SCENES = {"about": about, "bi": bi, "governance": governance, "quality": quality, "etl": etl, "sap": sap,
+def join(t):
+    """The Partnerships page: two halves of a joint slide together. Only then is the track on top
+    complete, and the ball rolls across it from one to the other."""
+    s = Scene(yaw=20)
+    s.camera = {"eye": [330, 430, 430], "target": [0, 2, 0], "fov": round(24.4 - 6.6 * span(t, .1, .62), 3)}   # high enough to see the fingers mesh
+    apart, twist = 46 * (1 - span(t, .02, .54)), 9 * (1 - span(t, 0, .26))
+    height, lane, depth = 46, 13, 91                               # seven lanes: four fingers one way, three the other
+    for side, name, material, lanes in ((-1, "left", "slate", (0, 2, 4, 6)), (1, "right", "blue", (1, 3, 5))):
+        half = s.group(name, (side * apart, 0, 0), (0, side * twist, 0))
+        s.box(f"{name}_body", [50, height, depth], material, (side * 48, 0, 0), corner=5, bevel=1.6, parent=half)
+        for i in lanes:
+            s.box(f"{name}_f{i}", [48, height, lane - .5], material, (0, 0, (i - 3) * lane), corner=1.6, bevel=.9, parent=half)
+        long, middle = (89, -21.5) if side < 0 else (41, 45.5)       # the left half's fingers carry its rails across the joint
+        for k, z in enumerate((-9, 9)):
+            s.box(f"{name}_rail{k}", [long, 3.4, 3], "steel", (middle, height / 2 + 1.7, z), corner=1.2, bevel=.6, parent=half)
+    roll = span(t, .56, .97)
+    x = -58 + 116 * roll
+    s.ball("ball", 11.5, "silver", (x - apart * (1 if roll == 0 else 0), height / 2 + 11.2, 0))
+    return s
+
+
+def link(kind):
+    """Who is connected to whom in each kind of engagement: silver is you, blue is us, dark is your
+    client. Seen from straight ahead, so the page can put a label under each block."""
+    s = Scene(y=0)
+    s.camera = {"eye": [0, 190, 640], "target": [0, 6, 0], "fov": 20}
+    blocks = {"direct": [(-78, "silver"), (78, "blue")], "partner": [(-78, "slate"), (0, "silver"), (78, "blue")],
+              "offshore": [(-78, "silver"), (78, "blue")]}[kind]
+    for i, (x, material) in enumerate(blocks):
+        s.box(f"block{i}", [38, 38, 38], material, (x * (.94 if kind == "offshore" else 1), 0, 0), corner=6, bevel=1.8)
+        if kind == "offshore":
+            s.box(f"land{i}", [56, 5, 56], "cell", (x * .94, -22, 0), corner=12, bevel=1.2)
+    if kind == "offshore":
+        s.tube("arc", curve((-73.3, 19, 0), (-56, 72, 0), (56, 72, 0), (73.3, 19, 0), 60), 2.6, "blue")
+    else:
+        for i, (a, b) in enumerate(zip(blocks, blocks[1:])):
+            s.tube(f"tie{i}", [[a[0] + 19, 0, 0], [b[0] - 19, 0, 0]], 3.4, "blue" if b[1] == "blue" else "steel")
+    return s
+
+
+STILLS = {"lit": lit, "link": link}                                # pictures of one state, named instead of timed
+# Objects that aren't a service: their folder under images/, and the stills that go beside it
+PAGES = {"about": ("about", "mark", "lit", ("ring", "dots", "lens")),
+         "join": ("partnerships", "join", "link", ("direct", "partner", "offshore"))}
+SCENES = {"about": about, "join": join, "bi": bi, "governance": governance, "quality": quality, "etl": etl, "sap": sap,
           "project": project, "support": support, "training": training}
 
 
 def frame(name, t, out, width=WIDTH, spp=SPP):
-    s = lit(t) if name == "lit" else SCENES[name](t)
-    base = os.path.join(WORK, f"{name}-{width}-{t if name == 'lit' else format(t, '.3f')}")
+    s = (STILLS.get(name) or SCENES[name])(t)
+    base = os.path.join(WORK, f"{name}-{width}-{t if name in STILLS else format(t, '.3f')}")
     with open(base + ".json", "w") as f:
         json.dump({"version": 1, "camera": s.camera, "materials": s.materials, "parts": s.parts}, f)
     if os.path.exists(base + ".png"):
@@ -374,7 +418,8 @@ def main(args):
                 frame(name, t, os.path.join(args[1], f"{name}-{int(t * 100):03d}.webp"), 420, 32)
         return
     for name in args or SCENES:
-        dest = os.path.join(ROOT, "images", *(["about", "mark"] if name == "about" else ["services", name]))
+        folder, film, still, parts = PAGES.get(name, ("services", name, None, ()))
+        dest = os.path.join(ROOT, "images", folder, film)
         os.makedirs(dest, exist_ok=True)
         last = FRAMES.get(name, 45) - 1
         for i in [last, *range(last)]:                             # the still picture first
@@ -382,13 +427,12 @@ def main(args):
             if not os.path.exists(out):
                 frame(name, i / last, out, spp=SAMPLES.get(name, SPP))
                 print("rendered", os.path.relpath(out, ROOT), flush=True)
-        if name != "about":
+        if not still:
             shrink(dest)
-            continue
-        for part in ("ring", "dots", "lens"):
-            out = os.path.join(ROOT, "images", "about", part + ".webp")
+        for part in parts:
+            out = os.path.join(ROOT, "images", folder, part + ".webp")
             if not os.path.exists(out):
-                frame("lit", part, out, 480, 160)
+                frame(still, part, out, 480 if still == "lit" else 760, 160)
                 print("rendered", os.path.relpath(out, ROOT), flush=True)
 
 
