@@ -42,12 +42,20 @@ links — orphaned pages were a flagged SEO issue. Homepage service items also d
 to service pages.
 
 **Entity signals:** `sameAs` + footer now point to the real LinkedIn *company* page
-(`https://www.linkedin.com/company/thinklens-consulting/`). One audit upgrade remains:
-the public email is still `thinklensconsulting@gmail.com` (kept because it's the real
-working inbox). If a domain mailbox (`hello@thinklens.in`) is set up, swap it in JSON-LD
-(`src/pages/home/jsonld.html`), `footer.html`, `cta.html`, `contact.html`,
-`mobile-menu.html`, and `llms.txt`. Leave the `FREE_MAIL` list in `main.js` alone
-(it legitimately lists `gmail.com` for lead tagging).
+(`https://www.linkedin.com/company/thinklens-consulting/`).
+
+**Public email addresses (one job each):**
+- `hello@thinklens.in`: new projects. `cta.html`, `mobile-menu.html`, `contact.html`, JSON-LD.
+- `partnerships@thinklens.in`: consulting and staffing partners. `home/why.html`,
+  `engagement-models/body.html`, `contact.html`, JSON-LD.
+- `info@thinklens.in`: general enquiries. `footer.html`, `contact.html`, JSON-LD.
+
+All three are also in `llms.txt`. On 2026-12-19 `thinklens.in` had **no MX records**, so
+none of them could receive mail: check `dig +short MX thinklens.in` before publishing.
+The three form-failure messages in `main.js` still show `thinklensconsulting@gmail.com`
+on purpose, as the last resort when a form breaks; switch them to `hello@` once delivery
+is confirmed. Leave the `FREE_MAIL` list in `main.js` alone (it legitimately lists
+`gmail.com` for lead tagging).
 
 ## ⚠️ Most important rule
 

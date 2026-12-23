@@ -420,6 +420,9 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
 .hm-deck{font-size:1.02rem;line-height:1.7;color:var(--g300);max-width:46ch}
 .hm-link{display:inline-flex;margin-top:48px}
 .r.hm-link{transition:opacity .7s var(--ease),transform .7s var(--ease),gap .25s}
+.hm-mail{margin-top:16px;font-size:1rem;line-height:1.7;color:var(--g300)}
+.hm-mail a,.exp-foot-mail a{color:var(--accent2);font-weight:600;text-decoration:underline;text-underline-offset:3px;transition:color .2s}
+.hm-mail a:hover,.exp-foot-mail a:hover{color:var(--ink)}
 
 /* Industries */
 .in-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
@@ -659,6 +662,7 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   letter-spacing:-.01em;transition:color .18s;text-decoration:none;
 }
 .cx-reach-row:hover{color:var(--cx-link)}
+.cx-reach-for{flex:none;font-size:15px;letter-spacing:0;color:var(--cx-mut2)}
 
 /* Give-first guides */
 .cx-guides{border-top:1px solid var(--cx-line);padding:26px 0 0}
@@ -903,6 +907,8 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   background:var(--accent);border-color:var(--accent);color:#fff;
   transform:translateY(-2px);box-shadow:0 8px 20px var(--accent-glow);
 }
+.foot-mail{font-size:.85rem;font-weight:500;color:var(--g300);padding:12px 0;transition:color .2s}
+.foot-mail:hover{color:var(--ink)}
 .foot-logo{display:flex;align-items:center;line-height:0;transition:opacity .2s}
 .foot-logo:hover{opacity:.85}
 .foot-copy{font-size:.72rem;color:var(--g400);text-align:right;line-height:1.6}
@@ -929,6 +935,7 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   .cx-form{order:1}
   .cx-h{font-size:clamp(2.7rem,11vw,3.6rem)}
   .cx-deck{margin-bottom:40px}
+  .cx-reach-row{flex-direction:column;gap:2px}
   .cx-top{flex-direction:column;align-items:flex-start;gap:12px}
   .cx-trust{text-align:left}
   .cx-fields{grid-template-columns:1fr}
@@ -1225,6 +1232,7 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   font-size:1rem;line-height:1.75;color:var(--g200);font-style:italic;
 }
 .exp-foot p{margin:0}
+.exp-foot p + p{margin-top:12px}
 @media(prefers-reduced-motion:reduce){
   .exp-card{transition:none}
   .exp-card:hover{transform:none}
@@ -1730,7 +1738,7 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
   </a>
   <div class="mm-meta">
-    <a href="mailto:thinklensconsulting@gmail.com">thinklensconsulting@gmail.com</a>
+    <a href="mailto:hello@thinklens.in">hello@thinklens.in</a>
     <a href="tel:+919676291788">+91 96762 91788</a>
   </div>
 </div>
@@ -1954,6 +1962,7 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
           <circle cx="110" cy="127.5" r="13.5" fill="#007aff"/>
         </svg>
       </a>
+      <a href="mailto:info@thinklens.in" class="foot-mail">info@thinklens.in</a>
       <div class="foot-social">
         <a href="https://www.linkedin.com/company/thinklens-consulting/" target="_blank" rel="noopener noreferrer" aria-label="Thinklens on LinkedIn" title="Thinklens on LinkedIn">
           <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
