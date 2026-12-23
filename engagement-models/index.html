@@ -466,21 +466,6 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
 /* Industries */
 .in-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .in-card .cs-card-body{padding:20px}
-/* Pointing at a card sweeps its wireframe into the solid object: real to the left of the scan
-   line, mesh to the right. main.js moves --scan from 0 to 1, which places the line and both
-   halves. The line travels 125% of the width, so it and its glow slide right out of the card.
-   The background repeats the one inside the SVG, so only the mesh lines go. */
-.in-art{
-  --scan:0;--line:calc(var(--scan)*125%);position:relative;overflow:hidden;border-bottom:1px solid var(--border);
-  background:radial-gradient(60% 60% at 50% 50%,rgba(0,122,255,.16),rgba(0,122,255,0)),#0e0f13;
-}
-.in-art .cs-card-art{display:block;border-bottom:0;clip-path:inset(0 0 0 min(var(--line),100%))}
-.in-art canvas{position:absolute;inset:0;width:100%;height:100%;clip-path:inset(0 max(100% - var(--line),0%) 0 0)}
-.in-art::after{                                        /* 22% wide; its right edge is the line */
-  content:'';position:absolute;top:0;bottom:0;left:0;width:22%;pointer-events:none;
-  border-right:2px solid var(--accent3);background:linear-gradient(to left,rgba(0,122,255,.3),rgba(0,122,255,0));
-  transform:translateX(calc(var(--scan)*125%/.22 - 100%));
-}
 .in-card .cs-card-h{font-size:1.08rem}
 .in-card .cs-card-p{font-size:.92rem;line-height:1.6;margin:8px 0 20px}
 .in-card .cs-card-go{margin-top:auto;padding-top:0;border-top:0}
@@ -1532,7 +1517,21 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   transition:opacity .7s var(--ease),transform .7s var(--ease),border-color .25s var(--ease);
 }
 .cs-card:hover{border-color:rgba(0,122,255,.5)}
-.cs-card-art{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-bottom:1px solid var(--border)}
+/* The picture. Pointing at the card sweeps its wireframe into a solid object: real to the left of
+   the scan line, mesh to the right. main.js moves --scan from 0 to 1, which places the line and
+   both halves. The line travels 125% of the width, so it and its glow slide right out of the
+   card. The background repeats the one inside the SVG, so only the mesh lines go. */
+.cs-art{
+  --scan:0;--line:calc(var(--scan)*125%);position:relative;overflow:hidden;border-bottom:1px solid var(--border);
+  background:radial-gradient(60% 60% at 50% 50%,rgba(0,122,255,.16),rgba(0,122,255,0)),#0e0f13;
+}
+.cs-art img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;clip-path:inset(0 0 0 min(var(--line),100%))}
+.cs-art canvas{position:absolute;inset:0;width:100%;height:100%;clip-path:inset(0 max(100% - var(--line),0%) 0 0)}
+.cs-art::after{                                        /* 22% wide; its right edge is the line */
+  content:'';position:absolute;top:0;bottom:0;left:0;width:22%;pointer-events:none;
+  border-right:2px solid var(--accent3);background:linear-gradient(to left,rgba(0,122,255,.3),rgba(0,122,255,0));
+  transform:translateX(calc(var(--scan)*125%/.22 - 100%));
+}
 .cs-card-body{display:flex;flex-direction:column;flex:1;padding:28px}
 .cs-card-industry{font-size:.85rem;font-weight:600;color:var(--accent2);margin-bottom:10px}
 .cs-card-h{
@@ -1575,7 +1574,7 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
 .cs-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:center}
 .cs-hero .page-h1{font-size:clamp(2.1rem,3.9vw,3.2rem);letter-spacing:-.04em;line-height:1.08;margin:24px 0 22px}
 .cs-hero .page-h1 .a{display:block}
-.cs-hero-art{width:100%;height:auto;border:1px solid var(--border);border-radius:16px}
+.cs-art--hero{border:1px solid var(--border);border-radius:16px}
 .cs-crumb{display:flex;flex-wrap:wrap;gap:10px;font-size:.9rem;font-weight:500;color:var(--g300)}
 .cs-crumb a{color:var(--accent2);text-decoration:underline;text-decoration-color:rgba(0,122,255,.4);text-underline-offset:4px}
 .cs-crumb a:hover{text-decoration-color:currentColor}
@@ -2535,13 +2534,13 @@ document.addEventListener('DOMContentLoaded', function() {
   }
   staggerReveal('.tbadge', 100);
 
-  /* ── Homepage 3D: the hero mark, the industry cards and the services stack ──
+  /* ── 3D: the homepage's hero mark and services stack, and the case study pictures ──
      All are pre-rendered frames (scripts/gen-home-3d.py, gen-industry-3d.py) drawn on a canvas,
      so there is no 3D library to load. Reduced motion and data saver keep the still pictures. */
   (() => {
     const stack = document.getElementById('serviceStack');
     const markCanvas = document.getElementById('heroMark');
-    const arts = [...document.querySelectorAll('.in-art[data-film]')];
+    const arts = [...document.querySelectorAll('.cs-art[data-film]')];
     if (!stack && !markCanvas && !arts.length) return;
     const saver = !!(navigator.connection && navigator.connection.saveData);
     const still = reduceMotion || saver;
@@ -2617,12 +2616,13 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     }
 
-    /* Industry cards: pointing at one turns its wireframe solid, then the object does its one
+    /* Case study pictures, on cards and at the top of each case study: pointing at one (or
+       anywhere on its card) turns the wireframe solid, then the object does its one
        thing: the fan spins, the scanner bed slides in, the jar and the capsule open. Frame 0 has
        the wireframe's exact pose, so nothing moves until the scan line has passed. */
     const touch = !window.matchMedia('(hover:hover)').matches;
     (saver ? [] : arts).forEach((art) => {
-      const card = art.closest('.cs-card'), count = +art.dataset.frames, loop = 'loop' in art.dataset;
+      const card = art.closest('.cs-card') || art, count = +art.dataset.frames, loop = 'loop' in art.dataset;
       const film = reel(art.querySelector('canvas'), '/images/industries/' + art.dataset.film + '/', count, false);
       let on = false, ready = false, scan = 0, pos = 0, speed = 0, last = 0, running = false;
       const wipe = (v) => { scan = v; art.style.setProperty('--scan', ease(v)); };

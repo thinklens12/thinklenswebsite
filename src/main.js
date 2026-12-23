@@ -181,13 +181,13 @@ document.addEventListener('DOMContentLoaded', function() {
   }
   staggerReveal('.tbadge', 100);
 
-  /* ── Homepage 3D: the hero mark, the industry cards and the services stack ──
+  /* ── 3D: the homepage's hero mark and services stack, and the case study pictures ──
      All are pre-rendered frames (scripts/gen-home-3d.py, gen-industry-3d.py) drawn on a canvas,
      so there is no 3D library to load. Reduced motion and data saver keep the still pictures. */
   (() => {
     const stack = document.getElementById('serviceStack');
     const markCanvas = document.getElementById('heroMark');
-    const arts = [...document.querySelectorAll('.in-art[data-film]')];
+    const arts = [...document.querySelectorAll('.cs-art[data-film]')];
     if (!stack && !markCanvas && !arts.length) return;
     const saver = !!(navigator.connection && navigator.connection.saveData);
     const still = reduceMotion || saver;
@@ -263,12 +263,13 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     }
 
-    /* Industry cards: pointing at one turns its wireframe solid, then the object does its one
+    /* Case study pictures, on cards and at the top of each case study: pointing at one (or
+       anywhere on its card) turns the wireframe solid, then the object does its one
        thing: the fan spins, the scanner bed slides in, the jar and the capsule open. Frame 0 has
        the wireframe's exact pose, so nothing moves until the scan line has passed. */
     const touch = !window.matchMedia('(hover:hover)').matches;
     (saver ? [] : arts).forEach((art) => {
-      const card = art.closest('.cs-card'), count = +art.dataset.frames, loop = 'loop' in art.dataset;
+      const card = art.closest('.cs-card') || art, count = +art.dataset.frames, loop = 'loop' in art.dataset;
       const film = reel(art.querySelector('canvas'), '/images/industries/' + art.dataset.film + '/', count, false);
       let on = false, ready = false, scan = 0, pos = 0, speed = 0, last = 0, running = false;
       const wipe = (v) => { scan = v; art.style.setProperty('--scan', ease(v)); };
