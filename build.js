@@ -49,6 +49,7 @@ function applyTpl(content, route) {
     .replace(/\{\{JOB_OPTIONS\}\}/g, () => renderJobOptions(JOBS))
     .replace(/\{\{CASE_CARDS\}\}/g, () => renderCaseCards(CASE_STUDIES, 'h2', true))
     .replace(/\{\{INDUSTRY_CARDS\}\}/g, () => renderIndustryCards(CASE_STUDIES))
+    .replace(/\{\{SERVICE_OBJECT\}\}/g, () => renderServiceObject(route))
     .replace(/\{\{CASE_STUDY\}\}/g, () => renderCaseStudy(CASE_STUDIES.find((c) => caseRoute(c) === route)));
 }
 
@@ -198,6 +199,29 @@ function renderArt(c, cls, lazy) {
   return '<div class="cs-art' + cls + '"' + film + '>'
     + '<img src="/images/case-studies/' + c.art + '.svg" alt="' + esc(c.artAlt) + '" width="640" height="400"' + (lazy ? ' loading="lazy" decoding="async"' : '') + '>'
     + '<canvas width="960" height="600" aria-hidden="true"></canvas></div>';
+}
+
+// The object at the top of each service page: a before and an after, acted out once when the
+// page opens (main.js). Frames come from scripts/gen-service-3d.py; the last one is the still.
+const SERVICE_OBJECTS = {
+  'power-bi-tableau-spotfire': { film: 'bi', from: 'Raw data', to: 'Clear reports', alt: 'Three kinds of chart, a bar chart, a ring chart and a line chart, rising from one shared base.' },
+  'data-governance-technical-ba': { film: 'governance', from: 'Scattered', to: 'Governed', alt: 'Separate data sources feeding one governed record, which holds up a report.' },
+  'data-quality-cleanup': { film: 'quality', from: 'Messy', to: 'Clean', alt: 'A heap of mixed blocks sorted into a neat cube, one kind to each layer.' },
+  'etl-testing-report-qa': { film: 'etl', from: 'Unchecked', to: 'Signed off', alt: 'Records passing through a checkpoint. Four come out uniform and one is set aside.' },
+  'sap-workday-data': { film: 'sap', from: 'Old system', to: 'New system', alt: 'A stack of records moved, one at a time, from an old base to a new one.' },
+  'project-support': { film: 'project', from: 'Stretched', to: 'Supported', alt: 'A loaded platform on three columns, held level by a fourth, blue column.' },
+  'support-maintenance': { film: 'support', from: 'Fault', to: 'Fixed', alt: 'A cabinet of five units with every status light on.' },
+  training: { film: 'training', from: 'Starting out', to: 'Skilled', alt: 'Three balls on a staircase, one of them at the top step.' },
+};
+function renderServiceObject(route) {
+  const o = SERVICE_OBJECTS[route.split('/')[2]];
+  const dir = path.join(ROOT, 'images', 'services', o.film);
+  const frames = fs.readdirSync(dir).filter((f) => f.endsWith('.webp')).length;
+  const src = '/images/services/' + o.film + '/';
+  return '<figure class="svc-art r" data-film="' + src + '" data-frames="' + frames + '">'
+    + '<div class="svc-pic"><img src="' + src + String(frames - 1).padStart(2, '0') + '.webp" alt="' + esc(o.alt) + '" width="760" height="760">'
+    + '<canvas width="760" height="760" aria-hidden="true"></canvas></div>'
+    + '<figcaption aria-hidden="true"><span>' + esc(o.from) + '</span><i></i><span>' + esc(o.to) + '</span></figcaption></figure>';
 }
 
 // `full` cards carry the summary and tags (landing page); the short form is
@@ -429,7 +453,6 @@ const PAGES = [
       'shared/body-open',
       'shared/nav',
       'shared/mobile-menu',
-      'shared/page-top-vis',
       'services/etl-testing-report-qa/body',
       'common/trust',
       'common/cta',
@@ -450,7 +473,6 @@ const PAGES = [
       'shared/body-open',
       'shared/nav',
       'shared/mobile-menu',
-      'shared/page-top-vis',
       'services/sap-workday-data/body',
       'common/trust',
       'common/cta',
@@ -471,7 +493,6 @@ const PAGES = [
       'shared/body-open',
       'shared/nav',
       'shared/mobile-menu',
-      'shared/page-top-vis',
       'services/power-bi-tableau-spotfire/body',
       'common/trust',
       'common/cta',
@@ -492,7 +513,6 @@ const PAGES = [
       'shared/body-open',
       'shared/nav',
       'shared/mobile-menu',
-      'shared/page-top-vis',
       'services/data-governance-technical-ba/body',
       'common/trust',
       'common/cta',
@@ -513,7 +533,6 @@ const PAGES = [
       'shared/body-open',
       'shared/nav',
       'shared/mobile-menu',
-      'shared/page-top-vis',
       'services/data-quality-cleanup/body',
       'common/trust',
       'common/cta',
@@ -531,7 +550,7 @@ const PAGES = [
     metaFile: 'pages/services/project-support/meta.html',
     jsonldFile: 'pages/services/project-support/jsonld.html',
     partials: [
-      'shared/body-open', 'shared/nav', 'shared/mobile-menu', 'shared/page-top-vis',
+      'shared/body-open', 'shared/nav', 'shared/mobile-menu',
       'services/project-support/body',
       'common/trust', 'common/cta', 'common/contact', 'shared/footer', 'shared/sticky-cta',
     ],
@@ -542,7 +561,7 @@ const PAGES = [
     metaFile: 'pages/services/support-maintenance/meta.html',
     jsonldFile: 'pages/services/support-maintenance/jsonld.html',
     partials: [
-      'shared/body-open', 'shared/nav', 'shared/mobile-menu', 'shared/page-top-vis',
+      'shared/body-open', 'shared/nav', 'shared/mobile-menu',
       'services/support-maintenance/body',
       'common/trust', 'common/cta', 'common/contact', 'shared/footer', 'shared/sticky-cta',
     ],
@@ -553,7 +572,7 @@ const PAGES = [
     metaFile: 'pages/services/training/meta.html',
     jsonldFile: 'pages/services/training/jsonld.html',
     partials: [
-      'shared/body-open', 'shared/nav', 'shared/mobile-menu', 'shared/page-top-vis',
+      'shared/body-open', 'shared/nav', 'shared/mobile-menu',
       'services/training/body',
       'common/trust', 'common/cta', 'common/contact', 'shared/footer', 'shared/sticky-cta',
     ],

@@ -195,6 +195,12 @@ library, and the frames load after the page (the lower ones only as they get nea
   in `gen-case-study-art.js`, change it in `scripts/gen-industry-3d.py` too. The other frames load
   on first use; transparent, so the card's own background shows. The objects are generic on
   purpose: **no client's product, livery or packaging**.
+- **Service page objects** (`{{SERVICE_OBJECT}}`, `renderServiceObject()`, `.svc-art`,
+  `images/services/<name>/`, 45 or 67 frames): each acts out its page's promise once, from before to
+  after, then runs back and forth as the visitor moves or swipes across it. The labels, the
+  picture descriptions and which page gets which object are in `SERVICE_OBJECTS` in `build.js`.
+  Frame `00` is "before"; the last frame is "after" and is also the still picture. The scenes are in
+  `scripts/gen-service-3d.py` (`--draft` for quick previews): generic shapes only, **no vendor logos**.
 - **Regenerate** the first two with `scripts/gen-home-3d.py` (needs Prisma and `cwebp`, see its header). The
   connecting lines and lit edges are drawn by `main.js` from the same numbers (layer gaps,
   timing, camera, crop). **Change one and you must change the other**, or the lines drift off
@@ -206,7 +212,7 @@ library, and the frames load after the page (the lower ones only as they get nea
 
 Nav scroll bg · page transitions (fade in/out via `.js-fade`/`.page-ready`/`.page-leaving`) ·
 scroll progress bar · mobile hamburger menu · sticky "Talk to us" CTA ·
-scroll reveals (`.r`→`.vis`) · 3D objects (`#heroMark`, `.cs-art`, `#serviceStack`).
+scroll reveals (`.r`→`.vis`) · 3D objects (`#heroMark`, `.cs-art`, `.svc-art`, `#serviceStack`).
 
 ## Integrations
 
