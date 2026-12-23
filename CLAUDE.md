@@ -205,18 +205,24 @@ scroll reveals (`.r`→`.vis`) · 3D objects (`#heroMark`, `.cs-art`, `#serviceS
 
 ## Integrations
 
-- **Contact form** → Formspree, `FORMSPREE_ID = 'xdapybyb'` in `main.js`. The submit
-  handler also does **lead tagging**: appends `lead_type` (`corporate`/`free`, via the
-  `FREE_MAIL` domain list) + `email_domain` to the payload, and rewrites `_subject` to
-  "MSA / Partnership Enquiry — …" for MSA/Sub-Contracting enquiry types (inbox routing).
-- **Cal.com booking** → "Date & Time" field in the contact form (`#dtTrigger` reveals
-  `#calForm`, lazy-loads inline `#cal-inline-form`). Link: `think-lens-consulting-kui4bb/30min`,
-  dark theme, `cal-brand:#007AFF`. The container hugs the iframe (dark bg, no white space).
+- **Contact section** (`common/contact.html`, `.cn-*`; owner's choice, Dec 2026, because the old
+  one was too busy): one question and three rows, "Write to us", "Book a call", "WhatsApp". Keep
+  it that quiet: no meters, badges, extra links or reply-time promises. Rows are native
+  `<details>`, so they work without JS, and more than one can be open (closing one row when
+  another opens would make the page jump).
+- **Contact form** → Formspree `xdapybyb` (the form's `action`; `main.js` sends it in place).
+  Four fields: `name`, `email`, `enquiry_type`, `message`. The submit handler also does **lead
+  tagging**: adds `lead_type` (`corporate`/`free`, via the `FREE_MAIL` domain list) and
+  `email_domain`, and changes `_subject` to "MSA / Partnership Enquiry — …" when the chosen
+  `enquiry_type` contains "MSA" (inbox routing), so keep "MSA" in that option's text.
+- **Cal.com booking** → the "Book a call" row (`#callRow`) mounts the calendar in `#calInline` the
+  first time it opens. Link: `think-lens-consulting-kui4bb/30min`, dark theme,
+  `cal-brand:#007AFF`. A plain link to the calendar shows until it loads, or if it is blocked.
 - **Google Analytics (GA4)** → gtag.js, measurement ID `G-0L4LLVDPN7`. Lives in
   `src/head-base.html` (so it ships on every multi-page emit) and `src/404-head.html`
   (so 404 landings are tracked too). Loaded `async`; in the head verbatim, not part
   of the inlined JS. **Conversion events** fire from `main.js`: `generate_lead`
-  (Formspree success — enquiry_type/region/lead_type), `book_appointment` (Cal.com
+  (Formspree success — enquiry_type/lead_type; also the WhatsApp row), `book_appointment` (Cal.com
   `bookingSuccessful`), `cta_click` (delegated on `.btn`/`.trust-link`/`.sticky-cta`/
   `.nav-cta`). Every call is guarded (`typeof window.gtag === 'function'`) so the site
   works with GA blocked — keep new events behind the same guard.
@@ -259,7 +265,7 @@ site, don't add it back). The real entity-graph wins are in JSON-LD:
   on the same page; don't add it to sub-pages without also adding the FAQ section.
 
 Visible support on the homepage lives in the **services list**
-(`src/partials/home/services.html`) and the **engagement-types line** in contact.
+(`src/partials/home/services.html`) and the **"What do you need help with?" options** in contact.
 On sub-pages the body partials provide the visible evidence. Don't add a capability
 to any JSON-LD without a visible mention somewhere on the same page — Google's
 helpful-content system demotes claims with no on-page evidence. And don't claim
