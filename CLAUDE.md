@@ -42,12 +42,20 @@ links — orphaned pages were a flagged SEO issue. Homepage service items also d
 to service pages.
 
 **Entity signals:** `sameAs` + footer now point to the real LinkedIn *company* page
-(`https://www.linkedin.com/company/thinklens-consulting/`). One audit upgrade remains:
-the public email is still `thinklensconsulting@gmail.com` (kept because it's the real
-working inbox). If a domain mailbox (`hello@thinklens.in`) is set up, swap it in JSON-LD
-(`src/pages/home/jsonld.html`), `footer.html`, `cta.html`, `contact.html`,
-`mobile-menu.html`, and `llms.txt`. Leave the `FREE_MAIL` list in `main.js` alone
-(it legitimately lists `gmail.com` for lead tagging).
+(`https://www.linkedin.com/company/thinklens-consulting/`).
+
+**Public email addresses (one job each):**
+- `hello@thinklens.in`: new projects. `cta.html`, `mobile-menu.html`, `contact.html`, JSON-LD.
+- `partnerships@thinklens.in`: consulting and staffing partners. `home/why.html`,
+  `engagement-models/body.html`, `contact.html`, JSON-LD.
+- `info@thinklens.in`: general enquiries. `footer.html`, `contact.html`, JSON-LD.
+
+All three are also in `llms.txt`. On 2026-12-19 `thinklens.in` had **no MX records**, so
+none of them could receive mail: check `dig +short MX thinklens.in` before publishing.
+The three form-failure messages in `main.js` still show `thinklensconsulting@gmail.com`
+on purpose, as the last resort when a form breaks; switch them to `hello@` once delivery
+is confirmed. Leave the `FREE_MAIL` list in `main.js` alone (it legitimately lists
+`gmail.com` for lead tagging).
 
 ## ⚠️ Most important rule
 
@@ -137,7 +145,8 @@ package.json           npm run build
   `--bg-rgb` powers the fade-to-bg gradient masks, `--grid-line`/`--overlay-soft` carry
   the subtle surface tints, `--err` is the error red. Meets **WCAG 2.1 AA** — small/label
   text uses `--g400` (not `--g500/600`).
-- **Calm motion.** Scroll reveals, the hero line-globe, and small hover lifts only. The
+- **Calm motion.** Scroll reveals, small hover lifts, and the two homepage 3D objects (below).
+  Motion has to explain something or answer the visitor; nothing loops for decoration. The
   custom cursor, film grain, magnetic/ripple buttons, and CTA shimmer were removed as
   "excessive animation" per the owner's brief — don't reintroduce them.
 - **Three self-hosted faces** in `/fonts/` (latin variable, SIL OFL — see
@@ -161,11 +170,29 @@ package.json           npm run build
   — don't bake a white tile back in (iOS will mask the apple-touch icon to whatever
   background it's pinned on).
 
+## Homepage 3D (owner's choice, Dec 2026)
+
+Two objects in brand colours, pre-rendered to WebP frames and drawn on a canvas. There is no 3D
+library, and the frames load after the page (the stack's only as it gets near).
+
+- **Hero mark** (`home/hero.html`, `images/home/mark/`, 13 frames): the logo as an object. It
+  turns to follow the pointer, or with the scroll on touch screens. `06.webp` is the resting
+  frame and is preloaded in `src/pages/home/meta.html`.
+- **Services stack** (`home/services.html`, `images/home/stack/`, 41 frames): six layers, one per
+  service, opening from the bottom as you scroll. `data-layer` ties a service to its layer
+  (0 = bottom), so the list order must stay top layer first. Pinned on desktop at 720 px tall
+  or more; on phones the stack sticks above the list.
+- **Regenerate** with `scripts/gen-home-3d.py` (needs Prisma and `cwebp`, see its header). The
+  connecting lines and lit edges are drawn by `main.js` from the same numbers (layer gaps,
+  timing, camera, crop). **Change one and you must change the other**, or the lines drift off
+  the object. Frames are rendered on `--bg`; a new background colour means new frames.
+- Reduced motion, data saver, no JS or failed frames all fall back to the still pictures.
+
 ## Behaviors (all in `src/main.js`, guarded so they no-op when absent)
 
 Nav scroll bg · page transitions (fade in/out via `.js-fade`/`.page-ready`/`.page-leaving`) ·
 scroll progress bar · mobile hamburger menu · sticky "Talk to us" CTA ·
-scroll reveals (`.r`→`.vis`).
+scroll reveals (`.r`→`.vis`) · homepage 3D (`#heroMark`, `#serviceStack`).
 
 ## Integrations
 
@@ -222,7 +249,7 @@ site, don't add it back). The real entity-graph wins are in JSON-LD:
 - **`FAQPage` is homepage-only.** Google requires the schema to match a visible FAQ
   on the same page; don't add it to sub-pages without also adding the FAQ section.
 
-Visible support on the homepage lives in the **services chips**
+Visible support on the homepage lives in the **services list**
 (`src/partials/home/services.html`) and the **engagement-types line** in contact.
 On sub-pages the body partials provide the visible evidence. Don't add a capability
 to any JSON-LD without a visible mention somewhere on the same page — Google's

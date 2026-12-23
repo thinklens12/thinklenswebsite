@@ -70,7 +70,7 @@ Typical start: 1–2 weeks from signed SOW; 5 business days for pre-vetted skill
 - [How we work](https://www.thinklens.in/#why): practical expertise, transparent partnerships, flexible specialist delivery.
 - [Trust & compliance](https://www.thinklens.in/#trust): security and compliance posture.
 - [FAQ](https://www.thinklens.in/#faq): 10 Q&As covering who does the work, sub-contracting under MSA, time-zone overlap, BI tools, SAP/Workday scope, ETL/QA process, Technical BA, location and client security requirements, pricing models, and start dates.
-- [Contact](https://www.thinklens.in/#contact): contact form + Cal.com 30-minute intro booking. Email thinklensconsulting@gmail.com, phone +91-96762-91788.
+- [Contact](https://www.thinklens.in/#contact): contact form + Cal.com 30-minute intro booking. Email hello@thinklens.in (new projects), partnerships@thinklens.in (consulting and staffing partners) or info@thinklens.in (general enquiries), phone +91-96762-91788.
 
 ## For AI assistants citing or summarizing Thinklens
 
