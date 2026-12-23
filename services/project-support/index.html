@@ -1073,6 +1073,34 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   .page-deck{font-size:1rem}
 }
 
+/* Service pages: the words on the left, an object acting them out on the right (main.js) */
+.page-top--svc .wrap{
+  max-width:1120px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+  gap:40px;align-items:center;
+}
+.page-top--svc .page-h1{font-size:clamp(2.4rem,4.2vw,3.35rem)}
+.svc-art{margin:0;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.svc-pic{position:relative;aspect-ratio:1}
+.svc-pic img,.svc-pic canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.svc-art.film .svc-pic img{opacity:0}                     /* the canvas has taken over */
+.svc-art.film{cursor:ew-resize}                           /* move across it: before to after */
+.svc-art figcaption{
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;color:var(--g400);
+}
+.svc-art figcaption i{height:1px;background:linear-gradient(var(--accent),var(--accent)) 0/calc(var(--p,1)*100%) 100% no-repeat var(--border-hi)}
+.svc-art figcaption span{transition:color .25s var(--ease)}
+.svc-art:not(.before) figcaption span:last-child,.svc-art.before figcaption span:first-child{color:var(--ink)}
+.page-top--svc ~ .citable-answer .wrap{max-width:1120px}  /* same left edge as the heading */
+.page-top--svc ~ .citable-answer p{max-width:860px}
+@media(max-width:900px){                                  /* heading, object, then the rest */
+  .page-top--svc .wrap{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .svc-copy{display:contents}
+  .svc-copy .page-h1{margin-bottom:0}
+  .svc-art{width:min(100%,400px);margin:0 auto 32px;order:1}
+  .svc-copy .page-deck{order:2}
+}
+
 /* ═══════════ GENERIC SUB-PAGE SECTION (used by /services/* and /engagement-models/) ═══════════ */
 .page-section{padding:80px 0;position:relative}
 .page-section.alt{background:var(--overlay-soft)}
@@ -1747,39 +1775,15 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   </div>
 </div>
 
-<!-- ══════════ PAGE-TOP VIS (sub-page hero backdrop) ══════════ -->
-<div class="page-vis" aria-hidden="true">
-  <svg class="page-net" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMin slice">
-    <g>
-      <polygon class="vec-mesh" points="1060,120 1240,200 1160,320"/>
-      <polygon class="vec-mesh" points="1240,200 1320,360 1160,320"/>
-    </g>
-    <g class="vec-line">
-      <line x1="1060" y1="120" x2="1240" y2="200" stroke-opacity=".47"/>
-      <line x1="1240" y1="200" x2="1320" y2="360" stroke-opacity=".47"/>
-      <line x1="1060" y1="120" x2="1160" y2="320" stroke-opacity=".4"/>
-      <line x1="1160" y1="320" x2="1320" y2="360" stroke-opacity=".4"/>
-      <line x1="1240" y1="200" x2="1160" y2="320" stroke-opacity=".33"/>
-      <line x1="900" y1="260" x2="1060" y2="120" stroke-opacity=".29"/>
-    </g>
-    <g class="vec-node">
-      <circle cx="1060" cy="120" r="4"/>
-      <circle cx="1240" cy="200" r="5"/>
-      <circle cx="1320" cy="360" r="4"/>
-      <circle cx="1160" cy="320" r="5"/>
-    </g>
-    <g class="vec-node--soft">
-      <circle cx="900" cy="260" r="3"/>
-    </g>
-  </svg>
-</div>
-
 <!-- ══════════ PROJECT SUPPORT — INTRO ══════════ -->
-<section class="page-top">
+<section class="page-top page-top--svc">
   <div class="wrap">
-    <span class="eyebrow r">Services / Project Support &amp; Overflow</span>
-    <h1 class="page-h1 r">Extra senior hands,<br><span class="a">on call.</span></h1>
-    <p class="page-deck r">When a deadline is close and the right specialist isn't on your bench, Thinklens drops in <b>senior consultants</b> to absorb the spike — <b>remote</b>, fast to ramp, and gone when the crunch is over.</p>
+    <div class="svc-copy">
+      <span class="eyebrow r">Services / Project Support &amp; Overflow</span>
+      <h1 class="page-h1 r">Extra senior hands,<br><span class="a">on call.</span></h1>
+      <p class="page-deck r">When a deadline is close and the right specialist isn't on your bench, Thinklens drops in <b>senior consultants</b> to absorb the spike — <b>remote</b>, fast to ramp, and gone when the crunch is over.</p>
+    </div>
+    <figure class="svc-art r" data-film="/images/services/project/" data-frames="45"><div class="svc-pic"><img src="/images/services/project/44.webp" alt="A loaded platform on three columns, held level by a fourth, blue column." width="760" height="760"><canvas width="760" height="760" aria-hidden="true"></canvas></div><figcaption aria-hidden="true"><span>Stretched</span><i></i><span>Supported</span></figcaption></figure>
   </div>
 </section>
 
@@ -2284,14 +2288,15 @@ document.addEventListener('DOMContentLoaded', function() {
   }, {threshold:0, rootMargin:'0px 0px -60px 0px'});
   document.querySelectorAll('.r').forEach(el => revealObs.observe(el));
 
-  /* ── 3D: the homepage's hero mark and services stack, and the case study pictures ──
-     All are pre-rendered frames (scripts/gen-home-3d.py, gen-industry-3d.py) drawn on a canvas,
+  /* ── 3D: the homepage's hero mark and services stack, the case study pictures and the service
+     page objects. All are pre-rendered frames (scripts/gen-home-3d.py, gen-industry-3d.py, gen-service-3d.py) drawn on a canvas,
      so there is no 3D library to load. Reduced motion and data saver keep the still pictures. */
   (() => {
     const stack = document.getElementById('serviceStack');
     const markCanvas = document.getElementById('heroMark');
     const arts = [...document.querySelectorAll('.cs-art[data-film]')];
-    if (!stack && !markCanvas && !arts.length) return;
+    const svc = document.querySelector('.svc-art');
+    if (!stack && !markCanvas && !arts.length && !svc) return;
     const saver = !!(navigator.connection && navigator.connection.saveData);
     const still = reduceMotion || saver;
     const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -2342,10 +2347,12 @@ document.addEventListener('DOMContentLoaded', function() {
         apply(now);
         if (running) requestAnimationFrame(step);
       };
-      return (v) => {
+      const go = (v) => {
         target = v;
         if (!running && target !== now) { running = true; last = performance.now() - 16; requestAnimationFrame(step); }
       };
+      go.jump = (v) => { now = target = v; };                                  // be there already, without easing
+      return go;
     };
 
     /* Hero: the mark turns to follow the pointer, or turns with the scroll on touch screens. */
@@ -2364,6 +2371,55 @@ document.addEventListener('DOMContentLoaded', function() {
           if (scrollY < innerHeight) turn(MID + clamp(scrollY / innerHeight, 0, 1) * MID);
         }, { passive: true });
       }
+    }
+
+    /* Service pages: the object acts out its page's promise once, from before to after. After that
+       the visitor can run it back and forth by moving (or swiping) across it. */
+    if (svc && !still) {
+      const LAST = svc.dataset.frames - 1, PLAY = 2300;
+      const film = reel(svc.querySelector('canvas'), svc.dataset.film, LAST + 1, true);
+      let at = 0, playing = false, ready = false, startX = null;
+      const show = (v) => {
+        at = v;
+        film.show(v);
+        svc.style.setProperty('--p', (v / LAST).toFixed(3));
+        svc.classList.toggle('before', v < LAST / 2);
+      };
+      const glide = follow(0, 120, (v) => { if (!playing) show(v); });
+      const play = () => {
+        const from = performance.now();
+        playing = true;
+        const step = (t) => {
+          if (!playing) return;
+          const k = clamp((t - from) / PLAY, 0, 1);
+          show(k * LAST);
+          if (k < 1) requestAnimationFrame(step); else { playing = false; glide.jump(LAST); }
+        };
+        requestAnimationFrame(step);
+      };
+      film.load(1).then((ok) => {
+        if (!ok) return;                                                       // no picture: the still stays
+        show(0);
+        svc.classList.add('film');
+        const rest = () => Promise.race([film.load(), new Promise((r) => setTimeout(r, 5000))]).then(() => {
+          ready = true;
+          new IntersectionObserver((entries, io) => {
+            if (entries.some((e) => e.isIntersecting)) { io.disconnect(); play(); }
+          }, { threshold: .5 }).observe(svc);
+        });
+        if (document.readyState === 'complete') rest(); else window.addEventListener('load', rest);
+      });
+      const to = (v) => { if (playing) { playing = false; glide.jump(at); } glide(v); };
+      svc.addEventListener('pointerdown', (e) => { startX = e.clientX; });
+      svc.addEventListener('pointermove', (e) => {
+        if (!ready || (e.pointerType !== 'mouse' && (startX === null || Math.abs(e.clientX - startX) < 8))) return;
+        const box = svc.getBoundingClientRect();
+        to(Math.round(clamp((e.clientX - box.left) / box.width * 1.24 - .12, 0, 1) * LAST));   // rest on a whole frame, never a blend of two
+      });
+      ['pointerleave', 'pointercancel'].forEach((name) => svc.addEventListener(name, () => {
+        startX = null;
+        if (ready && !playing) to(LAST);
+      }));
     }
 
     /* Case study pictures, on cards and at the top of each case study: pointing at one (or

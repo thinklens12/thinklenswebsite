@@ -164,14 +164,15 @@ document.addEventListener('DOMContentLoaded', function() {
   }, {threshold:0, rootMargin:'0px 0px -60px 0px'});
   document.querySelectorAll('.r').forEach(el => revealObs.observe(el));
 
-  /* ── 3D: the homepage's hero mark and services stack, and the case study pictures ──
-     All are pre-rendered frames (scripts/gen-home-3d.py, gen-industry-3d.py) drawn on a canvas,
+  /* ── 3D: the homepage's hero mark and services stack, the case study pictures and the service
+     page objects. All are pre-rendered frames (scripts/gen-home-3d.py, gen-industry-3d.py, gen-service-3d.py) drawn on a canvas,
      so there is no 3D library to load. Reduced motion and data saver keep the still pictures. */
   (() => {
     const stack = document.getElementById('serviceStack');
     const markCanvas = document.getElementById('heroMark');
     const arts = [...document.querySelectorAll('.cs-art[data-film]')];
-    if (!stack && !markCanvas && !arts.length) return;
+    const svc = document.querySelector('.svc-art');
+    if (!stack && !markCanvas && !arts.length && !svc) return;
     const saver = !!(navigator.connection && navigator.connection.saveData);
     const still = reduceMotion || saver;
     const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -222,10 +223,12 @@ document.addEventListener('DOMContentLoaded', function() {
         apply(now);
         if (running) requestAnimationFrame(step);
       };
-      return (v) => {
+      const go = (v) => {
         target = v;
         if (!running && target !== now) { running = true; last = performance.now() - 16; requestAnimationFrame(step); }
       };
+      go.jump = (v) => { now = target = v; };                                  // be there already, without easing
+      return go;
     };
 
     /* Hero: the mark turns to follow the pointer, or turns with the scroll on touch screens. */
@@ -244,6 +247,55 @@ document.addEventListener('DOMContentLoaded', function() {
           if (scrollY < innerHeight) turn(MID + clamp(scrollY / innerHeight, 0, 1) * MID);
         }, { passive: true });
       }
+    }
+
+    /* Service pages: the object acts out its page's promise once, from before to after. After that
+       the visitor can run it back and forth by moving (or swiping) across it. */
+    if (svc && !still) {
+      const LAST = svc.dataset.frames - 1, PLAY = 2300;
+      const film = reel(svc.querySelector('canvas'), svc.dataset.film, LAST + 1, true);
+      let at = 0, playing = false, ready = false, startX = null;
+      const show = (v) => {
+        at = v;
+        film.show(v);
+        svc.style.setProperty('--p', (v / LAST).toFixed(3));
+        svc.classList.toggle('before', v < LAST / 2);
+      };
+      const glide = follow(0, 120, (v) => { if (!playing) show(v); });
+      const play = () => {
+        const from = performance.now();
+        playing = true;
+        const step = (t) => {
+          if (!playing) return;
+          const k = clamp((t - from) / PLAY, 0, 1);
+          show(k * LAST);
+          if (k < 1) requestAnimationFrame(step); else { playing = false; glide.jump(LAST); }
+        };
+        requestAnimationFrame(step);
+      };
+      film.load(1).then((ok) => {
+        if (!ok) return;                                                       // no picture: the still stays
+        show(0);
+        svc.classList.add('film');
+        const rest = () => Promise.race([film.load(), new Promise((r) => setTimeout(r, 5000))]).then(() => {
+          ready = true;
+          new IntersectionObserver((entries, io) => {
+            if (entries.some((e) => e.isIntersecting)) { io.disconnect(); play(); }
+          }, { threshold: .5 }).observe(svc);
+        });
+        if (document.readyState === 'complete') rest(); else window.addEventListener('load', rest);
+      });
+      const to = (v) => { if (playing) { playing = false; glide.jump(at); } glide(v); };
+      svc.addEventListener('pointerdown', (e) => { startX = e.clientX; });
+      svc.addEventListener('pointermove', (e) => {
+        if (!ready || (e.pointerType !== 'mouse' && (startX === null || Math.abs(e.clientX - startX) < 8))) return;
+        const box = svc.getBoundingClientRect();
+        to(Math.round(clamp((e.clientX - box.left) / box.width * 1.24 - .12, 0, 1) * LAST));   // rest on a whole frame, never a blend of two
+      });
+      ['pointerleave', 'pointercancel'].forEach((name) => svc.addEventListener(name, () => {
+        startX = null;
+        if (ready && !playing) to(LAST);
+      }));
     }
 
     /* Case study pictures, on cards and at the top of each case study: pointing at one (or
