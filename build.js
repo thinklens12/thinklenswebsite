@@ -50,6 +50,10 @@ function applyTpl(content, route) {
     .replace(/\{\{CASE_CARDS\}\}/g, () => renderCaseCards(CASE_STUDIES, 'h2', true))
     .replace(/\{\{INDUSTRY_CARDS\}\}/g, () => renderIndustryCards(CASE_STUDIES))
     .replace(/\{\{SERVICE_OBJECT\}\}/g, () => renderServiceObject(route))
+    .replace(/\{\{SERVICE_CARDS\}\}/g, () => renderServiceCards(false))
+    .replace(/\{\{SERVICE_OPTIONS\}\}/g, () => renderServiceCards(true))
+    .replace(/\{\{ABOUT_OBJECT\}\}/g, () => renderServiceFigure(ABOUT_OBJECT, 'svc-art r', false))
+    .replace(/\{\{ABOUT_WORK\}\}/g, () => renderAboutWork(CASE_STUDIES))
     .replace(/\{\{CASE_STUDY\}\}/g, () => renderCaseStudy(CASE_STUDIES.find((c) => caseRoute(c) === route)));
 }
 
@@ -201,27 +205,123 @@ function renderArt(c, cls, lazy) {
     + '<canvas width="960" height="600" aria-hidden="true"></canvas></div>';
 }
 
-// The object at the top of each service page: a before and an after, acted out once when the
-// page opens (main.js). Frames come from scripts/gen-service-3d.py; the last one is the still.
-const SERVICE_OBJECTS = {
-  'power-bi-tableau-spotfire': { film: 'bi', from: 'Raw data', to: 'Clear reports', alt: 'Three kinds of chart, a bar chart, a ring chart and a line chart, rising from one shared base.' },
-  'data-governance-technical-ba': { film: 'governance', from: 'Scattered', to: 'Governed', alt: 'Separate data sources feeding one governed record, which holds up a report.' },
-  'data-quality-cleanup': { film: 'quality', from: 'Messy', to: 'Clean', alt: 'A heap of mixed blocks sorted into a neat cube, one kind to each layer.' },
-  'etl-testing-report-qa': { film: 'etl', from: 'Unchecked', to: 'Signed off', alt: 'Records passing through a checkpoint. Four come out uniform and one is set aside.' },
-  'sap-workday-data': { film: 'sap', from: 'Old system', to: 'New system', alt: 'A stack of records moved, one at a time, from an old base to a new one.' },
-  'project-support': { film: 'project', from: 'Stretched', to: 'Supported', alt: 'A loaded platform on three columns, held level by a fourth, blue column.' },
-  'support-maintenance': { film: 'support', from: 'Fault', to: 'Fixed', alt: 'A cabinet of five units with every status light on.' },
-  training: { film: 'training', from: 'Starting out', to: 'Skilled', alt: 'Three balls on a staircase, one of them at the top step.' },
+/* ── Services ───────────────────────────────────────────────────────────────
+   One entry per service page. It feeds the object at the top of that page and its card and
+   JSON-LD on /services/, in this order: the way data travels, then the options that go around
+   the work. `when` is a situation the visitor recognises, `text` is what we do about it; the
+   service page must back up both. The object shows a before (`from`) and an after (`to`), acted
+   out by main.js: frames come from scripts/gen-service-3d.py and the last one is the still.
+   `flat` objects stay between 4% and 82% of the way down the frame while they move, so a
+   card may crop the rest (.sh-card--flat). */
+const SERVICES = {
+  'sap-workday-data': {
+    name: 'SAP & Workday Data', film: 'sap', from: 'Old system', to: 'New system', flat: true,
+    alt: 'A stack of records moved, one at a time, from an old base to a new one.',
+    when: "You're moving to a new system, or cleaning up before you do.",
+    text: 'Material master cleanup, migration testing and stewardship across SAP ECC, S/4HANA and MM, plus Workday integrations and workforce dashboards.',
+  },
+  'etl-testing-report-qa': {
+    name: 'ETL Testing & Report QA', film: 'etl', from: 'Unchecked', to: 'Signed off', flat: true,
+    alt: 'Records passing through a checkpoint. Four come out uniform and one is set aside.',
+    when: 'A pipeline or a report needs proof before sign-off.',
+    text: 'Source-to-target reconciliation, transformation checks and regression suites, then the same scrutiny for the reports built on top.',
+  },
+  'data-quality-cleanup': {
+    name: 'Data Quality & Cleanup', film: 'quality', from: 'Messy', to: 'Clean',
+    alt: 'A heap of mixed blocks sorted into a neat cube, one kind to each layer.',
+    when: "The numbers don't match, and nobody is sure which are right.",
+    text: 'Profiling, deduplication, schema fixes and validation rules, with a record of every change.',
+  },
+  'data-governance-technical-ba': {
+    name: 'Data Governance & Technical BA', film: 'governance', from: 'Scattered', to: 'Governed',
+    alt: 'Separate data sources feeding one governed record, which holds up a report.',
+    when: 'Teams disagree on what a field means, or who owns it.',
+    text: 'Ownership, definitions, lineage and master data rules, plus technical business analysts who turn business questions into validated specifications.',
+    link: ['technical business analysts', '#dg-technical-ba'],
+  },
+  'power-bi-tableau-spotfire': {
+    name: 'Power BI, Tableau & Spotfire', film: 'bi', from: 'Raw data', to: 'Clear reports', flat: true,
+    alt: 'Three kinds of chart, a bar chart, a ring chart and a line chart, rising from one shared base.',
+    when: 'Reports are slow, dated or spread across different tools.',
+    text: 'New dashboards, report modernization with parity testing, and performance tuning on all three platforms.',
+  },
+  'project-support': {
+    name: 'Project Support & Overflow', film: 'project', from: 'Stretched', to: 'Supported', option: true,
+    alt: 'A loaded platform on three columns, held level by a fourth, blue column.',
+    when: 'A deadline is close and the team is a person short.',
+    text: "Experienced help for a final stretch, a staffing gap or a skill you're missing, working inside your tools and process.",
+  },
+  'support-maintenance': {
+    name: 'Support & Maintenance', film: 'support', from: 'Fault', to: 'Fixed', option: true,
+    alt: 'A cabinet of five units with every status light on.',
+    when: "It's live, and now someone has to look after it.",
+    text: 'Refresh and pipeline monitoring, fixes and small changes, with agreed response times.',
+  },
+  training: {
+    name: 'Training & Enablement', film: 'training', from: 'Starting out', to: 'Skilled', option: true,
+    alt: 'Three balls on a staircase, one of them at the top step.',
+    when: 'Your team has the tools, but not yet the confidence.',
+    text: 'Hands-on remote sessions on BI tools, SQL, ETL testing and governance: a workshop, a bootcamp or ongoing help.',
+  },
 };
-function renderServiceObject(route) {
-  const o = SERVICE_OBJECTS[route.split('/')[2]];
-  const dir = path.join(ROOT, 'images', 'services', o.film);
-  const frames = fs.readdirSync(dir).filter((f) => f.endsWith('.webp')).length;
-  const src = '/images/services/' + o.film + '/';
-  return '<figure class="svc-art r" data-film="' + src + '" data-frames="' + frames + '">'
-    + '<div class="svc-pic"><img src="' + src + String(frames - 1).padStart(2, '0') + '.webp" alt="' + esc(o.alt) + '" width="760" height="760">'
+// The About page's object works the same way: the parts of the logo come together.
+const ABOUT_OBJECT = {
+  dir: 'about/mark', from: 'Three strengths', to: 'One practice',
+  alt: 'The Thinklens mark as an object: a sliced glass sphere inside a dark ring that carries two blue dots.',
+};
+const serviceRoute = (slug) => '/services/' + slug + '/';
+
+function renderServiceFigure(o, cls, lazy) {
+  const src = '/images/' + (o.dir || 'services/' + o.film) + '/';
+  const frames = fs.readdirSync(path.join(ROOT, src)).filter((f) => f.endsWith('.webp')).length;
+  return '<figure class="' + cls + '" data-film="' + src + '" data-frames="' + frames + '">'
+    + '<div class="svc-pic"><img src="' + src + String(frames - 1).padStart(2, '0') + '.webp" alt="' + esc(o.alt) + '" width="760" height="760"' + (lazy ? ' loading="lazy" decoding="async"' : '') + '>'
     + '<canvas width="760" height="760" aria-hidden="true"></canvas></div>'
     + '<figcaption aria-hidden="true"><span>' + esc(o.from) + '</span><i></i><span>' + esc(o.to) + '</span></figcaption></figure>';
+}
+const renderServiceObject = (route) => renderServiceFigure(SERVICES[route.split('/')[2]], 'svc-art r', false);
+
+// The cards on /services/: the core services, or the options around them.
+function renderServiceCards(options) {
+  const h = options ? 'h3' : 'h2';
+  const list = Object.entries(SERVICES).filter(([, o]) => !!o.option === options);
+  return ['<div class="sh-grid">'].concat(list.map(([slug, o], i) => {
+    const link = o.link ? '<a href="' + serviceRoute(slug) + o.link[1] + '">' + o.link[0] + '</a>' : '';
+    return [
+      '  <article class="sh-card' + (o.flat ? ' sh-card--flat' : '') + ' r">',
+      '    ' + renderServiceFigure(o, 'sh-art', options || i > 1),
+      '    <div class="sh-copy">',
+      '      <' + h + ' class="sh-h"><a href="' + serviceRoute(slug) + '">' + esc(o.name) + '</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></' + h + '>',
+      '      <p class="sh-when">' + esc(o.when) + '</p>',
+      '      <p class="sh-text">' + (link ? esc(o.text).replace(o.link[0], () => link) : esc(o.text)) + '</p>',
+      '    </div>',
+      '  </article>',
+    ].join('\n');
+  })).concat(['</div>']).join('\n');
+}
+
+function renderServicesJsonLd() {
+  const url = SITE + '/services/', org = { '@id': SITE + '/#organization' };
+  return [
+    '<!-- ── Structured data (JSON-LD) — generated from SERVICES in build.js ── -->',
+    '<script type="application/ld+json">',
+    JSON.stringify({ '@context': 'https://schema.org', '@graph': [
+      {
+        '@type': 'CollectionPage', '@id': url + '#page',
+        name: 'Thinklens Services', url,
+        description: 'Enterprise data services: SAP and Workday data, ETL testing, data quality, data governance, technical business analysis and BI, with project support, maintenance and training around them.',
+        isPartOf: { '@id': SITE + '/#website' }, about: org, inLanguage: 'en-US',
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: Object.entries(SERVICES).map(([slug, o], i) => ({ '@type': 'ListItem', position: i + 1, name: o.name, url: SITE + serviceRoute(slug) })),
+        },
+      },
+      { '@type': 'Organization', '@id': org['@id'], name: 'Thinklens Consulting LLP', url: SITE + '/' },
+      { '@type': 'BreadcrumbList', '@id': url + '#breadcrumb',
+        itemListElement: [['Home', SITE + '/'], ['Services', url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
+    ] }, null, 2),
+    '</script>',
+  ].join('\n');
 }
 
 // `full` cards carry the summary and tags (landing page); the short form is
@@ -254,6 +354,18 @@ function renderIndustryCards(studies) {
     '    </div>',
     '  </article>',
   ].join('\n'))).concat(['</div>']).join('\n');
+}
+
+// About page: the same engagements as a plain list, by industry and role.
+function renderAboutWork(studies) {
+  return ['<ul class="ab-work">'].concat(studies.map((c) => [
+    '  <li class="r">',
+    '    <h3><a href="' + caseRoute(c) + '">' + esc(c.industry) + '</a></h3>',
+    '    <p>' + esc(c.title) + '</p>',
+    '    <p class="ab-role">' + esc(c.role) + '<span>' + esc(c.period) + '</span></p>',
+    '    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
+    '  </li>',
+  ].join('\n'))).concat(['</ul>']).join('\n');
 }
 
 function renderCaseStudy(c) {
@@ -430,10 +542,10 @@ const PAGES = [
       'shared/body-open',
       'shared/nav',
       'shared/mobile-menu',
-      'shared/page-top-vis',
       'about/intro',
-      'about/story',
-      'about/expertise',
+      'about/strengths',
+      'about/work',
+      'about/setup',
       'common/trust',
       'common/cta',
       'common/contact',
@@ -444,6 +556,17 @@ const PAGES = [
       priority: '0.8',
       changefreq: 'monthly',
     },
+  },
+  {
+    route: '/services/',
+    metaFile: 'pages/services/meta.html',
+    jsonldFn: renderServicesJsonLd,
+    partials: [
+      'shared/body-open', 'shared/nav', 'shared/mobile-menu',
+      'services/index',
+      'common/trust', 'services/cta', 'common/contact', 'shared/footer', 'shared/sticky-cta',
+    ],
+    sitemap: { priority: '0.9', changefreq: 'monthly' },
   },
   {
     route: '/services/etl-testing-report-qa/',

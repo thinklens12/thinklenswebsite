@@ -88,7 +88,7 @@
       "@id": "https://www.thinklens.in/services/sap-workday-data/#breadcrumb",
       "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.thinklens.in/"},
-        {"@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.thinklens.in/#services"},
+        {"@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.thinklens.in/services/"},
         {"@type": "ListItem", "position": 3, "name": "SAP & Workday Data Services", "item": "https://www.thinklens.in/services/sap-workday-data/"}
       ]
     }
@@ -627,6 +627,8 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);
   width:3px;height:13px;border-radius:2px;background:var(--accent);
 }
+.eyebrow a{color:inherit;text-decoration:underline;text-decoration-color:var(--g500);text-underline-offset:4px;transition:color .2s}
+.eyebrow a:hover{color:var(--ink)}
 .section-h2{
   font-family:var(--display);
   font-size:clamp(2rem,3.8vw,3.2rem);font-weight:800;
@@ -935,9 +937,9 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   transition:var(--reveal);
 }
 @media(min-width:781px){                               /* cards in a grid arrive 60ms apart */
-  :is(.exp-grid,.res-grid,.cs-grid,.trust-grid) > .r:nth-child(4n+2){--wait:.06s}
-  :is(.exp-grid,.res-grid,.cs-grid,.trust-grid) > .r:nth-child(4n+3){--wait:.12s}
-  :is(.exp-grid,.res-grid,.cs-grid,.trust-grid) > .r:nth-child(4n+4){--wait:.18s}
+  :is(.exp-grid,.res-grid,.cs-grid,.sh-grid,.trust-grid,.ab-parts) > .r:nth-child(4n+2){--wait:.06s}
+  :is(.exp-grid,.res-grid,.cs-grid,.sh-grid,.trust-grid,.ab-parts) > .r:nth-child(4n+3){--wait:.12s}
+  :is(.exp-grid,.res-grid,.cs-grid,.sh-grid,.trust-grid) > .r:nth-child(4n+4){--wait:.18s}
 }
 
 /* ═══════════ RESPONSIVE ═══════════ */
@@ -977,7 +979,7 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   :is(.job-apply,.job-empty-cta,.ap-cta,.ct-cta):hover:not(:disabled){transform:translateY(-1px)}
   .btn:not(.btn-chip-host):hover .arrow{transform:translate(3px,-3px)}
   .btn-chip-host:hover:not(:active) .btn-chip{transform:translate(2px,-2px) scale(1.08)}
-  .trust-link:hover svg,.foot-col a:hover,.cs-card:hover .cs-card-go::after{transform:translateX(4px)}
+  :is(.trust-link,.sh-card,.ab-work li):hover svg,.foot-col a:hover,.cs-card:hover .cs-card-go::after{transform:translateX(4px)}
 }
 
 /* Reduced motion: things still fade and change colour, but nothing travels, grows or waits its
@@ -1081,18 +1083,21 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   gap:40px;align-items:center;
 }
 .page-top--svc .page-h1{font-size:clamp(2.4rem,4.2vw,3.35rem)}
-.svc-art{margin:0;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.svc-art{margin:0;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
 .svc-pic{position:relative;aspect-ratio:1}
-.svc-pic img,.svc-pic canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-.svc-art.film .svc-pic img{opacity:0}                     /* the canvas has taken over */
+.svc-pic img,.svc-pic canvas{
+  position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;
+  clip-path:polygon(7% 0,100% 0,100% 100%,0 100%,0 7%);   /* WebP leaves that corner a shade off --bg in some frames */
+}
+.film .svc-pic img{opacity:0}                              /* the canvas has taken over */
 .svc-art.film{cursor:ew-resize}                           /* move across it: before to after */
-.svc-art figcaption{
+:is(.svc-art,.sh-art) figcaption{
   display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;
   font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;color:var(--g400);
 }
-.svc-art figcaption i{height:1px;background:linear-gradient(var(--accent),var(--accent)) 0/calc(var(--p,1)*100%) 100% no-repeat var(--border-hi)}
-.svc-art figcaption span{transition:color .25s var(--ease)}
-.svc-art:not(.before) figcaption span:last-child,.svc-art.before figcaption span:first-child{color:var(--ink)}
+:is(.svc-art,.sh-art) figcaption i{height:1px;background:linear-gradient(var(--accent),var(--accent)) 0/calc(var(--p,1)*100%) 100% no-repeat var(--border-hi)}
+:is(.svc-art,.sh-art) figcaption span{transition:color .25s var(--ease)}
+:is(.svc-art,.sh-art):not(.before) figcaption span:last-child,.before figcaption span:first-child{color:var(--ink)}
 .page-top--svc ~ .citable-answer .wrap{max-width:1120px}  /* same left edge as the heading */
 .page-top--svc ~ .citable-answer p{max-width:860px}
 @media(max-width:900px){                                  /* heading, object, then the rest */
@@ -1101,6 +1106,49 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   .svc-copy .page-h1{margin-bottom:0}
   .svc-art{width:min(100%,400px);margin:0 auto 32px;order:1}
   .svc-copy .page-deck{order:2}
+}
+
+/* ═══════════ /services/ — the eight objects, straight on the page with no boxes. They were
+   rendered on --bg, so nothing may sit behind them. The line under each doubles as its divider. ═══════════ */
+.page-top.sh-top .wrap{max-width:1120px}
+.sh-top{padding-bottom:8px}
+.sh-list{padding-top:0;padding-bottom:112px;margin-top:-64px}   /* the first two pictures have headroom for things that fly */
+.sh-options{padding-top:112px}
+.sh-options .hm-head{margin-bottom:24px}
+.sh-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:64px 40px}
+.sh-card{position:relative;grid-column:span 2}
+.sh-list .sh-card:nth-child(-n+2){grid-column:span 3}
+.sh-list .sh-card:nth-child(-n+2) .svc-pic{aspect-ratio:1/.78}
+.sh-art{margin:0}
+.sh-card--flat :is(img,canvas){object-fit:cover;object-position:50% 20%}   /* the window every moving part stays inside */
+.sh-copy{padding-top:22px}
+.sh-h{
+  display:flex;justify-content:space-between;gap:16px;
+  font-family:var(--display);font-size:1.3rem;font-weight:700;letter-spacing:-.02em;line-height:1.25;color:var(--ink);
+}
+.sh-h svg{flex:none;width:20px;height:20px;margin-top:3px;color:var(--g400);transition:transform .25s var(--ease),color .25s var(--ease)}
+.sh-card:hover .sh-h svg{color:var(--accent2)}
+/* Stretched link, as on the case study cards: all of it is clickable, only the name is announced */
+.sh-h a::after{content:'';position:absolute;inset:0}
+.sh-h a:focus-visible{outline:none}
+.sh-h a:focus-visible::after{outline:2px solid var(--accent);outline-offset:10px;border-radius:4px}
+.sh-when{margin-top:10px;font-size:1rem;font-weight:500;line-height:1.5;color:var(--g100)}
+.sh-text{margin-top:8px;font-size:.95rem;line-height:1.65;color:var(--g300);max-width:56ch}
+.sh-text a{position:relative;z-index:1;color:var(--accent2);text-decoration:underline;text-decoration-color:rgba(0,122,255,.4);text-underline-offset:4px}
+.sh-text a:hover{text-decoration-color:currentColor}
+@media(max-width:900px){                                  /* two by two, the odd one out lies on its side */
+  .sh-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 32px}
+  .sh-card,.sh-list .sh-card:nth-child(-n+2){grid-column:auto}
+  .sh-list .sh-card:nth-child(-n+2) .svc-pic{aspect-ratio:1}
+  .sh-card:last-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:center}
+  .sh-list{padding-bottom:80px;margin-top:-32px}
+  .sh-options{padding-top:80px}
+}
+@media(max-width:640px){                                  /* every picture the same height */
+  .sh-grid{grid-template-columns:minmax(0,1fr);gap:48px}
+  .sh-card:last-child{display:block}
+  .sh-card .svc-pic{width:78%;margin:0 auto}
+  .sh-card.sh-card--flat .svc-pic,.sh-list .sh-card:nth-child(-n+2) .svc-pic{width:auto;aspect-ratio:1/.78}
 }
 
 /* ═══════════ GENERIC SUB-PAGE SECTION (used by /services/* and /engagement-models/) ═══════════ */
@@ -1213,19 +1261,54 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   .page-section{padding:60px 0}
 }
 
-/* ═══════════ ABOUT — STORY ═══════════ */
-#about-story{padding:80px 0;position:relative}
-.about-grid{
-  display:grid;grid-template-columns:1fr 1.4fr;gap:80px;
-  max-width:1100px;margin:0 auto;
+/* ═══════════ ABOUT ═══════════ */
+.ab-strengths{padding-bottom:112px}
+.ab-parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.ab-parts img{display:block;width:min(100%,240px);height:auto;margin:0 0 12px -28px}   /* the frame has a margin: line the ring up with the text */
+.ab-parts h3{font-family:var(--display);font-size:1.3rem;font-weight:700;letter-spacing:-.02em;line-height:1.25;color:var(--ink)}
+.ab-parts p{margin-top:10px;font-size:1rem;line-height:1.65;color:var(--g300);max-width:36ch}
+.ab-behind{padding:112px 0 0}
+.ab-setup{padding:112px 0}
+/* One row per engagement: industry, what it was, the founder's role and dates */
+.ab-work{list-style:none;border-bottom:1px solid var(--border)}
+.ab-work li{
+  position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr) 20px;gap:8px 32px;align-items:baseline;
+  padding:26px 0;border-top:1px solid var(--border);
 }
-.about-prose .body-text{font-size:1rem;line-height:1.85}
-@media(max-width:880px){
-  .about-grid{grid-template-columns:1fr;gap:32px}
+.ab-work h3{font-family:var(--display);font-size:1.15rem;font-weight:700;letter-spacing:-.015em;line-height:1.35;color:var(--ink)}
+.ab-work h3 a::after{content:'';position:absolute;inset:0}
+.ab-work h3 a:focus-visible{outline:none}
+.ab-work h3 a:focus-visible::after{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.ab-work p{font-size:1rem;line-height:1.55;color:var(--g300);transition:color .25s var(--ease)}
+.ab-work li:hover p{color:var(--g100)}
+.ab-work .ab-role span{display:block;margin-top:2px;font-size:.9rem;color:var(--g400)}
+.ab-work svg{align-self:center;width:20px;height:20px;color:var(--g400);transition:transform .25s var(--ease),color .25s var(--ease)}
+.ab-work li:hover svg{color:var(--accent2)}
+.ab-two{display:grid;grid-template-columns:1fr 1.25fr;gap:56px}
+.ab-two .section-h2{margin-bottom:0}
+.ab-two p{font-size:1.1rem;line-height:1.75;color:var(--g200);max-width:58ch}
+.ab-two p + p{margin-top:18px}
+.ab-two .trust-link{margin-top:28px}
+.ab-setup .cs-facts{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){
+  .ab-strengths{padding-bottom:80px}
+  .ab-behind{padding-top:80px}
+  .ab-setup{padding:80px 0}
+  .ab-work li{grid-template-columns:minmax(0,1fr) 20px;gap:6px 20px}
+  .ab-work li > :not(svg){grid-column:1}
+  .ab-work svg{grid-column:2;grid-row:1/4}
+  .ab-two{grid-template-columns:minmax(0,1fr);gap:28px}
+  .ab-setup .cs-facts{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){                                  /* picture beside the words */
+  .ab-parts{grid-template-columns:minmax(0,1fr);gap:32px}
+  .ab-parts > div{display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:16px}
+  .ab-parts img{grid-row:1/3;width:128px;margin:-8px 0 0 -14px}
+  .ab-parts h3{align-self:end}
+  .ab-parts p{margin-top:6px;align-self:start}
 }
 
-/* ═══════════ ABOUT — EXPERTISE ═══════════ */
-#about-expertise{padding:80px 0;position:relative;background:var(--overlay-soft)}
+/* ═══════════ CAPABILITY CARDS (service pages, engagement models) ═══════════ */
 .exp-head{max-width:780px;margin:0 auto 56px;text-align:center}
 .exp-head .eyebrow{padding-left:0}
 .exp-head .eyebrow::before{display:none}
@@ -1274,7 +1357,6 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
 .exp-foot p{margin:0}
 .exp-foot p + p{margin-top:12px}
 @media(max-width:780px){
-  #about-expertise{padding:60px 0}
   .exp-grid{grid-template-columns:1fr;gap:16px}
   .exp-card{padding:24px 22px}
 }
@@ -1745,7 +1827,7 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
     </a>
     <ul class="nav-links">
       <li><a href="/about/">About</a></li>
-      <li><a href="/#services">Services</a></li>
+      <li><a href="/services/">Services</a></li>
       <li><a href="/case-studies/">Case Studies</a></li>
       <li><a href="/#why">Partnership</a></li>
       <li><a href="/#contact">Contact</a></li>
@@ -1761,7 +1843,7 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
 <div id="mobileMenu" role="dialog" aria-modal="true" aria-label="Site menu">
   <ul class="mm-links">
     <li><a href="/about/">About</a></li>
-    <li><a href="/#services">Services</a></li>
+    <li><a href="/services/">Services</a></li>
     <li><a href="/case-studies/">Case Studies</a></li>
     <li><a href="/engagement-models/">Engagement Models</a></li>
     <li><a href="/#why">Partnership</a></li>
@@ -1781,7 +1863,7 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
 <section class="page-top page-top--svc">
   <div class="wrap">
     <div class="svc-copy">
-      <span class="eyebrow r">Services / SAP &amp; Workday Data</span>
+      <span class="eyebrow r"><a href="/services/">Services</a>&nbsp;/ SAP &amp; Workday Data</span>
       <h1 class="page-h1 r">SAP &amp; Workday data.<br><span class="a">Steward, migrate, report.</span></h1>
       <p class="page-deck r">Senior offshore consultants for the unglamorous work that decides whether an SAP or Workday rollout actually delivers value: <b>data stewardship</b>, <b>master-data cleanup</b>, <b>migration testing</b>, and <b>downstream BI</b>. Typical engagements pair a Technical Business Analyst with a hands-on data engineer.</p>
     </div>
@@ -2056,6 +2138,7 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
     <nav class="foot-cols" aria-label="Footer">
       <div class="foot-col">
         <div class="foot-col-h">Data &amp; BI</div>
+        <a href="/services/">All services</a>
         <a href="/services/etl-testing-report-qa/">ETL Testing &amp; Report QA</a>
         <a href="/services/power-bi-tableau-spotfire/">Power BI, Tableau &amp; Spotfire</a>
         <a href="/services/data-governance-technical-ba/">Data Governance &amp; Technical BA</a>
@@ -2291,14 +2374,14 @@ document.addEventListener('DOMContentLoaded', function() {
   document.querySelectorAll('.r').forEach(el => revealObs.observe(el));
 
   /* ── 3D: the homepage's hero mark and services stack, the case study pictures and the service
-     page objects. All are pre-rendered frames (scripts/gen-home-3d.py, gen-industry-3d.py, gen-service-3d.py) drawn on a canvas,
+     objects. All are pre-rendered frames (scripts/gen-home-3d.py, gen-industry-3d.py, gen-service-3d.py) drawn on a canvas,
      so there is no 3D library to load. Reduced motion and data saver keep the still pictures. */
   (() => {
     const stack = document.getElementById('serviceStack');
     const markCanvas = document.getElementById('heroMark');
     const arts = [...document.querySelectorAll('.cs-art[data-film]')];
-    const svc = document.querySelector('.svc-art');
-    if (!stack && !markCanvas && !arts.length && !svc) return;
+    const svc = document.querySelector('.svc-art'), cards = [...document.querySelectorAll('.sh-art')];
+    if (!stack && !markCanvas && !arts.length && !svc && !cards.length) return;
     const saver = !!(navigator.connection && navigator.connection.saveData);
     const still = reduceMotion || saver;
     const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -2328,9 +2411,9 @@ document.addEventListener('DOMContentLoaded', function() {
       return {
         show(p) { want = clamp(p, 0, count - 1); draw(); },
         // Fetch frames `from` to `limit`, once each. Resolves to whether there is anything to show.
-        load(from = 0, limit = count) {
-          return Promise.all(Array.from({ length: limit - from }, (_, n) => {
-            const i = from + n;
+        load(from = 0, limit = count, every = 1) {
+          return Promise.all(Array.from({ length: Math.ceil((limit - from) / every) }, (_, n) => {
+            const i = from + n * every;
             if (frames[i]) return frames[i].done;
             const img = frames[i] = new Image();
             img.src = dir + String(i).padStart(2, '0') + '.webp';
@@ -2422,18 +2505,23 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     }
 
+    // A service's object: its film, and the line and labels under it that say how far along it is.
+    const object = (el, dir) => {
+      const LAST = el.dataset.frames - 1;
+      const film = reel(el.querySelector('canvas'), dir, LAST + 1, true);
+      return { LAST, film, show(v) {
+        film.show(v);
+        el.style.setProperty('--p', (v / LAST).toFixed(3));
+        el.classList.toggle('before', v < LAST / 2);
+      } };
+    };
+
     /* Service pages: the object acts out its page's promise once, from before to after. After that
        the visitor can run it back and forth by moving (or swiping) across it. */
     if (svc && !still) {
-      const LAST = svc.dataset.frames - 1, PLAY = 2300;
-      const film = reel(svc.querySelector('canvas'), svc.dataset.film, LAST + 1, true);
+      const PLAY = 2300, { LAST, film, show: draw } = object(svc, svc.dataset.film);
       let at = 0, playing = false, ready = false, startX = null;
-      const show = (v) => {
-        at = v;
-        film.show(v);
-        svc.style.setProperty('--p', (v / LAST).toFixed(3));
-        svc.classList.toggle('before', v < LAST / 2);
-      };
+      const show = (v) => { at = v; draw(v); };
       const glide = follow(0, 120, (v) => { if (!playing) show(v); });
       const play = () => {
         const from = performance.now();
@@ -2471,11 +2559,58 @@ document.addEventListener('DOMContentLoaded', function() {
       }));
     }
 
+    const touch = !window.matchMedia('(hover:hover)').matches;
+
+    /* Services overview: every object rests on its "after". Pointing at a card runs its object
+       back to the "before", then forward again, and it always finishes. On touch screens each does
+       it once, on reaching mid-screen. The way back needs only every fourth frame, so it starts
+       early and waits at the "before" for the rest. */
+    (still ? [] : cards).forEach((el) => {
+      const card = el.closest('.sh-card'), BACK = 520, PLAY = 1900;
+      const small = touch || el.offsetWidth * devicePixelRatio <= 520;         // 480 px frames are enough
+      const { LAST, film, show } = object(el, el.dataset.film + (small ? 'small/' : ''));
+      let at = LAST, way = 0, speed = 0, last = 0, wanted = false, full = false;
+      const step = (t) => {
+        const dt = Math.min(50, t - last);
+        last = t;
+        speed += ((way < 0 ? -LAST / BACK : full ? LAST / PLAY : 0) - speed) * (1 - Math.exp(-dt / 70));
+        at = clamp(at + speed * dt, 0, LAST);
+        if (at === 0 && way < 0) { way = 1; speed = 0; }
+        if (at === LAST && way > 0) { way = 0; speed = 0; }
+        show(at);
+        if (way) requestAnimationFrame(step);
+      };
+      const play = () => {
+        wanted = true;
+        if (way) return;
+        film.load(LAST % 4, LAST + 1, 4).then((ok) => {
+          Promise.race([film.load(), new Promise((r) => setTimeout(r, 5000))]).then(() => { full = true; });
+          if (!ok || !wanted || way) return;                                   // no picture, or the visitor has moved on
+          show(LAST);
+          el.classList.add('film');
+          way = -1; last = performance.now();
+          requestAnimationFrame(step);
+        });
+      };
+      if (touch) {
+        new IntersectionObserver((entries, io) => {                            // ready before it gets there
+          if (entries.some((e) => e.isIntersecting)) { io.disconnect(); film.load(); }
+        }, { rootMargin: '300px' }).observe(el);
+        new IntersectionObserver((entries, io) => {
+          if (entries.some((e) => e.intersectionRatio > .6)) { io.disconnect(); play(); }
+        }, { rootMargin: '-15% 0px -25% 0px', threshold: [0, .6, 1] }).observe(el);
+      } else {
+        card.addEventListener('pointerenter', play);
+        card.addEventListener('pointerleave', () => { wanted = false; });
+      }
+      card.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) play(); });
+      card.addEventListener('focusout', () => { wanted = false; });
+    });
+
     /* Case study pictures, on cards and at the top of each case study: pointing at one (or
        anywhere on its card) turns the wireframe solid, then the object does its one
        thing: the fan spins, the scanner bed slides in, the jar and the capsule open. Frame 0 has
        the wireframe's exact pose, so nothing moves until the scan line has passed. */
-    const touch = !window.matchMedia('(hover:hover)').matches;
     (saver ? [] : arts).forEach((art) => {
       const card = art.closest('.cs-card') || art, count = +art.dataset.frames, loop = 'loop' in art.dataset;
       const film = reel(art.querySelector('canvas'), '/images/industries/' + art.dataset.film + '/', count, false);

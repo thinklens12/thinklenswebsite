@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
-"""Render the object at the top of each service page. Each acts out its page's promise.
+"""Render the object at the top of each service page, which acts out its page's promise, and the
+ones on the About page.
 
-  python3 scripts/gen-service-3d.py                    every missing frame of all eight
+  python3 scripts/gen-service-3d.py                    every missing frame of all of them
   python3 scripts/gen-service-3d.py etl training       some of them
   python3 scripts/gen-service-3d.py --draft DIR [name…]   first, middle and last frame, small and quick
 
-Writes images/services/<name>/NN.webp and skips frames that exist, so delete the ones you want
-to redo. Budget 1-4 seconds a frame on an M3 Pro. Frame 00 is "before" and the last frame is "after", which is also the still picture.
+Writes images/services/<name>/NN.webp (`about` goes to images/about/) and skips frames that exist, so delete the ones you want
+to redo. small/NN.webp is the same film at 480 px, for the services overview page on small
+screens; it is made from the big frames and follows them. Budget 1-4 seconds a frame on an M3 Pro. Frame 00 is "before" and the last frame is "after", which is also the still picture.
 Same tools and studio as gen-home-3d.py: see its header. Rendered on --bg, like the homepage.
 
 A scene is a function of t, 0 to 1. Lengths are in mm, Y is up. The camera looks from the
 right, front and above, so +x runs right and towards you, and +z runs left and towards you.
 """
 import importlib.util, json, math, os, random, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 _spec = importlib.util.spec_from_file_location("home3d", os.path.join(HERE, "gen-home-3d.py"))
@@ -24,8 +27,9 @@ BASE = {**home3d.MATERIALS,
         "panel": {"color": [.115, .125, .15], "metal": .35, "rough": .42, "coat": .35}}
 WORK = os.path.join(PRISMA, "out", "thinklens-services")
 WIDTH, SPP = 760, 56
-FRAMES = {"sap": 67, "training": 67}                               # the others have 45. Fast parts need more, or they ghost
-QUALITY = {"quality": 48}                                         # WebP; the others are 74. Busy frames weigh more
+FRAMES = {"sap": 67, "training": 67, "about": 67}                               # the others have 45. Fast parts need more, or they ghost
+SAMPLES = {"about": 96}                                           # the others need 56. Glass shows more grain
+QUALITY = {"quality": 48, "about": 68}                                         # WebP; the others are 74. Busy frames weigh more
 
 
 def span(t, a, b):
@@ -289,13 +293,49 @@ def training(t):
     return s
 
 
-SCENES = {"bi": bi, "governance": governance, "quality": quality, "etl": etl, "sap": sap,
+def about(t):
+    """The About page: the parts of the hero mark come together. The slices close up first, then the
+    ring moves over them from behind, then the dots land on it. It ends on the hero's resting pose."""
+    s = Scene()
+    turn = 34 * (1 - span(t, 0, .92))
+    parts, camera = home3d.mark(0)
+    s.camera = {**camera, "fov": round(20 - 3.2 * span(t, .3, 1), 3)}   # room for the loose parts, then in
+    parts["root"]["rot"] = [0, round(turn, 3), 0]
+    parts["core"]["rot"] = [0, round(-14 - .35 * turn, 3), 0]
+    for i in range(6):
+        apart = 1 - span(t, .04 + .035 * abs(i - 2.5), .5 + .035 * abs(i - 2.5))
+        parts[f"q{i}"]["pos"] = [0, round((i - 2.5) * 12.5 * apart, 3), 0]
+    back = 1 - span(t, .36, .82)
+    parts["g"].update(pos=[round(14 * back, 3), 0, round(-84 * back, 3)], rot=[round(90 - 26 * back, 3), 0, 0])
+    for name, (dx, dy), start in (("d1", (-32, 18), .5), ("d2", (4, -14), .56)):
+        k = 1 - span(t, start, start + .4)
+        px, py, _ = parts[name]["pos"]
+        parts[name]["pos"] = [round(px + dx * k, 3), round(py + dy * k, 3), round(50 * k, 3)]
+    s.parts, s.materials = parts, {m: BASE[m] for m in {q["material"] for q in parts.values() if "material" in q}}
+    return s
+
+
+def lit(part):
+    """The same mark with one part lit and the rest dark: a still for each of the three strengths."""
+    s = Scene()
+    s.parts, s.camera = home3d.mark(0)
+    on = {"ring": ["ring", "rim"], "dots": ["d1", "d2"], "lens": [f"q{i}" for i in range(6)]}[part]
+    for name, q in s.parts.items():
+        if "material" in q and name not in on:
+            q["material"] = "slate" if name == "rim" else "black"
+        elif name == "ring":
+            q["material"] = "blue"
+    s.materials = {m: BASE[m] for m in {q["material"] for q in s.parts.values() if "material" in q}}
+    return s
+
+
+SCENES = {"about": about, "bi": bi, "governance": governance, "quality": quality, "etl": etl, "sap": sap,
           "project": project, "support": support, "training": training}
 
 
 def frame(name, t, out, width=WIDTH, spp=SPP):
-    s = SCENES[name](t)
-    base = os.path.join(WORK, f"{name}-{width}-{t:.3f}")
+    s = lit(t) if name == "lit" else SCENES[name](t)
+    base = os.path.join(WORK, f"{name}-{width}-{t if name == 'lit' else format(t, '.3f')}")
     with open(base + ".json", "w") as f:
         json.dump({"version": 1, "camera": s.camera, "materials": s.materials, "parts": s.parts}, f)
     if os.path.exists(base + ".png"):
@@ -307,6 +347,17 @@ def frame(name, t, out, width=WIDTH, spp=SPP):
     if r.returncode:
         sys.exit(f"{name} {t}: " + (r.stdout + r.stderr).strip()[-700:])
     subprocess.run(["cwebp", "-quiet", "-q", str(QUALITY.get(name, 74)), "-m", "6", base + ".png", "-o", out], check=True)
+
+
+def shrink(folder):
+    """Copy a film into small/ at 480 px, wherever the copy is missing or older than its frame."""
+    os.makedirs(os.path.join(folder, "small"), exist_ok=True)
+    pairs = [(os.path.join(folder, f), os.path.join(folder, "small", f)) for f in sorted(os.listdir(folder)) if f.endswith(".webp")]
+    stale = [(a, b) for a, b in pairs if not os.path.exists(b) or os.path.getmtime(b) < os.path.getmtime(a)]
+    with ThreadPoolExecutor(6) as pool:
+        list(pool.map(lambda p: subprocess.run(["cwebp", "-quiet", "-q", "66", "-m", "6", "-resize", "480", "480", p[0], "-o", p[1]], check=True), stale))
+    if stale:
+        print("shrunk", len(stale), "frames into", os.path.relpath(os.path.join(folder, "small"), ROOT), flush=True)
 
 
 def main(args):
@@ -323,13 +374,21 @@ def main(args):
                 frame(name, t, os.path.join(args[1], f"{name}-{int(t * 100):03d}.webp"), 420, 32)
         return
     for name in args or SCENES:
-        dest = os.path.join(ROOT, "images", "services", name)
+        dest = os.path.join(ROOT, "images", *(["about", "mark"] if name == "about" else ["services", name]))
         os.makedirs(dest, exist_ok=True)
         last = FRAMES.get(name, 45) - 1
         for i in [last, *range(last)]:                             # the still picture first
             out = os.path.join(dest, f"{i:02d}.webp")
             if not os.path.exists(out):
-                frame(name, i / last, out)
+                frame(name, i / last, out, spp=SAMPLES.get(name, SPP))
+                print("rendered", os.path.relpath(out, ROOT), flush=True)
+        if name != "about":
+            shrink(dest)
+            continue
+        for part in ("ring", "dots", "lens"):
+            out = os.path.join(ROOT, "images", "about", part + ".webp")
+            if not os.path.exists(out):
+                frame("lit", part, out, 480, 160)
                 print("rendered", os.path.relpath(out, ROOT), flush=True)
 
 
