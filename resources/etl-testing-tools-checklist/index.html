@@ -1540,7 +1540,21 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   transition:opacity .7s var(--ease),transform .7s var(--ease),border-color .25s var(--ease);
 }
 .cs-card:hover{border-color:rgba(0,122,255,.5)}
-.cs-card-art{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-bottom:1px solid var(--border)}
+/* The picture. Pointing at the card sweeps its wireframe into a solid object: real to the left of
+   the scan line, mesh to the right. main.js moves --scan from 0 to 1, which places the line and
+   both halves. The line travels 125% of the width, so it and its glow slide right out of the
+   card. The background repeats the one inside the SVG, so only the mesh lines go. */
+.cs-art{
+  --scan:0;--line:calc(var(--scan)*125%);position:relative;overflow:hidden;border-bottom:1px solid var(--border);
+  background:radial-gradient(60% 60% at 50% 50%,rgba(0,122,255,.16),rgba(0,122,255,0)),#0e0f13;
+}
+.cs-art img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;clip-path:inset(0 0 0 min(var(--line),100%))}
+.cs-art canvas{position:absolute;inset:0;width:100%;height:100%;clip-path:inset(0 max(100% - var(--line),0%) 0 0)}
+.cs-art::after{                                        /* 22% wide; its right edge is the line */
+  content:'';position:absolute;top:0;bottom:0;left:0;width:22%;pointer-events:none;
+  border-right:2px solid var(--accent3);background:linear-gradient(to left,rgba(0,122,255,.3),rgba(0,122,255,0));
+  transform:translateX(calc(var(--scan)*125%/.22 - 100%));
+}
 .cs-card-body{display:flex;flex-direction:column;flex:1;padding:28px}
 .cs-card-industry{font-size:.85rem;font-weight:600;color:var(--accent2);margin-bottom:10px}
 .cs-card-h{
@@ -1583,7 +1597,7 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
 .cs-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:center}
 .cs-hero .page-h1{font-size:clamp(2.1rem,3.9vw,3.2rem);letter-spacing:-.04em;line-height:1.08;margin:24px 0 22px}
 .cs-hero .page-h1 .a{display:block}
-.cs-hero-art{width:100%;height:auto;border:1px solid var(--border);border-radius:16px}
+.cs-art--hero{border:1px solid var(--border);border-radius:16px}
 .cs-crumb{display:flex;flex-wrap:wrap;gap:10px;font-size:.9rem;font-weight:500;color:var(--g300)}
 .cs-crumb a{color:var(--accent2);text-decoration:underline;text-decoration-color:rgba(0,122,255,.4);text-underline-offset:4px}
 .cs-crumb a:hover{text-decoration-color:currentColor}
@@ -2459,14 +2473,16 @@ document.addEventListener('DOMContentLoaded', function() {
   }
   staggerReveal('.tbadge', 100);
 
-  /* ── Homepage 3D: the hero mark and the services stack ──
-     Both are pre-rendered frames (scripts/gen-home-3d.py) drawn on a canvas, so there is no
-     3D library to load. Reduced motion and data saver keep the still pictures in the HTML. */
+  /* ── 3D: the homepage's hero mark and services stack, and the case study pictures ──
+     All are pre-rendered frames (scripts/gen-home-3d.py, gen-industry-3d.py) drawn on a canvas,
+     so there is no 3D library to load. Reduced motion and data saver keep the still pictures. */
   (() => {
     const stack = document.getElementById('serviceStack');
     const markCanvas = document.getElementById('heroMark');
-    if (!stack && !markCanvas) return;
-    const still = reduceMotion || !!(navigator.connection && navigator.connection.saveData);
+    const arts = [...document.querySelectorAll('.cs-art[data-film]')];
+    if (!stack && !markCanvas && !arts.length) return;
+    const saver = !!(navigator.connection && navigator.connection.saveData);
+    const still = reduceMotion || saver;
     const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
     const ease = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
 
@@ -2487,17 +2503,20 @@ document.addEventListener('DOMContentLoaded', function() {
         const key = i + ':' + mix.toFixed(2);
         if (key === drawn) return;
         drawn = key;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
         put(i, 1);
         if (mix > .01) put(base + 1, mix);
       };
       return {
         show(p) { want = clamp(p, 0, count - 1); draw(); },
-        load(onFail) {
-          Promise.all(Array.from({ length: count }, (_, i) => {
+        // Fetch the first `limit` frames, once each. Resolves to whether there is anything to show.
+        load(limit = count) {
+          return Promise.all(Array.from({ length: limit }, (_, i) => {
+            if (frames[i]) return frames[i].done;
             const img = frames[i] = new Image();
             img.src = dir + String(i).padStart(2, '0') + '.webp';
-            return img.decode().then(() => { img.ready = true; drawn = ''; draw(); }, () => {});
-          })).then(() => { if (nearest(0) < 0 && onFail) onFail(); });
+            return img.done = img.decode().then(() => { img.ready = true; drawn = ''; draw(); }, () => {});
+          })).then(() => nearest(0) >= 0);
         },
       };
     };
@@ -2535,6 +2554,58 @@ document.addEventListener('DOMContentLoaded', function() {
         }, { passive: true });
       }
     }
+
+    /* Case study pictures, on cards and at the top of each case study: pointing at one (or
+       anywhere on its card) turns the wireframe solid, then the object does its one
+       thing: the fan spins, the scanner bed slides in, the jar and the capsule open. Frame 0 has
+       the wireframe's exact pose, so nothing moves until the scan line has passed. */
+    const touch = !window.matchMedia('(hover:hover)').matches;
+    (saver ? [] : arts).forEach((art) => {
+      const card = art.closest('.cs-card') || art, count = +art.dataset.frames, loop = 'loop' in art.dataset;
+      const film = reel(art.querySelector('canvas'), '/images/industries/' + art.dataset.film + '/', count, false);
+      let on = false, ready = false, scan = 0, pos = 0, speed = 0, last = 0, running = false;
+      const wipe = (v) => { scan = v; art.style.setProperty('--scan', ease(v)); };
+      const step = (t) => {
+        const dt = Math.min(50, t - last), near = (ms) => 1 - Math.exp(-dt / ms);
+        last = t;
+        if (scan !== +on) wipe(clamp(scan + (on ? dt : -dt) / 650, 0, 1));
+        const go = on && ready && scan > .7;                                   // the line has passed the object
+        if (loop) {
+          speed += ((go ? .028 : 0) - speed) * near(on ? 420 : 200);           // frames per ms
+          pos = (pos + speed * dt) % count;
+          if (!on && !scan) speed = 0;
+        } else {
+          pos += ((go ? count - 1 : 0) - pos) * near(on ? 300 : 110);
+          if (Math.abs((go ? count - 1 : 0) - pos) < .02) pos = go ? count - 1 : 0;
+        }
+        film.show(loop ? Math.floor(pos) : pos);
+        running = scan !== +on || (loop ? on || speed > 0 : pos !== (go ? count - 1 : 0));
+        if (running) requestAnimationFrame(step);
+      };
+      const run = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); } };
+      const set = (v) => {
+        if (v === on) return;
+        on = v;
+        film.load(1).then((ok) => {
+          if (!ok || v !== on) return;                                         // no picture: the wireframe stays
+          if (reduceMotion) { wipe(+on); return; }                             // solid at once, and still
+          run();
+          if (on && !ready) film.load().then(() => { ready = true; if (on) run(); });
+        });
+      };
+      new IntersectionObserver((entries, io) => {                              // one frame each, ready early
+        if (entries.some((e) => e.isIntersecting)) { io.disconnect(); film.load(1); }
+      }, { rootMargin: '600px' }).observe(art);
+      if (touch) {                                                             // no pointer: the card in mid-screen
+        new IntersectionObserver((entries) => set(entries[entries.length - 1].intersectionRatio > .6),
+          { rootMargin: '-22% 0px -30% 0px', threshold: [0, .6, 1] }).observe(art);
+      } else {
+        card.addEventListener('pointerenter', () => set(true));
+        card.addEventListener('pointerleave', () => set(card.matches(':focus-within')));
+      }
+      card.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) set(true); });
+      card.addEventListener('focusout', () => set(!touch && card.matches(':hover')));
+    });
 
     if (!stack) return;
     const body = stack.querySelector('.st-body'), stage = stack.querySelector('.st-stage');
@@ -2641,7 +2712,8 @@ document.addEventListener('DOMContentLoaded', function() {
     new IntersectionObserver((entries, io) => {
       if (!entries.some((e) => e.isIntersecting)) return;
       io.disconnect();
-      film.load(() => {                                  // no frames: fall back to the still picture
+      film.load().then((ok) => {
+        if (ok) return;                                  // no frames: fall back to the still picture
         stack.classList.remove('live');
         if (!stage.querySelector('img').naturalWidth) wire.remove();
         progress = 1;

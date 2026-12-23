@@ -145,7 +145,7 @@ package.json           npm run build
   `--bg-rgb` powers the fade-to-bg gradient masks, `--grid-line`/`--overlay-soft` carry
   the subtle surface tints, `--err` is the error red. Meets **WCAG 2.1 AA** — small/label
   text uses `--g400` (not `--g500/600`).
-- **Calm motion.** Scroll reveals, small hover lifts, and the two homepage 3D objects (below).
+- **Calm motion.** Scroll reveals, small hover lifts, and the 3D objects (below).
   Motion has to explain something or answer the visitor; nothing loops for decoration. The
   custom cursor, film grain, magnetic/ripple buttons, and CTA shimmer were removed as
   "excessive animation" per the owner's brief — don't reintroduce them.
@@ -170,10 +170,10 @@ package.json           npm run build
   — don't bake a white tile back in (iOS will mask the apple-touch icon to whatever
   background it's pinned on).
 
-## Homepage 3D (owner's choice, Dec 2026)
+## 3D objects (owner's choice, Dec 2026)
 
-Two objects in brand colours, pre-rendered to WebP frames and drawn on a canvas. There is no 3D
-library, and the frames load after the page (the stack's only as it gets near).
+Objects in brand colours, pre-rendered to WebP frames and drawn on a canvas. There is no 3D
+library, and the frames load after the page (the lower ones only as they get near).
 
 - **Hero mark** (`home/hero.html`, `images/home/mark/`, 13 frames): the logo as an object. It
   turns to follow the pointer, or with the scroll on touch screens. `06.webp` is the resting
@@ -182,17 +182,26 @@ library, and the frames load after the page (the stack's only as it gets near).
   service, opening from the bottom as you scroll. `data-layer` ties a service to its layer
   (0 = bottom), so the list order must stay top layer first. Pinned on desktop at 720 px tall
   or more; on phones the stack sticks above the list.
-- **Regenerate** with `scripts/gen-home-3d.py` (needs Prisma and `cwebp`, see its header). The
+- **Case study pictures** (`renderArt()`, `.cs-art`, `images/industries/<art>/`): on the homepage
+  industry cards, `/case-studies/`, the related cards and the top of each case study. Pointing at
+  one, or tabbing to its card, sweeps its wireframe into a solid object, which then does one thing: the fan
+  spins, the scanner bed slides in, the jar and the capsule open. On touch screens the one in
+  mid-screen does it. Frame `00` has the wireframe's exact pose, so if you change a pose or size
+  in `gen-case-study-art.js`, change it in `scripts/gen-industry-3d.py` too. The other frames load
+  on first use; transparent, so the card's own background shows. The objects are generic on
+  purpose: **no client's product, livery or packaging**.
+- **Regenerate** the first two with `scripts/gen-home-3d.py` (needs Prisma and `cwebp`, see its header). The
   connecting lines and lit edges are drawn by `main.js` from the same numbers (layer gaps,
   timing, camera, crop). **Change one and you must change the other**, or the lines drift off
   the object. Frames are rendered on `--bg`; a new background colour means new frames.
 - Reduced motion, data saver, no JS or failed frames all fall back to the still pictures.
+  With reduced motion a case study picture still turns solid, at once and without moving.
 
 ## Behaviors (all in `src/main.js`, guarded so they no-op when absent)
 
 Nav scroll bg · page transitions (fade in/out via `.js-fade`/`.page-ready`/`.page-leaving`) ·
 scroll progress bar · mobile hamburger menu · sticky "Talk to us" CTA ·
-scroll reveals (`.r`→`.vis`) · homepage 3D (`#heroMark`, `#serviceStack`).
+scroll reveals (`.r`→`.vis`) · 3D objects (`#heroMark`, `.cs-art`, `#serviceStack`).
 
 ## Integrations
 

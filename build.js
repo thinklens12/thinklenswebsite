@@ -188,12 +188,24 @@ const renderCaseStatus = (c) => c.status === 'ongoing'
 const renderTags = (tags) =>
   '<ul class="cs-tags">' + tags.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul>';
 
+// A case study's wireframe, with a canvas over it for the solid 3D version: frames from
+// scripts/gen-industry-3d.py, played by main.js when the visitor points at the card or picture.
+// The engine's frames loop, the others open and close.
+function renderArt(c, cls, lazy) {
+  const dir = path.join(ROOT, 'images', 'industries', c.art);
+  const frames = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.webp')).length : 0;
+  const film = frames ? ' data-film="' + c.art + '" data-frames="' + frames + '"' + (c.art === 'aerospace' ? ' data-loop' : '') : '';
+  return '<div class="cs-art' + cls + '"' + film + '>'
+    + '<img src="/images/case-studies/' + c.art + '.svg" alt="' + esc(c.artAlt) + '" width="640" height="400"' + (lazy ? ' loading="lazy" decoding="async"' : '') + '>'
+    + '<canvas width="960" height="600" aria-hidden="true"></canvas></div>';
+}
+
 // `full` cards carry the summary and tags (landing page); the short form is
 // used for "related case studies". `h` keeps the heading level correct in both.
 function renderCaseCards(studies, h, full) {
   return ['<div class="cs-grid' + (full ? '' : ' cs-grid--related') + '">'].concat(studies.map((c) => [
     '  <article class="cs-card r">',
-    '    <img class="cs-card-art" src="/images/case-studies/' + c.art + '.svg" alt="' + esc(c.artAlt) + '" width="640" height="400" loading="lazy" decoding="async">',
+    '    ' + renderArt(c, '', true),
     '    <div class="cs-card-body">',
     '      <p class="cs-card-industry">' + esc(c.industry) + '</p>',
     '      <' + h + ' class="cs-card-h"><a href="' + caseRoute(c) + '">' + esc(c.title) + '</a></' + h + '>',
@@ -210,7 +222,7 @@ function renderCaseCards(studies, h, full) {
 function renderIndustryCards(studies) {
   return ['<div class="in-grid">'].concat(studies.map((c) => [
     '  <article class="cs-card in-card r">',
-    '    <img class="cs-card-art" src="/images/case-studies/' + c.art + '.svg" alt="' + esc(c.artAlt) + '" width="640" height="400" loading="lazy" decoding="async">',
+    '    ' + renderArt(c, '', true),
     '    <div class="cs-card-body">',
     '      <h3 class="cs-card-h"><a href="' + caseRoute(c) + '">' + esc(c.industry) + '</a></h3>',
     '      <p class="cs-card-p">' + esc(c.industryLine) + '</p>',
@@ -239,7 +251,7 @@ function renderCaseStudy(c) {
     '        <h1 class="page-h1 r">' + esc(c.titleLead) + ' <span class="a">' + esc(c.titleAccent) + '</span></h1>',
     '        <p class="page-deck r">' + esc(c.summary) + '</p>',
     '      </div>',
-    '      <img class="cs-hero-art r" src="/images/case-studies/' + c.art + '.svg" alt="' + esc(c.artAlt) + '" width="640" height="400">',
+    '      ' + renderArt(c, ' cs-art--hero r', false),
     '    </div>',
     '    <dl class="cs-facts r">',
     fact('Client', esc(c.client)),
