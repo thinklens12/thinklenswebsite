@@ -181,6 +181,200 @@ document.addEventListener('DOMContentLoaded', function() {
   }
   staggerReveal('.tbadge', 100);
 
+  /* ── Homepage 3D: the hero mark and the services stack ──
+     Both are pre-rendered frames (scripts/gen-home-3d.py) drawn on a canvas, so there is no
+     3D library to load. Reduced motion and data saver keep the still pictures in the HTML. */
+  (() => {
+    const stack = document.getElementById('serviceStack');
+    const markCanvas = document.getElementById('heroMark');
+    if (!stack && !markCanvas) return;
+    const still = reduceMotion || !!(navigator.connection && navigator.connection.saveData);
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    const ease = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+
+    // Plays frames 00.webp … on a canvas. `blend` cross-fades between neighbouring frames.
+    const reel = (canvas, dir, count, blend) => {
+      const ctx = canvas.getContext('2d'), frames = [];
+      let want = 0, drawn = '';
+      const ready = (i) => !!(frames[i] && frames[i].ready);
+      const nearest = (i) => {
+        for (let d = 0; d < count; d++) { if (ready(i - d)) return i - d; if (ready(i + d)) return i + d; }
+        return -1;
+      };
+      const put = (i, alpha) => { ctx.globalAlpha = alpha; ctx.drawImage(frames[i], 0, 0, canvas.width, canvas.height); };
+      const draw = () => {
+        const base = blend ? Math.floor(want) : Math.round(want), i = nearest(base);
+        if (i < 0) return;
+        const mix = blend && ready(base) && ready(base + 1) ? want - base : 0;
+        const key = i + ':' + mix.toFixed(2);
+        if (key === drawn) return;
+        drawn = key;
+        put(i, 1);
+        if (mix > .01) put(base + 1, mix);
+      };
+      return {
+        show(p) { want = clamp(p, 0, count - 1); draw(); },
+        load(onFail) {
+          Promise.all(Array.from({ length: count }, (_, i) => {
+            const img = frames[i] = new Image();
+            img.src = dir + String(i).padStart(2, '0') + '.webp';
+            return img.decode().then(() => { img.ready = true; drawn = ''; draw(); }, () => {});
+          })).then(() => { if (nearest(0) < 0 && onFail) onFail(); });
+        },
+      };
+    };
+
+    // Eases a value towards its target, at the same speed on slow and fast screens.
+    const follow = (start, ms, apply) => {
+      let now = start, target = start, running = false, last = 0;
+      const step = (t) => {
+        now += (target - now) * (1 - Math.exp(-Math.min(400, t - last) / ms));
+        last = t;
+        if (Math.abs(target - now) < .002) { now = target; running = false; }
+        apply(now);
+        if (running) requestAnimationFrame(step);
+      };
+      return (v) => {
+        target = v;
+        if (!running && target !== now) { running = true; last = performance.now() - 16; requestAnimationFrame(step); }
+      };
+    };
+
+    /* Hero: the mark turns to follow the pointer, or turns with the scroll on touch screens. */
+    if (markCanvas && !still) {
+      const LAST = 12, MID = LAST / 2;
+      const mark = reel(markCanvas, '/images/home/mark/', LAST + 1, true);
+      const turn = follow(MID, 190, mark.show);
+      const hero = document.getElementById('hero');
+      mark.show(MID);
+      window.addEventListener('load', () => mark.load());
+      if (window.matchMedia('(hover:hover)').matches) {
+        hero.addEventListener('pointermove', (e) => turn(e.clientX / innerWidth * LAST));
+        hero.addEventListener('pointerleave', () => turn(MID));
+      } else {
+        window.addEventListener('scroll', () => {
+          if (scrollY < innerHeight) turn(MID + clamp(scrollY / innerHeight, 0, 1) * MID);
+        }, { passive: true });
+      }
+    }
+
+    if (!stack) return;
+    const body = stack.querySelector('.st-body'), stage = stack.querySelector('.st-stage');
+    const items = [...stack.querySelectorAll('.st-item')], wire = stack.querySelector('.st-wire');
+    const LAST = 40;                                     // stack frames run 00–40
+
+    /* The lines and the lit edge are drawn over the render, so these numbers must match
+       scripts/gen-home-3d.py: gaps between layers, camera, and the 70%-wide crop. */
+    const CLOSED = [16.5, 8.6, 8.2, 8.8, 11], OPEN = [36, 34, 34, 35, 36];
+    const TOP = [3.5, 3, 3.5, 2.5, 3.5, 3];              // half-thickness of each layer
+    const REVEAL = [.05, .24, .39, .54, .69, .84];       // when each layer's service lights up
+    const EYE = [380, 250, 460], AIM = [0, 17, 0], TAN = Math.tan(27.4 * Math.PI / 360), CROP = .7;
+    const minus = (a, b) => a.map((v, i) => v - b[i]);
+    const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+    const unit = (a) => a.map((v) => v / Math.sqrt(dot(a, a)));
+    const FWD = unit(minus(AIM, EYE)), RIGHT = unit(cross(FWD, [0, 1, 0])), UP = cross(RIGHT, FWD);
+    const project = (p) => {                             // 3D point → fraction of the stage
+      const d = minus(p, EYE), z = dot(d, FWD) * TAN * 2;
+      return [(.5 + dot(d, RIGHT) / z - (1 - CROP) / 2) / CROP, .5 - dot(d, UP) / z];
+    };
+    const heights = (u) => {
+      const y = [0];
+      CLOSED.forEach((c, k) => y.push(y[k] + c + (OPEN[k] - c) * ease((u - .15 * k) / .22)));
+      return y.map((v) => v - y[5] / 2);
+    };
+    const frontEdge = (r) => {                           // rounded front corner of a 150 mm slab
+      const pts = [[-75 + r, 75]];
+      for (let a = 90; a >= 0; a -= 15) pts.push([75 - r + r * Math.cos(a * Math.PI / 180), 75 - r + r * Math.sin(a * Math.PI / 180)]);
+      return pts.concat([[75, -75 + r]]);
+    };
+    const ROUND = frontEdge(20), SQUARE = frontEdge(1);  // the sieve (layer 1) has square corners
+
+    const wires = items.map(() => {
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.innerHTML = '<path class="edge"/><path class="lead"/><circle r="2.5"/>';
+      return wire.appendChild(g);
+    });
+    const wideQuery = window.matchMedia('(min-width:901px)');
+    const pinQuery = window.matchMedia('(min-width:901px) and (min-height:720px)');
+    const pinned = () => !still && pinQuery.matches;
+    let progress = still ? 1 : 0, active = still ? 5 : -1, held = -1;
+
+    const paint = () => {
+      const b = body.getBoundingClientRect(), s = stage.getBoundingClientRect();
+      const rows = items.map((it) => it.getBoundingClientRect());        // read first, then write
+      const y = heights(progress), lit = held >= 0 ? held : active, wide = wideQuery.matches, all = !pinned();
+      const at = (p) => {
+        const q = project(p);
+        return [+(s.left - b.left + q[0] * s.width).toFixed(1), +(s.top - b.top + q[1] * s.height).toFixed(1)];
+      };
+      items.forEach((it, i) => {
+        const layer = +it.dataset.layer, g = wires[i], off = !all && progress < REVEAL[layer];
+        [it, g].forEach((el) => { el.classList.toggle('off', off); el.classList.toggle('on', lit === layer); });
+        g.children[0].setAttribute('d', 'M' + (layer === 1 ? SQUARE : ROUND)
+          .map(([x, z]) => at([x, y[layer] + TOP[layer], z]).join(' ')).join('L'));
+        if (!wide) return;
+        const [x, h] = at([75, y[layer], -52]), endX = rows[i].left - b.left - 12, endY = rows[i].top - b.top + 25;
+        g.children[1].setAttribute('d', `M${x} ${h}H${x + 18}L${endX - 16} ${endY}H${endX}`);
+        g.children[2].setAttribute('cx', x);
+        g.children[2].setAttribute('cy', h);
+      });
+    };
+
+    // Pointing at a service, or tabbing to it, lights its layer.
+    items.forEach((it) => {
+      const hold = (v) => () => { held = v; paint(); }, on = hold(+it.dataset.layer), off = hold(-1);
+      it.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') on(); });
+      it.addEventListener('pointerleave', off);
+      it.addEventListener('focus', on);
+      it.addEventListener('blur', off);
+    });
+    window.addEventListener('load', paint);
+    if (still) { window.addEventListener('resize', paint, { passive: true }); paint(); return; }
+
+    stack.classList.add('live');
+    const film = reel(stage.querySelector('canvas'), '/images/home/stack/', LAST + 1, false);
+    const open = follow(0, 90, (p) => {
+      progress = Math.round(p * LAST) / LAST;            // snap to a frame so the lines match it
+      film.show(progress * LAST);
+      if (pinned()) active = REVEAL.filter((r) => progress >= r).length - 1;
+      paint();
+    });
+    const onScroll = () => {
+      const r = stack.getBoundingClientRect(), pin = pinned();
+      if (pin) {
+        open(clamp(-r.top / (r.height - innerHeight) / .88, 0, 1));
+      } else {                                           // phones and short windows: open on arrival
+        open(clamp((innerHeight * .9 - stage.getBoundingClientRect().top) / (innerHeight * .75), 0, 1));
+        const passed = items.filter((it) => it.getBoundingClientRect().top < innerHeight * .74).pop();
+        active = passed ? +passed.dataset.layer : -1;
+        paint();
+      }
+      document.documentElement.classList.toggle('st-on', pin && r.top < innerHeight * .4 && r.bottom > innerHeight * .6);
+    };
+    let queued = false;
+    window.addEventListener('scroll', () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; onScroll(); });
+    }, { passive: true });
+    window.addEventListener('resize', () => { onScroll(); paint(); }, { passive: true });
+    window.addEventListener('load', onScroll);
+    new IntersectionObserver((entries, io) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      film.load(() => {                                  // no frames: fall back to the still picture
+        stack.classList.remove('live');
+        if (!stage.querySelector('img').naturalWidth) wire.remove();
+        progress = 1;
+        paint();
+      });
+    }, { rootMargin: '1400px' }).observe(stack);
+    film.show(0);
+    paint();
+    onScroll();
+  })();
+
   /* ── GA4 event helper (no-ops when gtag is absent, e.g. blocked or local) ── */
   const track = (name, params) => {
     if (typeof window.gtag === 'function') window.gtag('event', name, params || {});

@@ -1,42 +1,58 @@
-<!-- ══════════ SERVICES ══════════ -->
-<section id="services" class="hm">
+<!-- ══════════ SERVICES ══════════
+     A stack of six layers, one per service. data-layer counts from the bottom (0 = raw data).
+     It opens as the page scrolls; without JS, with reduced motion or on data saver the
+     finished picture shows instead. Frames: scripts/gen-home-3d.py. Motion: src/main.js. -->
+<section id="services" class="st-sec">
+  <div class="st" id="serviceStack">
+    <div class="st-pin">
+      <div class="wrap">
+        <div class="st-body">
+          <div class="st-stage">
+            <img src="/images/home/stack/40.webp" width="630" height="900" loading="lazy" decoding="async" alt="Six stacked layers: loose blocks of raw data at the bottom, then a sieve, clear glass, a solid blue core, ordered tiles, and a bar chart report on top">
+            <canvas width="630" height="900" aria-hidden="true"></canvas>
+          </div>
+          <div class="st-copy">
+            <h2 class="section-h2">Specialized consulting<br>for <span class="a">enterprise data.</span></h2>
+            <p class="hm-deck">From governance and data quality to BI modernization and SAP data management. Take one service, or combine them around a single project.</p>
+            <div class="st-list">
+              <a class="st-item" data-layer="5" href="{{HOME}}services/power-bi-tableau-spotfire/">
+                <h3>Business Intelligence &amp; Analytics</h3>
+                <p>Power BI, Tableau and TIBCO Spotfire, dashboard modernization and reporting QA</p>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a class="st-item" data-layer="4" href="{{HOME}}services/data-governance-technical-ba/#dg-technical-ba">
+                <h3>Technical Business Analysis</h3>
+                <p>Business requirements, URS and FRS, functional specifications, data modeling, business rules and acceptance criteria</p>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a class="st-item" data-layer="3" href="{{HOME}}services/data-governance-technical-ba/">
+                <h3>Data Governance &amp; Master Data Management</h3>
+                <p>Data stewardship, metadata management, data lineage, material master governance, data ownership and business definitions</p>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a class="st-item" data-layer="2" href="{{HOME}}services/etl-testing-report-qa/">
+                <h3>ETL Testing &amp; Data Validation</h3>
+                <p>Source-to-target reconciliation, report testing, SQL-based analysis and data pipeline quality checks</p>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a class="st-item" data-layer="1" href="{{HOME}}services/data-quality-cleanup/">
+                <h3>Data Quality Management</h3>
+                <p>Data profiling, quality rules, monitoring, root cause analysis and remediation management</p>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a class="st-item" data-layer="0" href="{{HOME}}services/sap-workday-data/">
+                <h3>SAP Data Consulting</h3>
+                <p>SAP ECC and SAP S/4HANA, Material Master, migration support and cross-functional data analysis</p>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+            </div>
+          </div>
+          <svg class="st-wire" aria-hidden="true"></svg>
+        </div>
+      </div>
+    </div>
+  </div>
   <div class="wrap">
-    <div class="hm-head r">
-      <h2 class="section-h2">Specialized consulting<br>for <span class="a">enterprise data.</span></h2>
-      <p class="hm-deck">From governance and data quality to BI modernization and SAP data management. Take one service, or combine them around a single project.</p>
-    </div>
-    <div class="sv-list">
-      <a class="sv-row r" href="{{HOME}}services/data-governance-technical-ba/">
-        <h3>Data Governance &amp; Master Data Management</h3>
-        <p>Data stewardship, metadata management, data lineage, material master governance, data ownership and business definitions</p>
-        <svg class="sv-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-      </a>
-      <a class="sv-row r" href="{{HOME}}services/data-quality-cleanup/">
-        <h3>Data Quality Management</h3>
-        <p>Data profiling, quality rules, monitoring, root cause analysis and remediation management</p>
-        <svg class="sv-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-      </a>
-      <a class="sv-row r" href="{{HOME}}services/power-bi-tableau-spotfire/">
-        <h3>Business Intelligence &amp; Analytics</h3>
-        <p>Power BI, Tableau and TIBCO Spotfire, dashboard modernization and reporting QA</p>
-        <svg class="sv-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-      </a>
-      <a class="sv-row r" href="{{HOME}}services/data-governance-technical-ba/#dg-technical-ba">
-        <h3>Technical Business Analysis</h3>
-        <p>Business requirements, URS and FRS, functional specifications, data modeling, business rules and acceptance criteria</p>
-        <svg class="sv-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-      </a>
-      <a class="sv-row r" href="{{HOME}}services/sap-workday-data/">
-        <h3>SAP Data Consulting</h3>
-        <p>SAP ECC and SAP S/4HANA, Material Master, migration support and cross-functional data analysis</p>
-        <svg class="sv-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-      </a>
-      <a class="sv-row r" href="{{HOME}}services/etl-testing-report-qa/">
-        <h3>ETL Testing &amp; Data Validation</h3>
-        <p>Source-to-target reconciliation, report testing, SQL-based analysis and data pipeline quality checks</p>
-        <svg class="sv-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-      </a>
-    </div>
     <p class="sv-also r">Engagements can also include <a href="{{HOME}}services/project-support/">project support</a>, <a href="{{HOME}}services/support-maintenance/">support and maintenance</a>, or <a href="{{HOME}}services/training/">training</a>.</p>
   </div>
 </section>

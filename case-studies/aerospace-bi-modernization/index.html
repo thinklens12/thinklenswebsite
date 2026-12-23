@@ -373,22 +373,15 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
 /* Animated SVG background layer */
 .hero-svg-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
 .hero-svg-bg svg{width:100%;height:100%;display:block}
-/* Lottie line-globe — large, right-of-centre, with a gradient fade on its LEFT
-   edge so it melts into the hero copy; glowing dots overlay the grid. */
-.hero-lottie{
-  position:absolute;top:50%;right:-80px;transform:translateY(-50%);
-  width:min(74vw,940px);aspect-ratio:1/1;z-index:0;pointer-events:none;
-  -webkit-mask-image:linear-gradient(to right, transparent 2%, #000 40%);
-  mask-image:linear-gradient(to right, transparent 2%, #000 40%);
+/* The Thinklens mark as a 3D object. Rendered on --bg, so "lighten" drops its background out. */
+.hero-mark{
+  position:absolute;z-index:1;top:46%;right:max(-30px,calc(50vw - 690px));transform:translateY(-50%);
+  width:min(43vw,600px);aspect-ratio:1;pointer-events:none;mix-blend-mode:lighten;
+  opacity:0;animation:fadeIn 1s .2s var(--ease) forwards;
 }
-.hero-lottie svg{width:100%!important;height:100%!important;display:block}
-.hero-globe-dots{position:absolute;inset:0;z-index:2;pointer-events:none}
-.hgd circle{fill:#9fd0ff}                              /* bright on the dark globe */
-
+.hero-mark img,.hero-mark canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 @media(max-width:900px){
-  .hero-lottie{top:40%;right:50%;transform:translate(50%,-50%);width:140%;max-width:none;opacity:.45;
-    -webkit-mask-image:radial-gradient(circle at 50% 50%, #000 55%, transparent 78%);
-    mask-image:radial-gradient(circle at 50% 50%, #000 55%, transparent 78%);}
+  .hero-mark{position:relative;top:auto;right:auto;transform:none;width:min(80vw,340px);margin:84px auto -24px;order:-1}
 }
 .hero-blob{
   position:absolute;border-radius:50%;filter:blur(80px);opacity:.5;
@@ -507,17 +500,7 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
 .in-card .cs-card-p{font-size:.92rem;line-height:1.6;margin:8px 0 20px}
 .in-card .cs-card-go{margin-top:auto;padding-top:0;border-top:0}
 
-/* Services ledger */
-.sv-list{border-top:1px solid var(--border)}
-.sv-row{
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) 20px;gap:40px;align-items:center;
-  padding:28px 0;border-bottom:1px solid var(--border);
-}
-.sv-row h3{font-family:var(--display);font-size:1.25rem;font-weight:700;letter-spacing:-.02em;line-height:1.3;color:var(--ink)}
-.sv-row p{font-size:.98rem;line-height:1.65;color:var(--g300)}
-.sv-go{width:20px;height:20px;color:var(--g400);transition:transform .25s var(--ease),color .25s var(--ease)}
-.sv-row:hover .sv-go{color:var(--accent);transform:translateX(5px)}
-.sv-row:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+/* Engagement options line under the services */
 .sv-also{margin-top:32px;font-size:.98rem;line-height:1.7;color:var(--g300)}
 .sv-also a{color:var(--accent2);text-decoration:underline;text-decoration-color:rgba(0,122,255,.4);text-underline-offset:4px}
 .sv-also a:hover{text-decoration-color:currentColor}
@@ -536,13 +519,86 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   .hm{padding:80px 0}
   .hm-head{grid-template-columns:1fr;gap:20px;margin-bottom:36px}
   .hw-grid{grid-template-columns:1fr;gap:36px}
-  .sv-row{grid-template-columns:minmax(0,1fr) 20px;gap:8px 20px;padding:24px 0}
-  .sv-row p{grid-column:1;grid-row:2}
-  .sv-go{grid-column:2;grid-row:1 / 3}
 }
 @media(max-width:520px){
   .in-grid{grid-template-columns:1fr}
   .hero-facts{gap:20px 24px;padding:0 24px 40px}
+}
+
+/* Services: six layers, one per service. Finished picture by default; .live (added by
+   main.js) pins the section on desktop and opens the stack as the page scrolls. */
+.st-sec{position:relative}
+.st{position:relative;overflow-x:clip}
+.st-pin{padding:110px 0 60px}
+.st-body{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:72px;align-items:center}
+.st-stage{position:relative;justify-self:center;aspect-ratio:7/10;height:min(calc(100vh - 116px),800px);max-width:100%}
+.st-stage img,.st-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.st.live .st-stage img{opacity:0}
+.st-copy .section-h2{font-size:clamp(2rem,3.1vw,2.9rem);margin-bottom:14px}
+.st-copy .hm-deck{margin-bottom:26px}
+.st-item{
+  display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:4px 18px;align-items:center;
+  padding:13px 0;border-top:1px solid var(--border);transition:border-color .2s;
+}
+.st-item h3{font-family:var(--display);font-size:1.1rem;font-weight:700;letter-spacing:-.015em;line-height:1.3;color:var(--g100);transition:color .35s var(--ease)}
+.st-item p{grid-column:1;font-size:.9rem;line-height:1.5;color:var(--g300);transition:color .35s var(--ease)}
+.st-item svg{grid-column:2;grid-row:1/3;width:20px;height:20px;color:var(--g400);transition:transform .2s var(--ease),color .2s,opacity .35s var(--ease)}
+.st-item.off h3,.st-item.off p{color:var(--g400)}      /* waiting, still AA */
+.st-item.off svg{opacity:.5}
+.st-item.on{border-color:var(--accent)}
+.st-item.on h3{color:var(--ink)}
+.st-item.on p{color:var(--g300)}
+.st-item.on svg{color:var(--accent2);opacity:1}
+.st-item:active svg{transform:translateX(2px)}
+.st-item:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+@media(hover:hover){.st-item:hover svg{transform:translateX(4px);color:var(--accent2)}}
+/* Lines joining each service to its layer, and the lit front edge of the active one */
+.st-wire{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.st-wire path{fill:none;stroke:var(--g500);stroke-width:1;transition:stroke .2s,opacity .35s var(--ease)}
+.st-wire circle{fill:var(--g400);transition:fill .2s,opacity .35s var(--ease)}
+.st-wire .edge{stroke:var(--accent3);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0;filter:drop-shadow(0 0 6px var(--accent))}
+.st-wire .off path,.st-wire .off circle{opacity:0}
+.st-wire .on .lead{stroke:var(--accent2)}
+.st-wire .on circle{fill:var(--accent2)}
+.st-wire .on .edge{opacity:1}
+.st-sec .sv-also{margin:0;padding:8px 0 110px}
+@media(min-width:901px) and (min-height:720px){      /* same query as main.js */
+  .st.live{height:380vh}
+  .st.live .st-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding:60px 0 0;overflow:hidden}
+  .st.live .st-pin > .wrap{width:100%}
+}
+@media(min-width:901px) and (max-width:1080px){.st-body{gap:44px}}
+@media(min-width:901px) and (max-width:1400px){.st-on .sticky-cta{opacity:0;visibility:hidden}} /* it would cover an arrow */
+@media(min-width:901px) and (max-height:830px){
+  .st-copy .hm-deck{margin-bottom:16px;font-size:.95rem}
+  .st-item{padding:9px 0}
+  .st-item p{font-size:.84rem;line-height:1.42}
+}
+@media(min-width:901px) and (min-height:720px) and (max-height:790px){
+  .st-copy .section-h2{font-size:2.05rem;margin-bottom:10px}
+  .st-copy .hm-deck{font-size:.9rem;line-height:1.5;max-width:none;margin-bottom:14px}
+  .st-item{padding:7px 0;row-gap:2px}
+  .st-item h3{font-size:1.02rem}
+  .st-item p{font-size:.81rem}
+}
+@media(min-width:901px) and (max-height:719px){
+  .st-pin{padding:100px 0 60px}
+  .st-stage{height:min(600px,calc(100vh - 100px));position:sticky;top:84px;align-self:start}
+}
+@media(max-width:900px){                               /* stack stays put, services scroll under it */
+  .st-pin{padding:80px 0 24px}
+  .st-body{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .st-copy{display:contents}
+  .st-copy .section-h2{order:-3}
+  .st-copy .hm-deck{order:-2}
+  .st-stage{position:sticky;top:56px;height:44vh;max-height:400px;min-height:270px;order:-1;align-self:center;z-index:1}
+  .st-stage::before{content:'';position:absolute;inset:0 -50vw;background:var(--bg)}
+  .st-stage::after{content:'';position:absolute;inset:100% -50vw auto;height:28px;background:linear-gradient(var(--bg),transparent);pointer-events:none}
+  .st-item{padding:20px 0}
+  .st-item h3{font-size:1.15rem}
+  .st-item p{font-size:.96rem}
+  .st-wire .lead,.st-wire circle{display:none}
+  .st-sec .sv-also{padding-bottom:72px}
 }
 
 /* ═══════════ SHARED TYPE ═══════════ */
@@ -1001,7 +1057,7 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   .nav-cta{display:none}
   .nav-toggle{display:block}
   #hero{min-height:auto}
-  .hero-content{padding:112px 24px 48px}
+  .hero-content{padding:24px 24px 48px}
   .hero-facts{padding-left:24px;padding-right:24px}
   .trust-layout{grid-template-columns:1fr;gap:48px}
   .trust-grid{grid-template-columns:1fr}
@@ -2399,6 +2455,200 @@ document.addEventListener('DOMContentLoaded', function() {
     cards.forEach(c => obs.observe(c));
   }
   staggerReveal('.tbadge', 100);
+
+  /* ── Homepage 3D: the hero mark and the services stack ──
+     Both are pre-rendered frames (scripts/gen-home-3d.py) drawn on a canvas, so there is no
+     3D library to load. Reduced motion and data saver keep the still pictures in the HTML. */
+  (() => {
+    const stack = document.getElementById('serviceStack');
+    const markCanvas = document.getElementById('heroMark');
+    if (!stack && !markCanvas) return;
+    const still = reduceMotion || !!(navigator.connection && navigator.connection.saveData);
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    const ease = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+
+    // Plays frames 00.webp … on a canvas. `blend` cross-fades between neighbouring frames.
+    const reel = (canvas, dir, count, blend) => {
+      const ctx = canvas.getContext('2d'), frames = [];
+      let want = 0, drawn = '';
+      const ready = (i) => !!(frames[i] && frames[i].ready);
+      const nearest = (i) => {
+        for (let d = 0; d < count; d++) { if (ready(i - d)) return i - d; if (ready(i + d)) return i + d; }
+        return -1;
+      };
+      const put = (i, alpha) => { ctx.globalAlpha = alpha; ctx.drawImage(frames[i], 0, 0, canvas.width, canvas.height); };
+      const draw = () => {
+        const base = blend ? Math.floor(want) : Math.round(want), i = nearest(base);
+        if (i < 0) return;
+        const mix = blend && ready(base) && ready(base + 1) ? want - base : 0;
+        const key = i + ':' + mix.toFixed(2);
+        if (key === drawn) return;
+        drawn = key;
+        put(i, 1);
+        if (mix > .01) put(base + 1, mix);
+      };
+      return {
+        show(p) { want = clamp(p, 0, count - 1); draw(); },
+        load(onFail) {
+          Promise.all(Array.from({ length: count }, (_, i) => {
+            const img = frames[i] = new Image();
+            img.src = dir + String(i).padStart(2, '0') + '.webp';
+            return img.decode().then(() => { img.ready = true; drawn = ''; draw(); }, () => {});
+          })).then(() => { if (nearest(0) < 0 && onFail) onFail(); });
+        },
+      };
+    };
+
+    // Eases a value towards its target, at the same speed on slow and fast screens.
+    const follow = (start, ms, apply) => {
+      let now = start, target = start, running = false, last = 0;
+      const step = (t) => {
+        now += (target - now) * (1 - Math.exp(-Math.min(400, t - last) / ms));
+        last = t;
+        if (Math.abs(target - now) < .002) { now = target; running = false; }
+        apply(now);
+        if (running) requestAnimationFrame(step);
+      };
+      return (v) => {
+        target = v;
+        if (!running && target !== now) { running = true; last = performance.now() - 16; requestAnimationFrame(step); }
+      };
+    };
+
+    /* Hero: the mark turns to follow the pointer, or turns with the scroll on touch screens. */
+    if (markCanvas && !still) {
+      const LAST = 12, MID = LAST / 2;
+      const mark = reel(markCanvas, '/images/home/mark/', LAST + 1, true);
+      const turn = follow(MID, 190, mark.show);
+      const hero = document.getElementById('hero');
+      mark.show(MID);
+      window.addEventListener('load', () => mark.load());
+      if (window.matchMedia('(hover:hover)').matches) {
+        hero.addEventListener('pointermove', (e) => turn(e.clientX / innerWidth * LAST));
+        hero.addEventListener('pointerleave', () => turn(MID));
+      } else {
+        window.addEventListener('scroll', () => {
+          if (scrollY < innerHeight) turn(MID + clamp(scrollY / innerHeight, 0, 1) * MID);
+        }, { passive: true });
+      }
+    }
+
+    if (!stack) return;
+    const body = stack.querySelector('.st-body'), stage = stack.querySelector('.st-stage');
+    const items = [...stack.querySelectorAll('.st-item')], wire = stack.querySelector('.st-wire');
+    const LAST = 40;                                     // stack frames run 00–40
+
+    /* The lines and the lit edge are drawn over the render, so these numbers must match
+       scripts/gen-home-3d.py: gaps between layers, camera, and the 70%-wide crop. */
+    const CLOSED = [16.5, 8.6, 8.2, 8.8, 11], OPEN = [36, 34, 34, 35, 36];
+    const TOP = [3.5, 3, 3.5, 2.5, 3.5, 3];              // half-thickness of each layer
+    const REVEAL = [.05, .24, .39, .54, .69, .84];       // when each layer's service lights up
+    const EYE = [380, 250, 460], AIM = [0, 17, 0], TAN = Math.tan(27.4 * Math.PI / 360), CROP = .7;
+    const minus = (a, b) => a.map((v, i) => v - b[i]);
+    const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+    const unit = (a) => a.map((v) => v / Math.sqrt(dot(a, a)));
+    const FWD = unit(minus(AIM, EYE)), RIGHT = unit(cross(FWD, [0, 1, 0])), UP = cross(RIGHT, FWD);
+    const project = (p) => {                             // 3D point → fraction of the stage
+      const d = minus(p, EYE), z = dot(d, FWD) * TAN * 2;
+      return [(.5 + dot(d, RIGHT) / z - (1 - CROP) / 2) / CROP, .5 - dot(d, UP) / z];
+    };
+    const heights = (u) => {
+      const y = [0];
+      CLOSED.forEach((c, k) => y.push(y[k] + c + (OPEN[k] - c) * ease((u - .15 * k) / .22)));
+      return y.map((v) => v - y[5] / 2);
+    };
+    const frontEdge = (r) => {                           // rounded front corner of a 150 mm slab
+      const pts = [[-75 + r, 75]];
+      for (let a = 90; a >= 0; a -= 15) pts.push([75 - r + r * Math.cos(a * Math.PI / 180), 75 - r + r * Math.sin(a * Math.PI / 180)]);
+      return pts.concat([[75, -75 + r]]);
+    };
+    const ROUND = frontEdge(20), SQUARE = frontEdge(1);  // the sieve (layer 1) has square corners
+
+    const wires = items.map(() => {
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.innerHTML = '<path class="edge"/><path class="lead"/><circle r="2.5"/>';
+      return wire.appendChild(g);
+    });
+    const wideQuery = window.matchMedia('(min-width:901px)');
+    const pinQuery = window.matchMedia('(min-width:901px) and (min-height:720px)');
+    const pinned = () => !still && pinQuery.matches;
+    let progress = still ? 1 : 0, active = still ? 5 : -1, held = -1;
+
+    const paint = () => {
+      const b = body.getBoundingClientRect(), s = stage.getBoundingClientRect();
+      const rows = items.map((it) => it.getBoundingClientRect());        // read first, then write
+      const y = heights(progress), lit = held >= 0 ? held : active, wide = wideQuery.matches, all = !pinned();
+      const at = (p) => {
+        const q = project(p);
+        return [+(s.left - b.left + q[0] * s.width).toFixed(1), +(s.top - b.top + q[1] * s.height).toFixed(1)];
+      };
+      items.forEach((it, i) => {
+        const layer = +it.dataset.layer, g = wires[i], off = !all && progress < REVEAL[layer];
+        [it, g].forEach((el) => { el.classList.toggle('off', off); el.classList.toggle('on', lit === layer); });
+        g.children[0].setAttribute('d', 'M' + (layer === 1 ? SQUARE : ROUND)
+          .map(([x, z]) => at([x, y[layer] + TOP[layer], z]).join(' ')).join('L'));
+        if (!wide) return;
+        const [x, h] = at([75, y[layer], -52]), endX = rows[i].left - b.left - 12, endY = rows[i].top - b.top + 25;
+        g.children[1].setAttribute('d', `M${x} ${h}H${x + 18}L${endX - 16} ${endY}H${endX}`);
+        g.children[2].setAttribute('cx', x);
+        g.children[2].setAttribute('cy', h);
+      });
+    };
+
+    // Pointing at a service, or tabbing to it, lights its layer.
+    items.forEach((it) => {
+      const hold = (v) => () => { held = v; paint(); }, on = hold(+it.dataset.layer), off = hold(-1);
+      it.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') on(); });
+      it.addEventListener('pointerleave', off);
+      it.addEventListener('focus', on);
+      it.addEventListener('blur', off);
+    });
+    window.addEventListener('load', paint);
+    if (still) { window.addEventListener('resize', paint, { passive: true }); paint(); return; }
+
+    stack.classList.add('live');
+    const film = reel(stage.querySelector('canvas'), '/images/home/stack/', LAST + 1, false);
+    const open = follow(0, 90, (p) => {
+      progress = Math.round(p * LAST) / LAST;            // snap to a frame so the lines match it
+      film.show(progress * LAST);
+      if (pinned()) active = REVEAL.filter((r) => progress >= r).length - 1;
+      paint();
+    });
+    const onScroll = () => {
+      const r = stack.getBoundingClientRect(), pin = pinned();
+      if (pin) {
+        open(clamp(-r.top / (r.height - innerHeight) / .88, 0, 1));
+      } else {                                           // phones and short windows: open on arrival
+        open(clamp((innerHeight * .9 - stage.getBoundingClientRect().top) / (innerHeight * .75), 0, 1));
+        const passed = items.filter((it) => it.getBoundingClientRect().top < innerHeight * .74).pop();
+        active = passed ? +passed.dataset.layer : -1;
+        paint();
+      }
+      document.documentElement.classList.toggle('st-on', pin && r.top < innerHeight * .4 && r.bottom > innerHeight * .6);
+    };
+    let queued = false;
+    window.addEventListener('scroll', () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; onScroll(); });
+    }, { passive: true });
+    window.addEventListener('resize', () => { onScroll(); paint(); }, { passive: true });
+    window.addEventListener('load', onScroll);
+    new IntersectionObserver((entries, io) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      film.load(() => {                                  // no frames: fall back to the still picture
+        stack.classList.remove('live');
+        if (!stage.querySelector('img').naturalWidth) wire.remove();
+        progress = 1;
+        paint();
+      });
+    }, { rootMargin: '1400px' }).observe(stack);
+    film.show(0);
+    paint();
+    onScroll();
+  })();
 
   /* ── GA4 event helper (no-ops when gtag is absent, e.g. blocked or local) ── */
   const track = (name, params) => {
