@@ -181,14 +181,16 @@ document.addEventListener('DOMContentLoaded', function() {
   }
   staggerReveal('.tbadge', 100);
 
-  /* ── Homepage 3D: the hero mark and the services stack ──
-     Both are pre-rendered frames (scripts/gen-home-3d.py) drawn on a canvas, so there is no
-     3D library to load. Reduced motion and data saver keep the still pictures in the HTML. */
+  /* ── Homepage 3D: the hero mark, the industry cards and the services stack ──
+     All are pre-rendered frames (scripts/gen-home-3d.py, gen-industry-3d.py) drawn on a canvas,
+     so there is no 3D library to load. Reduced motion and data saver keep the still pictures. */
   (() => {
     const stack = document.getElementById('serviceStack');
     const markCanvas = document.getElementById('heroMark');
-    if (!stack && !markCanvas) return;
-    const still = reduceMotion || !!(navigator.connection && navigator.connection.saveData);
+    const arts = [...document.querySelectorAll('.in-art[data-film]')];
+    if (!stack && !markCanvas && !arts.length) return;
+    const saver = !!(navigator.connection && navigator.connection.saveData);
+    const still = reduceMotion || saver;
     const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
     const ease = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
 
@@ -209,17 +211,20 @@ document.addEventListener('DOMContentLoaded', function() {
         const key = i + ':' + mix.toFixed(2);
         if (key === drawn) return;
         drawn = key;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
         put(i, 1);
         if (mix > .01) put(base + 1, mix);
       };
       return {
         show(p) { want = clamp(p, 0, count - 1); draw(); },
-        load(onFail) {
-          Promise.all(Array.from({ length: count }, (_, i) => {
+        // Fetch the first `limit` frames, once each. Resolves to whether there is anything to show.
+        load(limit = count) {
+          return Promise.all(Array.from({ length: limit }, (_, i) => {
+            if (frames[i]) return frames[i].done;
             const img = frames[i] = new Image();
             img.src = dir + String(i).padStart(2, '0') + '.webp';
-            return img.decode().then(() => { img.ready = true; drawn = ''; draw(); }, () => {});
-          })).then(() => { if (nearest(0) < 0 && onFail) onFail(); });
+            return img.done = img.decode().then(() => { img.ready = true; drawn = ''; draw(); }, () => {});
+          })).then(() => nearest(0) >= 0);
         },
       };
     };
@@ -257,6 +262,57 @@ document.addEventListener('DOMContentLoaded', function() {
         }, { passive: true });
       }
     }
+
+    /* Industry cards: pointing at one turns its wireframe solid, then the object does its one
+       thing: the fan spins, the scanner bed slides in, the jar and the capsule open. Frame 0 has
+       the wireframe's exact pose, so nothing moves until the scan line has passed. */
+    const touch = !window.matchMedia('(hover:hover)').matches;
+    (saver ? [] : arts).forEach((art) => {
+      const card = art.closest('.cs-card'), count = +art.dataset.frames, loop = 'loop' in art.dataset;
+      const film = reel(art.querySelector('canvas'), '/images/industries/' + art.dataset.film + '/', count, false);
+      let on = false, ready = false, scan = 0, pos = 0, speed = 0, last = 0, running = false;
+      const wipe = (v) => { scan = v; art.style.setProperty('--scan', ease(v)); };
+      const step = (t) => {
+        const dt = Math.min(50, t - last), near = (ms) => 1 - Math.exp(-dt / ms);
+        last = t;
+        if (scan !== +on) wipe(clamp(scan + (on ? dt : -dt) / 650, 0, 1));
+        const go = on && ready && scan > .7;                                   // the line has passed the object
+        if (loop) {
+          speed += ((go ? .028 : 0) - speed) * near(on ? 420 : 200);           // frames per ms
+          pos = (pos + speed * dt) % count;
+          if (!on && !scan) speed = 0;
+        } else {
+          pos += ((go ? count - 1 : 0) - pos) * near(on ? 300 : 110);
+          if (Math.abs((go ? count - 1 : 0) - pos) < .02) pos = go ? count - 1 : 0;
+        }
+        film.show(loop ? Math.floor(pos) : pos);
+        running = scan !== +on || (loop ? on || speed > 0 : pos !== (go ? count - 1 : 0));
+        if (running) requestAnimationFrame(step);
+      };
+      const run = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); } };
+      const set = (v) => {
+        if (v === on) return;
+        on = v;
+        film.load(1).then((ok) => {
+          if (!ok || v !== on) return;                                         // no picture: the wireframe stays
+          if (reduceMotion) { wipe(+on); return; }                             // solid at once, and still
+          run();
+          if (on && !ready) film.load().then(() => { ready = true; if (on) run(); });
+        });
+      };
+      new IntersectionObserver((entries, io) => {                              // one frame each, ready early
+        if (entries.some((e) => e.isIntersecting)) { io.disconnect(); film.load(1); }
+      }, { rootMargin: '600px' }).observe(art);
+      if (touch) {                                                             // no pointer: the card in mid-screen
+        new IntersectionObserver((entries) => set(entries[entries.length - 1].intersectionRatio > .6),
+          { rootMargin: '-22% 0px -30% 0px', threshold: [0, .6, 1] }).observe(art);
+      } else {
+        card.addEventListener('pointerenter', () => set(true));
+        card.addEventListener('pointerleave', () => set(card.matches(':focus-within')));
+      }
+      card.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) set(true); });
+      card.addEventListener('focusout', () => set(!touch && card.matches(':hover')));
+    });
 
     if (!stack) return;
     const body = stack.querySelector('.st-body'), stage = stack.querySelector('.st-stage');
@@ -363,7 +419,8 @@ document.addEventListener('DOMContentLoaded', function() {
     new IntersectionObserver((entries, io) => {
       if (!entries.some((e) => e.isIntersecting)) return;
       io.disconnect();
-      film.load(() => {                                  // no frames: fall back to the still picture
+      film.load().then((ok) => {
+        if (ok) return;                                  // no frames: fall back to the still picture
         stack.classList.remove('live');
         if (!stage.querySelector('img').naturalWidth) wire.remove();
         progress = 1;

@@ -145,9 +145,9 @@ SOFTBOXES = [                      # direction, width and height in degrees, col
 ]
 
 
-def write_panorama(path, width=1024, height=512):
+def write_panorama(path, softboxes=SOFTBOXES, width=1024, height=512):
     boxes = []
-    for d, wide, tall, rgb, soft in SOFTBOXES:
+    for d, wide, tall, rgb, soft in softboxes:
         n = math.sqrt(sum(c * c for c in d))
         x, y, z = (c / n for c in d)
         boxes.append((math.atan2(x, z), math.asin(y), math.radians(wide) / 2, math.radians(tall) / 2, rgb, soft))

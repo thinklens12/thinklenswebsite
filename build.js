@@ -206,11 +206,22 @@ function renderCaseCards(studies, h, full) {
   ].filter(Boolean).join('\n'))).concat(['</div>']).join('\n');
 }
 
+// The solid 3D version of a card's wireframe: frames from scripts/gen-industry-3d.py, played by
+// main.js when the visitor points at the card. The engine's frames loop, the others open and close.
+function renderArtFilm(art) {
+  const dir = path.join(ROOT, 'images', 'industries', art);
+  const frames = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.webp')).length : 0;
+  return frames ? ' data-film="' + art + '" data-frames="' + frames + '"' + (art === 'aerospace' ? ' data-loop' : '') : '';
+}
+
 // Homepage: one card per industry, each linking to its case study.
 function renderIndustryCards(studies) {
   return ['<div class="in-grid">'].concat(studies.map((c) => [
     '  <article class="cs-card in-card r">',
-    '    <img class="cs-card-art" src="/images/case-studies/' + c.art + '.svg" alt="' + esc(c.artAlt) + '" width="640" height="400" loading="lazy" decoding="async">',
+    '    <div class="in-art"' + renderArtFilm(c.art) + '>',
+    '      <img class="cs-card-art" src="/images/case-studies/' + c.art + '.svg" alt="' + esc(c.artAlt) + '" width="640" height="400" loading="lazy" decoding="async">',
+    '      <canvas width="960" height="600" aria-hidden="true"></canvas>',
+    '    </div>',
     '    <div class="cs-card-body">',
     '      <h3 class="cs-card-h"><a href="' + caseRoute(c) + '">' + esc(c.industry) + '</a></h3>',
     '      <p class="cs-card-p">' + esc(c.industryLine) + '</p>',
