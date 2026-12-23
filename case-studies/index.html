@@ -935,8 +935,8 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   transition:var(--reveal);
 }
 @media(min-width:781px){                               /* cards in a grid arrive 60ms apart */
-  :is(.exp-grid,.res-grid,.cs-grid,.sh-grid,.trust-grid) > .r:nth-child(4n+2){--wait:.06s}
-  :is(.exp-grid,.res-grid,.cs-grid,.sh-grid,.trust-grid) > .r:nth-child(4n+3){--wait:.12s}
+  :is(.exp-grid,.res-grid,.cs-grid,.sh-grid,.trust-grid,.ab-parts) > .r:nth-child(4n+2){--wait:.06s}
+  :is(.exp-grid,.res-grid,.cs-grid,.sh-grid,.trust-grid,.ab-parts) > .r:nth-child(4n+3){--wait:.12s}
   :is(.exp-grid,.res-grid,.cs-grid,.sh-grid,.trust-grid) > .r:nth-child(4n+4){--wait:.18s}
 }
 
@@ -977,7 +977,7 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   :is(.job-apply,.job-empty-cta,.ap-cta,.ct-cta):hover:not(:disabled){transform:translateY(-1px)}
   .btn:not(.btn-chip-host):hover .arrow{transform:translate(3px,-3px)}
   .btn-chip-host:hover:not(:active) .btn-chip{transform:translate(2px,-2px) scale(1.08)}
-  :is(.trust-link,.sh-card):hover svg,.foot-col a:hover,.cs-card:hover .cs-card-go::after{transform:translateX(4px)}
+  :is(.trust-link,.sh-card,.ab-work li):hover svg,.foot-col a:hover,.cs-card:hover .cs-card-go::after{transform:translateX(4px)}
 }
 
 /* Reduced motion: things still fade and change colour, but nothing travels, grows or waits its
@@ -1259,19 +1259,54 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   .page-section{padding:60px 0}
 }
 
-/* ═══════════ ABOUT — STORY ═══════════ */
-#about-story{padding:80px 0;position:relative}
-.about-grid{
-  display:grid;grid-template-columns:1fr 1.4fr;gap:80px;
-  max-width:1100px;margin:0 auto;
+/* ═══════════ ABOUT ═══════════ */
+.ab-strengths{padding-bottom:112px}
+.ab-parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.ab-parts img{display:block;width:min(100%,240px);height:auto;margin:0 0 12px -28px}   /* the frame has a margin: line the ring up with the text */
+.ab-parts h3{font-family:var(--display);font-size:1.3rem;font-weight:700;letter-spacing:-.02em;line-height:1.25;color:var(--ink)}
+.ab-parts p{margin-top:10px;font-size:1rem;line-height:1.65;color:var(--g300);max-width:36ch}
+.ab-behind{padding:112px 0 0}
+.ab-setup{padding:112px 0}
+/* One row per engagement: industry, what it was, the founder's role and dates */
+.ab-work{list-style:none;border-bottom:1px solid var(--border)}
+.ab-work li{
+  position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr) 20px;gap:8px 32px;align-items:baseline;
+  padding:26px 0;border-top:1px solid var(--border);
 }
-.about-prose .body-text{font-size:1rem;line-height:1.85}
-@media(max-width:880px){
-  .about-grid{grid-template-columns:1fr;gap:32px}
+.ab-work h3{font-family:var(--display);font-size:1.15rem;font-weight:700;letter-spacing:-.015em;line-height:1.35;color:var(--ink)}
+.ab-work h3 a::after{content:'';position:absolute;inset:0}
+.ab-work h3 a:focus-visible{outline:none}
+.ab-work h3 a:focus-visible::after{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.ab-work p{font-size:1rem;line-height:1.55;color:var(--g300);transition:color .25s var(--ease)}
+.ab-work li:hover p{color:var(--g100)}
+.ab-work .ab-role span{display:block;margin-top:2px;font-size:.9rem;color:var(--g400)}
+.ab-work svg{align-self:center;width:20px;height:20px;color:var(--g400);transition:transform .25s var(--ease),color .25s var(--ease)}
+.ab-work li:hover svg{color:var(--accent2)}
+.ab-two{display:grid;grid-template-columns:1fr 1.25fr;gap:56px}
+.ab-two .section-h2{margin-bottom:0}
+.ab-two p{font-size:1.1rem;line-height:1.75;color:var(--g200);max-width:58ch}
+.ab-two p + p{margin-top:18px}
+.ab-two .trust-link{margin-top:28px}
+.ab-setup .cs-facts{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){
+  .ab-strengths{padding-bottom:80px}
+  .ab-behind{padding-top:80px}
+  .ab-setup{padding:80px 0}
+  .ab-work li{grid-template-columns:minmax(0,1fr) 20px;gap:6px 20px}
+  .ab-work li > :not(svg){grid-column:1}
+  .ab-work svg{grid-column:2;grid-row:1/4}
+  .ab-two{grid-template-columns:minmax(0,1fr);gap:28px}
+  .ab-setup .cs-facts{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){                                  /* picture beside the words */
+  .ab-parts{grid-template-columns:minmax(0,1fr);gap:32px}
+  .ab-parts > div{display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:16px}
+  .ab-parts img{grid-row:1/3;width:128px;margin:-8px 0 0 -14px}
+  .ab-parts h3{align-self:end}
+  .ab-parts p{margin-top:6px;align-self:start}
 }
 
-/* ═══════════ ABOUT — EXPERTISE ═══════════ */
-#about-expertise{padding:80px 0;position:relative;background:var(--overlay-soft)}
+/* ═══════════ CAPABILITY CARDS (service pages, engagement models) ═══════════ */
 .exp-head{max-width:780px;margin:0 auto 56px;text-align:center}
 .exp-head .eyebrow{padding-left:0}
 .exp-head .eyebrow::before{display:none}
@@ -1320,7 +1355,6 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
 .exp-foot p{margin:0}
 .exp-foot p + p{margin-top:12px}
 @media(max-width:780px){
-  #about-expertise{padding:60px 0}
   .exp-grid{grid-template-columns:1fr;gap:16px}
   .exp-card{padding:24px 22px}
 }

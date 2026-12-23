@@ -17,8 +17,8 @@
   gtag('config', 'G-0L4LLVDPN7');
 </script>
 
-<title>About Thinklens — Remote IT Consulting, Support &amp; Training</title>
-<meta name="description" content="Meet Thinklens — a senior India-based remote IT consulting team giving staffing agencies, freelancers, HR partners, and businesses Data, BI, and IT expertise on demand.">
+<title>About Thinklens: Founder-Led Enterprise Data Consulting in India</title>
+<meta name="description" content="Thinklens Consulting LLP is a founder-led consulting firm in Hyderabad, India, specializing in data governance, data quality, BI and enterprise data.">
 <meta name="author" content="Thinklens Consulting LLP">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://www.thinklens.in/about/">
@@ -26,22 +26,22 @@
 <!-- ── Open Graph ── -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Thinklens">
-<meta property="og:title" content="About Thinklens — Remote IT Consulting, Support &amp; Training">
-<meta property="og:description" content="Senior India-based remote IT consulting team — Data, BI, and IT expertise on demand for agencies, freelancers, HR partners, and businesses.">
+<meta property="og:title" content="About Thinklens: Founder-Led Enterprise Data Consulting">
+<meta property="og:description" content="A founder-led consulting firm in Hyderabad, India, specializing in data governance, data quality, BI and enterprise data.">
 <meta property="og:url" content="https://www.thinklens.in/about/">
 <meta property="og:image" content="https://www.thinklens.in/og/about.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Thinklens — remote IT consulting, support & training.">
+<meta property="og:image:alt" content="About Thinklens: led by the person who does the work.">
 <meta property="og:locale" content="en_US">
 
 <!-- ── Twitter / X ── -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="About Thinklens — Remote IT Consulting, Support &amp; Training">
-<meta name="twitter:description" content="Senior India-based remote IT consulting team — Data, BI, and IT expertise on demand for agencies, freelancers, HR partners, and businesses.">
+<meta name="twitter:title" content="About Thinklens: Founder-Led Enterprise Data Consulting">
+<meta name="twitter:description" content="A founder-led consulting firm in Hyderabad, India, specializing in data governance, data quality, BI and enterprise data.">
 <meta name="twitter:image" content="https://www.thinklens.in/og/about.png">
-<meta name="twitter:image:alt" content="Thinklens — remote IT consulting, support & training.">
+<meta name="twitter:image:alt" content="About Thinklens: led by the person who does the work.">
 
 <!-- ── Favicons (square, multiples of 48px so Google Search accepts them) ── -->
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -63,10 +63,10 @@
       "@id": "https://www.thinklens.in/about/#aboutpage",
       "url": "https://www.thinklens.in/about/",
       "name": "About Thinklens",
-      "description": "Senior India-based remote IT consulting team giving staffing agencies, freelancers, HR partners, and businesses Data, BI, and IT expertise on demand — long-term, short-term, or overflow, with project support, ongoing support, and training.",
+      "description": "Thinklens Consulting LLP is a founder-led consulting firm in Hyderabad, India, specializing in data governance, data quality management, business intelligence and enterprise data consulting.",
       "isPartOf": {"@id": "https://www.thinklens.in/#website"},
       "about": {"@id": "https://www.thinklens.in/#organization"},
-      "primaryImageOfPage": "https://www.thinklens.in/og-image.png",
+      "primaryImageOfPage": "https://www.thinklens.in/og/about.png",
       "inLanguage": "en-US"
     },
     {
@@ -893,8 +893,8 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   transition:var(--reveal);
 }
 @media(min-width:781px){                               /* cards in a grid arrive 60ms apart */
-  :is(.exp-grid,.res-grid,.cs-grid,.sh-grid,.trust-grid) > .r:nth-child(4n+2){--wait:.06s}
-  :is(.exp-grid,.res-grid,.cs-grid,.sh-grid,.trust-grid) > .r:nth-child(4n+3){--wait:.12s}
+  :is(.exp-grid,.res-grid,.cs-grid,.sh-grid,.trust-grid,.ab-parts) > .r:nth-child(4n+2){--wait:.06s}
+  :is(.exp-grid,.res-grid,.cs-grid,.sh-grid,.trust-grid,.ab-parts) > .r:nth-child(4n+3){--wait:.12s}
   :is(.exp-grid,.res-grid,.cs-grid,.sh-grid,.trust-grid) > .r:nth-child(4n+4){--wait:.18s}
 }
 
@@ -935,7 +935,7 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   :is(.job-apply,.job-empty-cta,.ap-cta,.ct-cta):hover:not(:disabled){transform:translateY(-1px)}
   .btn:not(.btn-chip-host):hover .arrow{transform:translate(3px,-3px)}
   .btn-chip-host:hover:not(:active) .btn-chip{transform:translate(2px,-2px) scale(1.08)}
-  :is(.trust-link,.sh-card):hover svg,.foot-col a:hover,.cs-card:hover .cs-card-go::after{transform:translateX(4px)}
+  :is(.trust-link,.sh-card,.ab-work li):hover svg,.foot-col a:hover,.cs-card:hover .cs-card-go::after{transform:translateX(4px)}
 }
 
 /* Reduced motion: things still fade and change colour, but nothing travels, grows or waits its
@@ -1217,19 +1217,54 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   .page-section{padding:60px 0}
 }
 
-/* ═══════════ ABOUT — STORY ═══════════ */
-#about-story{padding:80px 0;position:relative}
-.about-grid{
-  display:grid;grid-template-columns:1fr 1.4fr;gap:80px;
-  max-width:1100px;margin:0 auto;
+/* ═══════════ ABOUT ═══════════ */
+.ab-strengths{padding-bottom:112px}
+.ab-parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.ab-parts img{display:block;width:min(100%,240px);height:auto;margin:0 0 12px -28px}   /* the frame has a margin: line the ring up with the text */
+.ab-parts h3{font-family:var(--display);font-size:1.3rem;font-weight:700;letter-spacing:-.02em;line-height:1.25;color:var(--ink)}
+.ab-parts p{margin-top:10px;font-size:1rem;line-height:1.65;color:var(--g300);max-width:36ch}
+.ab-behind{padding:112px 0 0}
+.ab-setup{padding:112px 0}
+/* One row per engagement: industry, what it was, the founder's role and dates */
+.ab-work{list-style:none;border-bottom:1px solid var(--border)}
+.ab-work li{
+  position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr) 20px;gap:8px 32px;align-items:baseline;
+  padding:26px 0;border-top:1px solid var(--border);
 }
-.about-prose .body-text{font-size:1rem;line-height:1.85}
-@media(max-width:880px){
-  .about-grid{grid-template-columns:1fr;gap:32px}
+.ab-work h3{font-family:var(--display);font-size:1.15rem;font-weight:700;letter-spacing:-.015em;line-height:1.35;color:var(--ink)}
+.ab-work h3 a::after{content:'';position:absolute;inset:0}
+.ab-work h3 a:focus-visible{outline:none}
+.ab-work h3 a:focus-visible::after{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.ab-work p{font-size:1rem;line-height:1.55;color:var(--g300);transition:color .25s var(--ease)}
+.ab-work li:hover p{color:var(--g100)}
+.ab-work .ab-role span{display:block;margin-top:2px;font-size:.9rem;color:var(--g400)}
+.ab-work svg{align-self:center;width:20px;height:20px;color:var(--g400);transition:transform .25s var(--ease),color .25s var(--ease)}
+.ab-work li:hover svg{color:var(--accent2)}
+.ab-two{display:grid;grid-template-columns:1fr 1.25fr;gap:56px}
+.ab-two .section-h2{margin-bottom:0}
+.ab-two p{font-size:1.1rem;line-height:1.75;color:var(--g200);max-width:58ch}
+.ab-two p + p{margin-top:18px}
+.ab-two .trust-link{margin-top:28px}
+.ab-setup .cs-facts{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){
+  .ab-strengths{padding-bottom:80px}
+  .ab-behind{padding-top:80px}
+  .ab-setup{padding:80px 0}
+  .ab-work li{grid-template-columns:minmax(0,1fr) 20px;gap:6px 20px}
+  .ab-work li > :not(svg){grid-column:1}
+  .ab-work svg{grid-column:2;grid-row:1/4}
+  .ab-two{grid-template-columns:minmax(0,1fr);gap:28px}
+  .ab-setup .cs-facts{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){                                  /* picture beside the words */
+  .ab-parts{grid-template-columns:minmax(0,1fr);gap:32px}
+  .ab-parts > div{display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:16px}
+  .ab-parts img{grid-row:1/3;width:128px;margin:-8px 0 0 -14px}
+  .ab-parts h3{align-self:end}
+  .ab-parts p{margin-top:6px;align-self:start}
 }
 
-/* ═══════════ ABOUT — EXPERTISE ═══════════ */
-#about-expertise{padding:80px 0;position:relative;background:var(--overlay-soft)}
+/* ═══════════ CAPABILITY CARDS (service pages, engagement models) ═══════════ */
 .exp-head{max-width:780px;margin:0 auto 56px;text-align:center}
 .exp-head .eyebrow{padding-left:0}
 .exp-head .eyebrow::before{display:none}
@@ -1278,7 +1313,6 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
 .exp-foot p{margin:0}
 .exp-foot p + p{margin-top:12px}
 @media(max-width:780px){
-  #about-expertise{padding:60px 0}
   .exp-grid{grid-template-columns:1fr;gap:16px}
   .exp-card{padding:24px 22px}
 }
@@ -1781,90 +1815,103 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   </div>
 </div>
 
-<!-- ══════════ PAGE-TOP VIS (sub-page hero backdrop) ══════════ -->
-<div class="page-vis" aria-hidden="true">
-  <svg class="page-net" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMin slice">
-    <g>
-      <polygon class="vec-mesh" points="1060,120 1240,200 1160,320"/>
-      <polygon class="vec-mesh" points="1240,200 1320,360 1160,320"/>
-    </g>
-    <g class="vec-line">
-      <line x1="1060" y1="120" x2="1240" y2="200" stroke-opacity=".47"/>
-      <line x1="1240" y1="200" x2="1320" y2="360" stroke-opacity=".47"/>
-      <line x1="1060" y1="120" x2="1160" y2="320" stroke-opacity=".4"/>
-      <line x1="1160" y1="320" x2="1320" y2="360" stroke-opacity=".4"/>
-      <line x1="1240" y1="200" x2="1160" y2="320" stroke-opacity=".33"/>
-      <line x1="900" y1="260" x2="1060" y2="120" stroke-opacity=".29"/>
-    </g>
-    <g class="vec-node">
-      <circle cx="1060" cy="120" r="4"/>
-      <circle cx="1240" cy="200" r="5"/>
-      <circle cx="1320" cy="360" r="4"/>
-      <circle cx="1160" cy="320" r="5"/>
-    </g>
-    <g class="vec-node--soft">
-      <circle cx="900" cy="260" r="3"/>
-    </g>
-  </svg>
-</div>
-
-<!-- ══════════ ABOUT INTRO ══════════ -->
-<section id="about-intro" class="page-top">
+<!-- ══════════ ABOUT — INTRO ══════════ -->
+<section class="page-top page-top--svc">
   <div class="wrap">
-    <span class="eyebrow r">About Thinklens</span>
-    <h1 class="page-h1 r">Senior consultants,<br><span class="a">on demand.</span></h1>
-    <p class="page-deck r">Thinklens is a Hyderabad-based remote IT consulting team that gives staffing agencies, freelancers, HR partners, and businesses senior <b>Data, BI, and IT</b> expertise exactly when they need it — long-term, short-term, or overflow, on short notice. Data &amp; BI is our core; we also handle project support, ongoing support, and training. For agencies, we can deliver silently under your <b>MSA</b>.</p>
+    <div class="svc-copy">
+      <span class="eyebrow r">About Thinklens</span>
+      <h1 class="page-h1 r">Led by the person<br><span class="a">who does the work.</span></h1>
+      <p class="page-deck r">Thinklens Consulting LLP is an India-based consulting firm specializing in <b>data governance</b>, <b>data quality management</b>, <b>business intelligence</b> and enterprise data consulting. It is founder-led, with vetted specialist associates when the scope needs them.</p>
+    </div>
+    <figure class="svc-art r" data-film="/images/about/mark/" data-frames="67"><div class="svc-pic"><img src="/images/about/mark/66.webp" alt="The Thinklens mark as an object: a sliced glass sphere inside a dark ring that carries two blue dots." width="760" height="760"><canvas width="760" height="760" aria-hidden="true"></canvas></div><figcaption aria-hidden="true"><span>Three strengths</span><i></i><span>One practice</span></figcaption></figure>
   </div>
 </section>
 
-<!-- ══════════ ABOUT STORY ══════════ -->
-<section id="about-story">
+<!-- ══════════ ABOUT — THREE STRENGTHS (the parts of the object above, one lit in each) ══════════ -->
+<section class="page-section ab-strengths">
   <div class="wrap">
-    <div class="about-grid">
+    <div class="hm-head r">
+      <h2 class="section-h2">Three strengths,<br><span class="a">one practice.</span></h2>
+      <p class="hm-deck">Good data work needs all three at once. In a small firm they aren't split between departments.</p>
+    </div>
+    <div class="ab-parts">
+      <div class="r">
+        <img src="/images/about/ring.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
+        <h3>Business understanding</h3>
+        <p>We agree what a field means, which rules apply and who owns it before anything gets built.</p>
+      </div>
+      <div class="r">
+        <img src="/images/about/dots.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
+        <h3>Functional expertise</h3>
+        <p>SAP, Workday, Power BI, Tableau and Spotfire, and the specifications that tie them to how your business runs.</p>
+      </div>
+      <div class="r">
+        <img src="/images/about/lens.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
+        <h3>Hands-on data experience</h3>
+        <p>Profiling, SQL, reconciliation and validation, done on the real data and not only described in a document.</p>
+      </div>
+    </div>
+    <a href="/services/" class="trust-link hm-link r">See what we do with them
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ══════════ ABOUT — THE WORK BEHIND IT (rows from src/data/case-studies.json) ══════════ -->
+<section class="page-section hm--ruled ab-behind">
+  <div class="wrap">
+    <div class="hm-head r">
+      <h2 class="section-h2">Built on practical<br><span class="a">enterprise work.</span></h2>
+      <p class="hm-deck">Four engagements in four industries, each the founder's own hands-on work through a consulting partner. Client names are withheld.</p>
+    </div>
+    <ul class="ab-work">
+  <li class="r">
+    <h3><a href="/case-studies/aerospace-bi-modernization/">Aerospace &amp; Aviation</a></h3>
+    <p>Moving legacy Spotfire reports to Tableau</p>
+    <p class="ab-role">BI Consultant<span>Executed in 2025</span></p>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+  </li>
+  <li class="r">
+    <h3><a href="/case-studies/medical-technology-data-reporting/">Medical Technology</a></h3>
+    <p>Specifying product data reporting across SAP and Salesforce</p>
+    <p class="ab-role">Technical Business Analyst<span>January 2026 – April 2026</span></p>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+  </li>
+  <li class="r">
+    <h3><a href="/case-studies/cpg-master-data-governance/">Consumer Packaged Goods</a></h3>
+    <p>Governing material master data across SAP ECC and S/4HANA</p>
+    <p class="ab-role">Data Governance Consultant<span>August 2025 – June 2026</span></p>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+  </li>
+  <li class="r">
+    <h3><a href="/case-studies/pharmaceutical-data-quality/">Pharmaceuticals &amp; Life Sciences</a></h3>
+    <p>Data quality and governance in pharmaceuticals</p>
+    <p class="ab-role">Data Quality &amp; Data Governance Consultant<span>December 2026 – Present</span></p>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+  </li>
+</ul>
+  </div>
+</section>
+
+<!-- ══════════ ABOUT — HOW THE FIRM IS SET UP ══════════ -->
+<section class="page-section ab-setup">
+  <div class="wrap">
+    <div class="ab-two">
+      <h2 class="section-h2 r">How we're<br><span class="a">set up.</span></h2>
       <div>
-        <h2 class="section-h2 r">Built on what<br>the market <span class="a">was missing.</span></h2>
-      </div>
-      <div class="about-prose">
-        <p class="body-text r">Thinklens was founded in <b>2025</b> after years of watching teams struggle to get senior data and IT expertise <b>fast enough</b>. Agencies absorbed the cost of building a bench; freelancers turned down work they couldn't cover alone; businesses waited out long hiring cycles for help they needed in weeks. Every gap showed up downstream — in cleanup work, missed deadlines, or churn.</p>
-        <p class="body-text r">We built Thinklens to be the answer to that gap: a senior team you can <b>switch on for a sprint or a year</b>. For staffing agencies we plug into your MSA without competing for the client; for freelancers we're a second pair of senior hands; for businesses we're expertise without the headcount. Our founder has delivered hands-on in aerospace, medical technology, consumer goods and pharmaceuticals, and vetted specialist associates join when the scope needs them. The work covers data governance, ETL testing, BI, and SAP/Workday data — plus the project support, ongoing support, and training that keep it all running.</p>
-        <p class="body-text r">We don't try to be everything. We make sure the work you need delivered gets <b>staffed, delivered, and signed off</b> — on time, on spec, and at the technical depth your client expects — then we step back.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════ ABOUT EXPERTISE ══════════ -->
-<section id="about-expertise">
-  <div class="wrap">
-    <div class="exp-head">
-      <h2 class="section-h2 r">Disciplines, not<br>buzzwords.</h2>
-      <p class="exp-deck r"><b>Data &amp; BI is our core specialty</b>, and these are its four tracks. Around them we add project support, ongoing support, and training.</p>
-    </div>
-    <div class="exp-grid">
-      <div class="exp-card r">
-        <div class="exp-card-eyebrow">Track 01</div>
-        <h3 class="exp-card-h">Data Governance &amp; Technical BA</h3>
-        <p class="exp-card-p">Requirements analysis, data stewardship, master data design, and source-system documentation for enterprise implementations across SAP S/4HANA, SAP ECC, SAP MM, and Workday Data.</p>
-      </div>
-      <div class="exp-card r">
-        <div class="exp-card-eyebrow">Track 02</div>
-        <h3 class="exp-card-h">BI &amp; ETL Modernization</h3>
-        <p class="exp-card-p">Power BI, Tableau, and TIBCO Spotfire delivery — dashboard development, report modernization, semantic modeling, and performance tuning at enterprise scale.</p>
-      </div>
-      <div class="exp-card r">
-        <div class="exp-card-eyebrow">Track 03</div>
-        <h3 class="exp-card-h">ETL Testing &amp; Report QA</h3>
-        <p class="exp-card-p">End-to-end pipeline validation, source-to-target reconciliation, regression suites, and BI report quality assurance against Power BI, Tableau, and Spotfire — tested against documented acceptance criteria before sign-off.</p>
-      </div>
-      <div class="exp-card r">
-        <div class="exp-card-eyebrow">Track 04</div>
-        <h3 class="exp-card-h">Data Quality, Analysis &amp; Cleanup</h3>
-        <p class="exp-card-p">SQL-heavy data analysis, deduplication, schema remediation, and audit work for messy enterprise datasets. The "boring middle" that makes downstream BI actually trustworthy.</p>
+        <p class="r">Thinklens supports organizations through direct consulting assignments and strategic delivery partnerships. When a partner brings us in, we deliver under their agreement and they keep the client relationship.</p>
+        <p class="r">Work is remote-first from India, and inside your own systems when your security rules call for it.</p>
+        <a href="/engagement-models/" class="trust-link r">Compare engagement models
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
       </div>
     </div>
-    <div class="exp-foot r">
-      <p>Every engagement is led by our founder, who has delivered hands-on in aerospace, medical technology, consumer goods and pharmaceuticals. Vetted specialist associates join when the scope needs them.</p>
-    </div>
+    <dl class="cs-facts r">
+      <div><dt>Founded</dt><dd>2025</dd></div>
+      <div><dt>Based in</dt><dd>Hyderabad, India</dd></div>
+      <div><dt>Registered as</dt><dd>Limited Liability Partnership</dd></div>
+      <div><dt>Delivery</dt><dd>Remote-first</dd></div>
+    </dl>
   </div>
 </section>
 

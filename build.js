@@ -52,6 +52,8 @@ function applyTpl(content, route) {
     .replace(/\{\{SERVICE_OBJECT\}\}/g, () => renderServiceObject(route))
     .replace(/\{\{SERVICE_CARDS\}\}/g, () => renderServiceCards(false))
     .replace(/\{\{SERVICE_OPTIONS\}\}/g, () => renderServiceCards(true))
+    .replace(/\{\{ABOUT_OBJECT\}\}/g, () => renderServiceFigure(ABOUT_OBJECT, 'svc-art r', false))
+    .replace(/\{\{ABOUT_WORK\}\}/g, () => renderAboutWork(CASE_STUDIES))
     .replace(/\{\{CASE_STUDY\}\}/g, () => renderCaseStudy(CASE_STUDIES.find((c) => caseRoute(c) === route)));
 }
 
@@ -262,12 +264,16 @@ const SERVICES = {
     text: 'Hands-on remote sessions on BI tools, SQL, ETL testing and governance: a workshop, a bootcamp or ongoing help.',
   },
 };
+// The About page's object works the same way: the parts of the logo come together.
+const ABOUT_OBJECT = {
+  dir: 'about/mark', from: 'Three strengths', to: 'One practice',
+  alt: 'The Thinklens mark as an object: a sliced glass sphere inside a dark ring that carries two blue dots.',
+};
 const serviceRoute = (slug) => '/services/' + slug + '/';
 
 function renderServiceFigure(o, cls, lazy) {
-  const dir = path.join(ROOT, 'images', 'services', o.film);
-  const frames = fs.readdirSync(dir).filter((f) => f.endsWith('.webp')).length;
-  const src = '/images/services/' + o.film + '/';
+  const src = '/images/' + (o.dir || 'services/' + o.film) + '/';
+  const frames = fs.readdirSync(path.join(ROOT, src)).filter((f) => f.endsWith('.webp')).length;
   return '<figure class="' + cls + '" data-film="' + src + '" data-frames="' + frames + '">'
     + '<div class="svc-pic"><img src="' + src + String(frames - 1).padStart(2, '0') + '.webp" alt="' + esc(o.alt) + '" width="760" height="760"' + (lazy ? ' loading="lazy" decoding="async"' : '') + '>'
     + '<canvas width="760" height="760" aria-hidden="true"></canvas></div>'
@@ -348,6 +354,18 @@ function renderIndustryCards(studies) {
     '    </div>',
     '  </article>',
   ].join('\n'))).concat(['</div>']).join('\n');
+}
+
+// About page: the same engagements as a plain list, by industry and role.
+function renderAboutWork(studies) {
+  return ['<ul class="ab-work">'].concat(studies.map((c) => [
+    '  <li class="r">',
+    '    <h3><a href="' + caseRoute(c) + '">' + esc(c.industry) + '</a></h3>',
+    '    <p>' + esc(c.title) + '</p>',
+    '    <p class="ab-role">' + esc(c.role) + '<span>' + esc(c.period) + '</span></p>',
+    '    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
+    '  </li>',
+  ].join('\n'))).concat(['</ul>']).join('\n');
 }
 
 function renderCaseStudy(c) {
@@ -524,10 +542,10 @@ const PAGES = [
       'shared/body-open',
       'shared/nav',
       'shared/mobile-menu',
-      'shared/page-top-vis',
       'about/intro',
-      'about/story',
-      'about/expertise',
+      'about/strengths',
+      'about/work',
+      'about/setup',
       'common/trust',
       'common/cta',
       'common/contact',

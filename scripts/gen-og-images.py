@@ -26,7 +26,7 @@ ACCENT = (0, 122, 255)     # --accent
 
 # slug -> (title lines, subtitle)
 PAGES = {
-    'about': (['About', 'Thinklens.'], 'Data made simple. Compliance made easy.'),
+    # about, services and the homepage are drawn by scripts/gen-case-study-og.js
     'services-etl-testing-report-qa': (['ETL Testing &', 'Report QA.'], 'Pipelines you can sign off on — offshore.'),
     'services-sap-workday-data': (['SAP & Workday', 'Data Services.'], 'S/4HANA · ECC · MM · Workday — stewarded offshore.'),
     'services-power-bi-tableau-spotfire': (['Power BI. Tableau.', 'Spotfire.'], 'One partner for all three platforms.'),

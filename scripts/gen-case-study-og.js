@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /*
- * Share images (1200x630) for the homepage, /services/, /case-studies/ and each case study, built
- * from src/data/case-studies.json, the art in images/case-studies/ and the service objects.
+ * Share images (1200x630) for the homepage, /about/, /services/, /case-studies/ and each case
+ * study, built from src/data/case-studies.json, the art in images/case-studies/ and the service objects.
  *
  *   node scripts/gen-case-study-og.js              all of them
  *   node scripts/gen-case-study-og.js services     one or more, by file name
@@ -36,7 +36,7 @@ p{font-size:25px;line-height:1.45;color:#a4a4ac;margin-bottom:auto}
 .r.four{grid-template-columns:1fr 1fr}
 .r img{width:100%;height:100%;object-fit:cover}
 .r.one img{width:840px;margin-left:-170px;object-fit:contain}
-${objects ? '.r{background:none;border:0;padding:30px 24px 30px 0}.r img{object-fit:contain}' : ''}
+${objects ? '.r{background:none;border:0;padding:30px 24px 30px 0}.r img,.r.one img{width:100%;margin:0;object-fit:contain}' : ''}
 </style><div class="l"><div class="b"><i></i>Thinklens</div><h1>${esc(lead)} <span>${esc(accent)}</span></h1><p>${esc(sub)}</p><div class="u">thinklens.in</div></div>
 <div class="r ${arts.length > 1 ? 'four' : 'one'}">${arts.map((a) => `<img src="${art(a)}">`).join('')}</div>`;
 
@@ -44,6 +44,10 @@ const jobs = [{
   out: 'og-image.png', file: 'home', lead: 'Enterprise data.', accent: 'Trusted delivery.',
   sub: 'Founder-led data, analytics and enterprise reporting consulting.',
   arts: studies.map((s) => s.art),
+}, {
+  file: 'about', lead: 'Led by the person', accent: 'who does the work.',
+  sub: 'A founder-led enterprise data consulting firm in Hyderabad, India.', objects: true,
+  arts: ['images/about/mark/66.webp'],
 }, {
   file: 'services', lead: 'Enterprise data services,', accent: 'from source to report.',
   sub: 'SAP and Workday data, ETL testing, data quality, governance and BI.', objects: true,

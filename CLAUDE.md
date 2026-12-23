@@ -11,7 +11,7 @@ accreditations, testimonials or client names. Project support, support & mainten
 training are engagement options, not core services. Live routes:
 
 - `/` — homepage (positioning, industries, six service categories, how we work, FAQ, contact)
-- `/about/` — who Thinklens is, how the practice was built
+- `/about/` — founder-led positioning (owner's copy), three strengths, the four engagements as a list, how the firm is set up
 - `/services/` — overview: all eight services as cards, each with its object and the situation it suits
 - `/services/etl-testing-report-qa/` — ETL pipeline validation + BI Report QA
 - `/services/sap-workday-data/` — SAP S/4HANA/ECC/MM + Workday data services
@@ -91,7 +91,7 @@ src/
   partials/common/     reused by 2+ pages:   trust, cta, contact
   partials/home/       homepage-only:        hero, citable, sectors, services,
                                              why, faq
-  partials/about/      /about/ body sections: intro, story, expertise
+  partials/about/      /about/ body sections: intro, strengths, work (rows from case-studies.json), setup
   partials/services/<slug>/body.html    one body partial per service page
   partials/services/index.html + cta.html   /services/ (cards render from SERVICES in build.js)
   partials/case-studies/body.html       /case-studies/ body
@@ -210,6 +210,10 @@ library, and the frames load after the page (the lower ones only as they get nea
   "after"; pointing at a card, or tabbing to it, runs the object back to "before" and forward again.
   On touch screens each does it once, in mid-screen. Phones and small cards use the 480 px copies in
   `images/services/<name>/small/`, which the same script makes.
+- **About page** (`{{ABOUT_OBJECT}}`, `images/about/mark/`, 67 frames): the logo's parts come together
+  into the hero mark. Same code and behaviour as a service page object. The three stills beside
+  the strengths (`images/about/ring|dots|lens.webp`) are the same mark with one part lit. All from
+  `scripts/gen-service-3d.py about`, which takes the mark itself from `gen-home-3d.py`.
 - **Regenerate** the first two with `scripts/gen-home-3d.py` (needs Prisma and `cwebp`, see its header). The
   connecting lines and lit edges are drawn by `main.js` from the same numbers (layer gaps,
   timing, camera, crop). **Change one and you must change the other**, or the lines drift off
@@ -299,7 +303,7 @@ capabilities the business doesn't actually deliver.
 ## Root assets (served as-is)
 
 `CNAME` (www.thinklens.in), favicons (`favicon.*`, `apple-touch-icon.png` — all transparent
-PNG/ICO rasterized from `favicon.svg`), `og-image.png` (homepage OG image, drawn by `scripts/gen-case-study-og.js`, like `og/services.png`; .jpg was removed as a duplicate), `og/<slug>.png` (per-sub-page OG
+PNG/ICO rasterized from `favicon.svg`), `og-image.png` (homepage OG image, drawn by `scripts/gen-case-study-og.js`, like `og/services.png` and `og/about.png`; .jpg was removed as a duplicate), `og/<slug>.png` (per-sub-page OG
 images, 1200×630 — regenerate with `python3 scripts/gen-og-images.py` after adding a
 page; needs `pip install --user pillow fonttools brotli`), `robots.txt`
 (hand-edited — explicit AI-crawler Allow/Disallow blocks), `llms.txt` (hand-edited —
