@@ -18,7 +18,7 @@
 </script>
 
 <title>Project Support &amp; Overflow IT Resourcing (Remote) | Thinklens</title>
-<meta name="description" content="Senior remote consultants to absorb delivery spikes, cover gaps, and hit deadlines — project support and overflow capacity for agencies, freelancers, and businesses, on short notice.">
+<meta name="description" content="Senior remote consultants to absorb delivery spikes, cover gaps, and hit deadlines — project support and overflow capacity for agencies, freelancers, and businesses.">
 <meta name="author" content="Thinklens Consulting LLP">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://www.thinklens.in/services/project-support/">
@@ -27,7 +27,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Thinklens">
 <meta property="og:title" content="Project Support &amp; Overflow IT Resourcing (Remote) | Thinklens">
-<meta property="og:description" content="Senior remote consultants to absorb delivery spikes, cover gaps, and hit deadlines — project support and overflow capacity on short notice.">
+<meta property="og:description" content="Senior remote consultants to absorb delivery spikes, cover gaps, and hit deadlines — project support and overflow capacity for agencies and businesses.">
 <meta property="og:url" content="https://www.thinklens.in/services/project-support/">
 <meta property="og:image" content="https://www.thinklens.in/og/services-project-support.png">
 <meta property="og:image:type" content="image/png">
@@ -39,7 +39,7 @@
 <!-- ── Twitter / X ── -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Project Support &amp; Overflow IT Resourcing (Remote) | Thinklens">
-<meta name="twitter:description" content="Senior remote consultants to absorb delivery spikes, cover gaps, and hit deadlines — on short notice.">
+<meta name="twitter:description" content="Senior remote consultants to absorb delivery spikes, cover gaps, and hit deadlines.">
 <meta name="twitter:image" content="https://www.thinklens.in/og/services-project-support.png">
 <meta name="twitter:image:alt" content="Thinklens — Project Support & Overflow.">
 
@@ -64,7 +64,7 @@
       "name": "Project Support & Overflow",
       "url": "https://www.thinklens.in/services/project-support/",
       "serviceType": "Project support and overflow IT resourcing",
-      "description": "Senior remote consultants to absorb delivery spikes, cover staffing gaps, and hit deadlines — project support and overflow capacity spun up on short notice, on Time & Materials or fixed-scope terms.",
+      "description": "Senior remote consultants to absorb delivery spikes, cover staffing gaps, and hit deadlines — project support and overflow capacity on Time & Materials or fixed-scope terms.",
       "provider": {"@id": "https://www.thinklens.in/#organization"},
       "areaServed": [
         {"@type": "Country", "name": "United States"},
@@ -108,7 +108,7 @@
       "name": "How quickly can you start?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "On short notice — often within days for pre-vetted skills. A short scoping call defines the work, tools, and finish line, and we ramp on your existing stack with no re-platforming."
+        "text": "It depends on the scope and our current commitments. A short scoping call defines the work, tools, and finish line, and we confirm a start date with you before anything is signed. We work on your existing stack, with no re-platforming."
       }
     },
     {
@@ -937,8 +937,8 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   transition:var(--reveal);
 }
 @media(min-width:781px){                               /* cards in a grid arrive 60ms apart */
-  :is(.exp-grid,.res-grid,.cs-grid,.sh-grid,.trust-grid,.ab-parts) > .r:nth-child(4n+2){--wait:.06s}
-  :is(.exp-grid,.res-grid,.cs-grid,.sh-grid,.trust-grid,.ab-parts) > .r:nth-child(4n+3){--wait:.12s}
+  :is(.exp-grid,.res-grid,.cs-grid,.sh-grid,.trust-grid,.ab-parts,.pt-grid,.pt-list) > .r:nth-child(4n+2){--wait:.06s}
+  :is(.exp-grid,.res-grid,.cs-grid,.sh-grid,.trust-grid,.ab-parts,.pt-grid,.pt-list) > .r:nth-child(4n+3){--wait:.12s}
   :is(.exp-grid,.res-grid,.cs-grid,.sh-grid,.trust-grid) > .r:nth-child(4n+4){--wait:.18s}
 }
 
@@ -1308,6 +1308,47 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   .ab-parts p{margin-top:6px;align-self:start}
 }
 
+/* ═══════════ PARTNERSHIPS ═══════════ */
+.pt-models{padding-bottom:112px}
+:is(.pt-terms,.pt-start){padding:112px 0}
+/* Three models side by side. Subgrid keeps the same line level across the columns. */
+.pt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+.pt-grid article{display:grid;grid-template-rows:subgrid;grid-row:span 6;align-content:start}
+.pt-pic{margin-bottom:32px}
+.pt-pic img{display:block;width:100%;height:auto;aspect-ratio:1/.5;object-fit:cover;object-position:50% 42%}
+.pt-tags{display:grid;grid-template-columns:repeat(3,1fr);font-size:.85rem;font-weight:500;line-height:1.4;text-align:center;color:var(--g300)}
+.pt-tags span:last-child{color:var(--accent2)}
+.pt-grid h3{font-family:var(--display);font-size:1.3rem;font-weight:700;letter-spacing:-.02em;line-height:1.25;color:var(--ink);text-wrap:balance}
+.pt-grid article > p{margin-top:12px;font-size:1rem;line-height:1.65;color:var(--g300)}
+.pt-grid dl{display:grid;grid-template-rows:subgrid;grid-row:span 3;margin-top:24px}
+:is(.pt-grid,.pt-start) dl > div{border-top:1px solid var(--border);padding:16px 0}
+:is(.pt-grid,.pt-start) dt{font-size:.85rem;color:var(--g400);margin-bottom:4px}
+:is(.pt-grid,.pt-start) dd{font-size:1rem;line-height:1.55;color:var(--g100)}
+.pt-terms .hm-deck a{color:var(--accent2);text-decoration:underline;text-underline-offset:3px;transition:color .2s}
+.pt-terms .hm-deck a:hover{color:var(--ink)}
+.pt-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+.pt-list > div{border-top:1px solid var(--border);padding:28px 0 36px}
+.pt-list h3{font-family:var(--display);font-size:1.25rem;font-weight:700;letter-spacing:-.02em;line-height:1.3;color:var(--ink);margin-bottom:10px}
+.pt-list p{font-size:1rem;line-height:1.7;color:var(--g300);max-width:48ch}
+/* First message: the five things to send, beside the ways to send them (.ab-two layout) */
+.pt-start .section-h2{margin-bottom:24px}
+.pt-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.pt-start dl > div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:baseline}
+.pt-start dl > div:last-child{border-bottom:1px solid var(--border)}
+.pt-start dt{margin:0}
+@media(max-width:900px){
+  .pt-models{padding-bottom:80px}
+  :is(.pt-terms,.pt-start){padding:80px 0}
+  .pt-grid{grid-template-columns:minmax(0,1fr);gap:64px;max-width:560px}
+  .pt-grid article{display:block}
+}
+@media(max-width:640px){
+  .pt-list{grid-template-columns:minmax(0,1fr)}
+  .pt-list > div{padding:24px 0 28px}
+  .pt-start dl > div{grid-template-columns:88px minmax(0,1fr)}
+  .pt-actions .btn{width:100%}
+}
+
 /* ═══════════ CAPABILITY CARDS (service pages, engagement models) ═══════════ */
 .exp-head{max-width:780px;margin:0 auto 56px;text-align:center}
 .exp-head .eyebrow{padding-left:0}
@@ -1362,18 +1403,6 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
 }
 
 
-/* ═══════════ ANCHOR COMPARE (contrast effect: expensive alternative first) ═══════════ */
-.anchor-compare{display:grid;grid-template-columns:1.05fr 1fr;gap:20px;max-width:1100px;margin:0 auto}
-.ac-card{border-radius:16px;padding:34px 30px;border:1px solid var(--border);background:var(--card);box-shadow:var(--card-shadow)}
-.ac-label{font-family:var(--mono);font-size:.6rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--g400);margin-bottom:12px}
-.ac-price{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:700;letter-spacing:-.02em;line-height:1;margin-bottom:14px}
-.ac-per{font-family:var(--mono);font-size:.85rem;font-weight:400;color:var(--g400);letter-spacing:.02em}
-.ac-p{font-size:.92rem;color:var(--g400);line-height:1.75}
-.ac-anchor .ac-price{color:var(--g300)}
-.ac-ours{border-color:rgba(0,122,255,.45);position:relative;overflow:hidden}
-.ac-ours::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--accent),transparent 70%)}
-.ac-ours .ac-price{color:var(--accent)}
-@media(max-width:780px){.anchor-compare{grid-template-columns:1fr}}
 
 /* ═══════════ PAGE TRANSITIONS ═══════════ */
 /* .js-fade is added to <html> by a tiny head script, so no-JS users are never
@@ -1829,7 +1858,7 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
       <li><a href="/about/">About</a></li>
       <li><a href="/services/">Services</a></li>
       <li><a href="/case-studies/">Case Studies</a></li>
-      <li><a href="/#why">Partnership</a></li>
+      <li><a href="/partnerships/">Partnerships</a></li>
       <li><a href="/#contact">Contact</a></li>
     </ul>
     <a href="/#contact" class="nav-cta">Partner With Us</a>
@@ -1845,8 +1874,8 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
     <li><a href="/about/">About</a></li>
     <li><a href="/services/">Services</a></li>
     <li><a href="/case-studies/">Case Studies</a></li>
+    <li><a href="/partnerships/">Partnerships</a></li>
     <li><a href="/engagement-models/">Engagement Models</a></li>
-    <li><a href="/#why">Partnership</a></li>
     <li><a href="/#contact">Contact</a></li>
   </ul>
   <a href="/#contact" class="mm-cta">
@@ -1874,7 +1903,7 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
 <!-- ══════════ PROJECT SUPPORT — CITABLE ANSWER ══════════ -->
 <section class="citable-answer">
   <div class="wrap">
-    <p class="r"><b>Project support and overflow resourcing is on-demand senior capacity that teams bring in to cover delivery spikes, staffing gaps, or specialist work without making a permanent hire.</b> Thinklens provides this remotely and on short notice: experienced consultants who plug into your existing tools, process, and standards, deliver against a defined scope, and hand the work back cleanly. It suits staffing agencies covering a contract they can't immediately fill, freelancers who need a second pair of senior hands, and businesses facing a deadline crunch. Engagements run on Time &amp; Materials for evolving scope or fixed-scope for defined deliverables, with fast ramp-up and clear documentation so the work outlasts our involvement.</p>
+    <p class="r"><b>Project support and overflow resourcing is on-demand senior capacity that teams bring in to cover delivery spikes, staffing gaps, or specialist work without making a permanent hire.</b> Thinklens provides this remotely: experienced consultants who plug into your existing tools, process, and standards, deliver against a defined scope, and hand the work back cleanly. It suits staffing agencies covering a contract they can't immediately fill, freelancers who need a second pair of senior hands, and businesses facing a deadline crunch. Engagements run on Time &amp; Materials for evolving scope or fixed-scope for defined deliverables, with fast ramp-up and clear documentation so the work outlasts our involvement.</p>
   </div>
 </section>
 
@@ -1883,7 +1912,7 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   <div class="wrap">
     <div class="exp-head">
       <h2 class="section-h2 r">For the gap you<br>didn't <span class="a">plan for.</span></h2>
-      <p class="exp-deck r">Overflow work is rarely scheduled. We're built to start fast and slot into your delivery without a long ramp.</p>
+      <p class="exp-deck r">Overflow work is rarely scheduled. Tell us the gap and the deadline, and we'll tell you whether we can meet it.</p>
     </div>
     <div class="exp-grid">
       <div class="exp-card r">
@@ -1951,7 +1980,7 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
       <details class="faq-item">
         <summary class="faq-q">How quickly can you start?</summary>
         <div class="faq-a">
-          <p>On short notice — often within days for pre-vetted skills. A short scoping call defines the work, tools, and finish line, and we ramp on your existing stack with no re-platforming.</p>
+          <p>It depends on the scope and our current commitments. A short scoping call defines the work, tools, and finish line, and we confirm a start date with you before anything is signed. We work on your existing stack, with no re-platforming.</p>
         </div>
       </details>
 
@@ -2155,6 +2184,7 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
         <div class="foot-col-h">Company</div>
         <a href="/about/">About</a>
         <a href="/case-studies/">Case Studies</a>
+        <a href="/partnerships/">Partnerships</a>
         <a href="/engagement-models/">Engagement Models</a>
         <a href="/resources/">Resources</a>
         <a href="/careers/">Careers</a>
@@ -2798,6 +2828,13 @@ document.addEventListener('DOMContentLoaded', function() {
     const msg = document.getElementById('formMsg');
     // Consumer mail providers — anything else is treated as a corporate domain.
     const FREE_MAIL = ['gmail.com','yahoo.com','outlook.com','hotmail.com','live.com','icloud.com','proton.me','protonmail.com','aol.com','mail.com','gmx.com','yandex.com','zoho.com','rediffmail.com'];
+
+    // A link can name the enquiry it is for: open the form with it picked, unless the visitor already chose.
+    document.querySelectorAll('[data-enquiry]').forEach((a) => a.addEventListener('click', () => {
+      const field = form.elements.enquiry_type;
+      if (!field.value) field.value = a.dataset.enquiry;
+      form.closest('details').open = true;
+    }));
 
     const say = (text, bad) => { msg.textContent = text; msg.classList.remove('ok'); msg.classList.toggle('bad', !!bad); };
     form.addEventListener('submit', async (e) => {

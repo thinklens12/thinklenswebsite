@@ -28,6 +28,9 @@ training are engagement options, not core services. Live routes:
   invented metrics or outcomes. Illustrations: `node scripts/gen-case-study-art.js` →
   `images/case-studies/`; share images: `node scripts/gen-case-study-og.js` → `og/` (uses
   local Chrome). Keep the art generic so it never hints at who a client is.
+- `/partnerships/` — direct, partner-led and offshore delivery; what a partner can rely on; the five
+  things to send first (the mail link opens with them). `data-enquiry` on a link picks that option in
+  the contact form
 - `/engagement-models/` — T&M, Fixed-Scope, MSA Sub-Contracting, B2B Freelance
 - `/resources/` — guides hub (top-of-funnel/AEO content) + 5 articles:
   `power-bi-vs-tableau-vs-spotfire`, `what-is-etl-testing`,
@@ -48,7 +51,7 @@ to service pages.
 **Public email addresses (one job each):**
 - `hello@thinklens.in`: new projects. `cta.html`, `mobile-menu.html`, `contact.html`, JSON-LD.
 - `partnerships@thinklens.in`: consulting and staffing partners. `home/why.html`,
-  `engagement-models/body.html`, `contact.html`, JSON-LD.
+  `partnerships/start.html`, `engagement-models/body.html`, `contact.html`, JSON-LD.
 - `info@thinklens.in`: general enquiries. `footer.html`, `contact.html`, JSON-LD.
 
 All three are also in `llms.txt`. On 2026-12-19 `thinklens.in` had **no MX records**, so
@@ -91,6 +94,7 @@ src/
   partials/common/     reused by 2+ pages:   trust, cta, contact
   partials/home/       homepage-only:        hero, citable, sectors, services,
                                              why, faq
+  partials/partnerships/  /partnerships/ body sections: intro, models, terms, start
   partials/about/      /about/ body sections: intro, strengths, work (rows from case-studies.json), setup
   partials/services/<slug>/body.html    one body partial per service page
   partials/services/index.html + cta.html   /services/ (cards render from SERVICES in build.js)
@@ -210,10 +214,14 @@ library, and the frames load after the page (the lower ones only as they get nea
   "after"; pointing at a card, or tabbing to it, runs the object back to "before" and forward again.
   On touch screens each does it once, in mid-screen. Phones and small cards use the 480 px copies in
   `images/services/<name>/small/`, which the same script makes.
-- **About page** (`{{ABOUT_OBJECT}}`, `images/about/mark/`, 67 frames): the logo's parts come together
+- **About page** (`{{PAGE_OBJECT}}`, from `PAGE_OBJECTS` in `build.js`; `images/about/mark/`, 67 frames): the logo's parts come together
   into the hero mark. Same code and behaviour as a service page object. The three stills beside
   the strengths (`images/about/ring|dots|lens.webp`) are the same mark with one part lit. All from
   `scripts/gen-service-3d.py about`, which takes the mark itself from `gen-home-3d.py`.
+- **Partnerships page** (same token, `images/partnerships/join/`, 67 frames): two halves of a joint
+  lock, then a ball rolls across. The three stills (`direct|partner|offshore.webp`) show who is
+  connected to whom, seen straight on so the labels under them line up. From
+  `scripts/gen-service-3d.py join`.
 - **Regenerate** the first two with `scripts/gen-home-3d.py` (needs Prisma and `cwebp`, see its header). The
   connecting lines and lit edges are drawn by `main.js` from the same numbers (layer gaps,
   timing, camera, crop). **Change one and you must change the other**, or the lines drift off
@@ -303,7 +311,7 @@ capabilities the business doesn't actually deliver.
 ## Root assets (served as-is)
 
 `CNAME` (www.thinklens.in), favicons (`favicon.*`, `apple-touch-icon.png` — all transparent
-PNG/ICO rasterized from `favicon.svg`), `og-image.png` (homepage OG image, drawn by `scripts/gen-case-study-og.js`, like `og/services.png` and `og/about.png`; .jpg was removed as a duplicate), `og/<slug>.png` (per-sub-page OG
+PNG/ICO rasterized from `favicon.svg`), `og-image.png` (homepage OG image, drawn by `scripts/gen-case-study-og.js`, like `og/services.png`, `og/about.png` and `og/partnerships.png`; .jpg was removed as a duplicate), `og/<slug>.png` (per-sub-page OG
 images, 1200×630 — regenerate with `python3 scripts/gen-og-images.py` after adding a
 page; needs `pip install --user pillow fonttools brotli`), `robots.txt`
 (hand-edited — explicit AI-crawler Allow/Disallow blocks), `llms.txt` (hand-edited —

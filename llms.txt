@@ -33,7 +33,7 @@ Sourced from the page's JSON-LD `knowsAbout` array and visible services chips �
 - **MSA Sub-Contracting** — silent offshore extension of a staffing agency's delivery org.
 - **B2B Freelance Consultant** — short or specialist engagements.
 
-Typical start: 1–2 weeks from signed SOW; 5 business days for pre-vetted skill sets (Power BI, Tableau, SQL, ETL Testing, Technical BA). Time-zone overlap: 3–5 daily hours with US Eastern, UK, or Singapore, with full overlap for go-lives and sprint reviews.
+Start date: depends on the scope and current commitments, and is confirmed before anything is signed. Time-zone overlap: 3–5 daily hours with US Eastern, UK, or Singapore, with full overlap for go-lives and sprint reviews.
 
 ## Pages
 
@@ -45,7 +45,7 @@ Typical start: 1–2 weeks from signed SOW; 5 business days for pre-vetted skill
 - [/services/power-bi-tableau-spotfire/](https://www.thinklens.in/services/power-bi-tableau-spotfire/) — Enterprise BI delivery across Power BI, Tableau, and TIBCO Spotfire — semantic modeling, DAX/calculated-fields, performance tuning, dashboard development, report modernization, and embedded analytics.
 - [/services/data-governance-technical-ba/](https://www.thinklens.in/services/data-governance-technical-ba/) — Data governance & Technical BA: stewardship frameworks, master data management, policy/lineage/audit documentation, quality KPIs, and Technical Business Analysts who do source-system analysis, data-model design, and SQL/BI prototyping.
 - [/services/data-quality-cleanup/](https://www.thinklens.in/services/data-quality-cleanup/) — Data quality, analysis & cleanup: data audits and profiling, deduplication with survivorship rules, schema remediation, standardization, SQL-heavy analysis, and migration-ready dataset preparation.
-- [/services/project-support/](https://www.thinklens.in/services/project-support/) — Project support & overflow: senior remote consultants to absorb delivery spikes, cover unfilled contracts and staffing gaps, and hit deadlines on short notice (T&M or fixed-scope).
+- [/services/project-support/](https://www.thinklens.in/services/project-support/) — Project support & overflow: senior remote consultants to absorb delivery spikes, cover unfilled contracts and staffing gaps, and hit deadlines (T&M or fixed-scope).
 - [/services/support-maintenance/](https://www.thinklens.in/services/support-maintenance/) — Ongoing support & maintenance: remote run-the-lights support for data, BI, and IT systems — refresh/pipeline monitoring, bug fixes, enhancements, and SLAs.
 - [/services/training/](https://www.thinklens.in/services/training/) — Training & enablement: hands-on remote training on Power BI, Tableau, Spotfire, SQL, ETL testing, and data governance, as a workshop, bootcamp, or ongoing enablement.
 - [/case-studies/](https://www.thinklens.in/case-studies/) — Four anonymized enterprise data engagements, each delivered personally by the founder through a consulting partner. Client names are withheld.
@@ -53,6 +53,7 @@ Typical start: 1–2 weeks from signed SOW; 5 business days for pre-vetted skill
 - [/case-studies/medical-technology-data-reporting/](https://www.thinklens.in/case-studies/medical-technology-data-reporting/) — Medical technology, completed: functional specifications, data models, source precedence rules and Power BI report definitions across SAP and Salesforce.
 - [/case-studies/cpg-master-data-governance/](https://www.thinklens.in/case-studies/cpg-master-data-governance/) — Consumer packaged goods, completed: Material Master stewardship, lineage and data quality reviews across SAP ECC and SAP S/4HANA, with Informatica IDMC and Databricks.
 - [/case-studies/pharmaceutical-data-quality/](https://www.thinklens.in/case-studies/pharmaceutical-data-quality/) — Pharmaceuticals & life sciences, ongoing: data quality metrics, validation rules, root cause analysis and governance documentation.
+- [/partnerships/](https://www.thinklens.in/partnerships/) — Three ways to work with Thinklens: direct enterprise engagements, partner-led engagements (a staffing agency, consulting company or technology service provider brings Thinklens to its own client and keeps the relationship), and offshore delivery from India. Includes what a partner can rely on and what to send first.
 - [/engagement-models/](https://www.thinklens.in/engagement-models/) — The four engagement shapes Thinklens supports: T&M, Fixed-Scope, MSA Sub-Contracting (the primary shape), and B2B Freelance Consultant. Also documents the kickoff sequence (discovery → CV/scope → SOW + NDA).
 
 ## Resources (guides)

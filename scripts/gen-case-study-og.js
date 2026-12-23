@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * Share images (1200x630) for the homepage, /about/, /services/, /case-studies/ and each case
+ * Share images (1200x630) for the homepage, /about/, /partnerships/, /services/, /case-studies/ and each case
  * study, built from src/data/case-studies.json, the art in images/case-studies/ and the service objects.
  *
  *   node scripts/gen-case-study-og.js              all of them
@@ -48,6 +48,10 @@ const jobs = [{
   file: 'about', lead: 'Led by the person', accent: 'who does the work.',
   sub: 'A founder-led enterprise data consulting firm in Hyderabad, India.', objects: true,
   arts: ['images/about/mark/66.webp'],
+}, {
+  file: 'partnerships', lead: 'Three ways to', accent: 'work together.',
+  sub: 'Hire us directly, or bring us in for your client. Delivered from India.', objects: true,
+  arts: ['images/partnerships/join/66.webp'],
 }, {
   file: 'services', lead: 'Enterprise data services,', accent: 'from source to report.',
   sub: 'SAP and Workday data, ETL testing, data quality, governance and BI.', objects: true,
