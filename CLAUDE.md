@@ -180,9 +180,10 @@ package.json           npm run build
 Objects in brand colours, pre-rendered to WebP frames and drawn on a canvas. There is no 3D
 library, and the frames load after the page (the lower ones only as they get near).
 
-- **Hero mark** (`home/hero.html`, `images/home/mark/`, 13 frames): the logo as an object. It
-  turns to follow the pointer, or with the scroll on touch screens. `06.webp` is the resting
-  frame and is preloaded in `src/pages/home/meta.html`.
+- **Hero mark** (`home/hero.html`, `images/home/mark/`, 41 frames): the logo as an object. It
+  turns and tilts to face the pointer, or turns with the scroll on touch screens. The motion is a
+  spring with no overshoot (`spring()` in `main.js`). Frames are 0.8° apart, because wider steps
+  show as a cross-fade. `20.webp` is the resting frame and is preloaded in `src/pages/home/meta.html`.
 - **Services stack** (`home/services.html`, `images/home/stack/`, 41 frames): six layers, one per
   service, opening from the bottom as you scroll. `data-layer` ties a service to its layer
   (0 = bottom), so the list order must stay top layer first. Pinned on desktop at 720 px tall

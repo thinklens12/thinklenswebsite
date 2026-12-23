@@ -29,7 +29,7 @@ PAGES = {
     'about': (['About', 'Thinklens.'], 'Data made simple. Compliance made easy.'),
     'services-etl-testing-report-qa': (['ETL Testing &', 'Report QA.'], 'Pipelines you can sign off on — offshore.'),
     'services-sap-workday-data': (['SAP & Workday', 'Data Services.'], 'S/4HANA · ECC · MM · Workday — stewarded offshore.'),
-    'services-power-bi-tableau-spotfire': (['Power BI. Tableau.', 'Spotfire.'], 'Enterprise BI delivery at Fortune 500 standards.'),
+    'services-power-bi-tableau-spotfire': (['Power BI. Tableau.', 'Spotfire.'], 'One partner for all three platforms.'),
     'services-data-governance-technical-ba': (['Data Governance &', 'Technical BA.'], 'Govern the data. Bridge the business.'),
     'services-data-quality-cleanup': (['Data Quality &', 'Cleanup.'], 'Messy data in. Clean answers out.'),
     'services-project-support': (['Project Support', '& Overflow.'], 'Senior remote hands to hit your deadline.'),
