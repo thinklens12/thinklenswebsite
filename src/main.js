@@ -137,22 +137,6 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  /* ── Sticky "Talk to us" CTA — appears past hero, hides over contact ── */
-  const sticky = document.getElementById('stickyCta');
-  const heroSec = document.getElementById('hero');
-  const contactSec = document.getElementById('contact');
-  if (sticky && heroSec && contactSec) {
-    const updateSticky = () => {
-      const heroPassed = heroSec.getBoundingClientRect().bottom < 0;
-      const cr = contactSec.getBoundingClientRect();
-      const contactInView = cr.top < window.innerHeight && cr.bottom > 0;
-      sticky.classList.toggle('show', heroPassed && !contactInView);
-    };
-    window.addEventListener('scroll', updateSticky, {passive:true});
-    window.addEventListener('resize', updateSticky, {passive:true});
-    updateSticky();
-  }
-
   /* ── Scroll reveal (.r → .vis) ── */
   const revealObs = new IntersectionObserver(entries => {
     entries.forEach(e => {
@@ -574,7 +558,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   /* ── CTA click tracking (delegated) ── */
   document.addEventListener('click', (e) => {
-    const cta = e.target.closest('a.btn, .trust-link, .sticky-cta, .nav-cta');
+    const cta = e.target.closest('a.btn, .trust-link, .nav-cta');
     if (!cta) return;
     track('cta_click', { label: (cta.textContent || '').trim().slice(0, 60) });
   });

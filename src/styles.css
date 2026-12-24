@@ -148,7 +148,7 @@ button{font-family:inherit}
 }
 /* Press: every button dips a little. `scale` is its own property, so it never fights a hover lift
    or an entrance. Hover movement lives in one block near the end of this file. */
-:is(.btn,.nav-cta,.sticky-cta,.mm-cta,.job-apply,.job-empty-cta,.ap-cta,.ct-cta):active:not(:disabled){scale:.97}
+:is(.btn,.nav-cta,.mm-cta,.job-apply,.job-empty-cta,.ap-cta,.ct-cta):active:not(:disabled){scale:.97}
 .nav-cta:hover{background:var(--accent);box-shadow:0 6px 24px var(--accent-glow)}
 
 /* ── Hamburger toggle (hidden on desktop) ── */
@@ -227,27 +227,6 @@ body.menu-open .mm-cta{opacity:1;transform:none;
 body.menu-open .mm-meta{opacity:1;transition:opacity .22s .17s var(--ease-out)}
 /* Touch-first surface: grow the hit area without changing the type size. */
 .mm-meta a{color:var(--g300);display:inline-block;padding:6px 0}
-
-/* ── Sticky "Talk to us" CTA ── */
-.sticky-cta{
-  position:fixed;right:24px;bottom:24px;z-index:850;
-  display:inline-flex;align-items:center;gap:10px;
-  background:var(--accent-deep);color:#fff;
-  font-size:.85rem;font-weight:600;letter-spacing:.01em;
-  padding:13px 20px;min-height:44px;border-radius:100px;
-  box-shadow:0 10px 34px rgba(0,122,255,.42);
-  opacity:0;visibility:hidden;transform:translateY(20px) scale(.92);
-  transition:opacity .4s var(--ease),transform .4s var(--ease-out),visibility .4s,background .25s,scale .16s var(--ease-out);
-  will-change:transform,opacity;
-}
-.sticky-cta.show{opacity:1;visibility:visible;transform:none}
-.sticky-cta:hover{background:var(--accent)}
-.sticky-cta svg{width:18px;height:18px;stroke:#fff;stroke-width:2;fill:none;flex-shrink:0}
-body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px) scale(.92)}
-@media(max-width:480px){
-  .sticky-cta{right:16px;bottom:16px;padding:14px}
-  .sticky-cta span{display:none}
-}
 
 /* ═══════════ HERO ═══════════ */
 #hero{
@@ -445,7 +424,6 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   .st.live .st-pin > .wrap{width:100%}
 }
 @media(min-width:901px) and (max-width:1080px){.st-body{gap:44px}}
-@media(min-width:901px) and (max-width:1400px){.st-on .sticky-cta{opacity:0;visibility:hidden}} /* it would cover an arrow */
 @media(min-width:901px) and (max-height:830px){
   .st-copy .hm-deck{margin-bottom:16px;font-size:.95rem}
   .st-item{padding:9px 0}
@@ -838,7 +816,7 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
    reduced motion. Colour changes stay with each component. */
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
   :is(.btn-primary,.btn-outline,.foot-social a):hover{transform:translateY(-2px)}
-  :is(.sticky-cta.show,.res-card):hover{transform:translateY(-3px)}
+  .res-card:hover{transform:translateY(-3px)}
   :is(.job-apply,.job-empty-cta,.ap-cta,.ct-cta):hover:not(:disabled){transform:translateY(-1px)}
   .btn:not(.btn-chip-host):hover .arrow{transform:translate(3px,-3px)}
   .btn-chip-host:hover:not(:active) .btn-chip{transform:translate(2px,-2px) scale(1.08)}

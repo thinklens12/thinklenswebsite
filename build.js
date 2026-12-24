@@ -528,7 +528,7 @@ const PAGES = [
       'common/cta',
       'common/contact',
       'shared/footer',
-      'shared/sticky-cta',
+      'shared/thinkbot',
     ],
     sitemap: {
       priority: '1.0',
@@ -556,7 +556,7 @@ const PAGES = [
       'common/cta',
       'common/contact',
       'shared/footer',
-      'shared/sticky-cta',
+      'shared/thinkbot',
     ],
     sitemap: {
       priority: '0.8',
@@ -570,7 +570,7 @@ const PAGES = [
     partials: [
       'shared/body-open', 'shared/nav', 'shared/mobile-menu',
       'services/index',
-      'common/trust', 'services/cta', 'common/contact', 'shared/footer', 'shared/sticky-cta',
+      'common/trust', 'services/cta', 'common/contact', 'shared/footer', 'shared/thinkbot',
     ],
     sitemap: { priority: '0.9', changefreq: 'monthly' },
   },
@@ -587,7 +587,7 @@ const PAGES = [
       'common/cta',
       'common/contact',
       'shared/footer',
-      'shared/sticky-cta',
+      'shared/thinkbot',
     ],
     sitemap: {
       priority: '0.9',
@@ -607,7 +607,7 @@ const PAGES = [
       'common/cta',
       'common/contact',
       'shared/footer',
-      'shared/sticky-cta',
+      'shared/thinkbot',
     ],
     sitemap: {
       priority: '0.9',
@@ -627,7 +627,7 @@ const PAGES = [
       'common/cta',
       'common/contact',
       'shared/footer',
-      'shared/sticky-cta',
+      'shared/thinkbot',
     ],
     sitemap: {
       priority: '0.9',
@@ -647,7 +647,7 @@ const PAGES = [
       'common/cta',
       'common/contact',
       'shared/footer',
-      'shared/sticky-cta',
+      'shared/thinkbot',
     ],
     sitemap: {
       priority: '0.9',
@@ -667,7 +667,7 @@ const PAGES = [
       'common/cta',
       'common/contact',
       'shared/footer',
-      'shared/sticky-cta',
+      'shared/thinkbot',
     ],
     sitemap: {
       priority: '0.9',
@@ -681,7 +681,7 @@ const PAGES = [
     partials: [
       'shared/body-open', 'shared/nav', 'shared/mobile-menu',
       'services/project-support/body',
-      'common/trust', 'common/cta', 'common/contact', 'shared/footer', 'shared/sticky-cta',
+      'common/trust', 'common/cta', 'common/contact', 'shared/footer', 'shared/thinkbot',
     ],
     sitemap: { priority: '0.9', changefreq: 'monthly' },
   },
@@ -692,7 +692,7 @@ const PAGES = [
     partials: [
       'shared/body-open', 'shared/nav', 'shared/mobile-menu',
       'services/support-maintenance/body',
-      'common/trust', 'common/cta', 'common/contact', 'shared/footer', 'shared/sticky-cta',
+      'common/trust', 'common/cta', 'common/contact', 'shared/footer', 'shared/thinkbot',
     ],
     sitemap: { priority: '0.9', changefreq: 'monthly' },
   },
@@ -703,7 +703,7 @@ const PAGES = [
     partials: [
       'shared/body-open', 'shared/nav', 'shared/mobile-menu',
       'services/training/body',
-      'common/trust', 'common/cta', 'common/contact', 'shared/footer', 'shared/sticky-cta',
+      'common/trust', 'common/cta', 'common/contact', 'shared/footer', 'shared/thinkbot',
     ],
     sitemap: { priority: '0.9', changefreq: 'monthly' },
   },
@@ -721,7 +721,7 @@ const PAGES = [
       'case-studies/cta',
       'common/contact',
       'shared/footer',
-      'shared/sticky-cta',
+      'shared/thinkbot',
     ],
     sitemap: {
       priority: '0.8',
@@ -741,7 +741,7 @@ const PAGES = [
       'case-studies/cta',
       'common/contact',
       'shared/footer',
-      'shared/sticky-cta',
+      'shared/thinkbot',
     ],
     sitemap: { priority: '0.7', changefreq: 'monthly' },
   })),
@@ -752,7 +752,7 @@ const PAGES = [
     partials: [
       'shared/body-open', 'shared/nav', 'shared/mobile-menu', 'shared/page-top-vis',
       'resources/index',
-      'common/cta', 'common/contact', 'shared/footer', 'shared/sticky-cta',
+      'common/cta', 'common/contact', 'shared/footer', 'shared/thinkbot',
     ],
     sitemap: { priority: '0.7', changefreq: 'monthly' },
   },
@@ -763,7 +763,7 @@ const PAGES = [
     partials: [
       'shared/body-open', 'shared/nav', 'shared/mobile-menu', 'shared/page-top-vis',
       'resources/power-bi-vs-tableau-vs-spotfire/body',
-      'common/cta', 'common/contact', 'shared/footer', 'shared/sticky-cta',
+      'common/cta', 'common/contact', 'shared/footer', 'shared/thinkbot',
     ],
     sitemap: { priority: '0.7', changefreq: 'monthly' },
   },
@@ -774,7 +774,7 @@ const PAGES = [
     partials: [
       'shared/body-open', 'shared/nav', 'shared/mobile-menu', 'shared/page-top-vis',
       'resources/what-is-etl-testing/body',
-      'common/cta', 'common/contact', 'shared/footer', 'shared/sticky-cta',
+      'common/cta', 'common/contact', 'shared/footer', 'shared/thinkbot',
     ],
     sitemap: { priority: '0.7', changefreq: 'monthly' },
   },
@@ -785,7 +785,7 @@ const PAGES = [
     partials: [
       'shared/body-open', 'shared/nav', 'shared/mobile-menu', 'shared/page-top-vis',
       'resources/etl-testing-tools-checklist/body',
-      'common/cta', 'common/contact', 'shared/footer', 'shared/sticky-cta',
+      'common/cta', 'common/contact', 'shared/footer', 'shared/thinkbot',
     ],
     sitemap: { priority: '0.7', changefreq: 'monthly' },
   },
@@ -796,7 +796,7 @@ const PAGES = [
     partials: [
       'shared/body-open', 'shared/nav', 'shared/mobile-menu', 'shared/page-top-vis',
       'resources/technical-business-analyst-role/body',
-      'common/cta', 'common/contact', 'shared/footer', 'shared/sticky-cta',
+      'common/cta', 'common/contact', 'shared/footer', 'shared/thinkbot',
     ],
     sitemap: { priority: '0.7', changefreq: 'monthly' },
   },
@@ -807,7 +807,7 @@ const PAGES = [
     partials: [
       'shared/body-open', 'shared/nav', 'shared/mobile-menu', 'shared/page-top-vis',
       'resources/why-data-governance-matters/body',
-      'common/cta', 'common/contact', 'shared/footer', 'shared/sticky-cta',
+      'common/cta', 'common/contact', 'shared/footer', 'shared/thinkbot',
     ],
     sitemap: { priority: '0.7', changefreq: 'monthly' },
   },
@@ -826,7 +826,7 @@ const PAGES = [
       'partnerships/start',
       'common/contact',
       'shared/footer',
-      'shared/sticky-cta',
+      'shared/thinkbot',
     ],
     sitemap: { priority: '0.9', changefreq: 'monthly' },
   },
@@ -844,7 +844,7 @@ const PAGES = [
       'common/cta',
       'common/contact',
       'shared/footer',
-      'shared/sticky-cta',
+      'shared/thinkbot',
     ],
     sitemap: {
       priority: '0.8',
@@ -865,7 +865,7 @@ const PAGES = [
       // right after 'careers/body' to switch it back on. Do that before adding
       // jobs again: every job card's "Apply for this role" button scrolls to it.
       'shared/footer',
-      'shared/sticky-cta',
+      'shared/thinkbot',
     ],
     sitemap: { priority: '0.6', changefreq: 'weekly' },
   },
@@ -904,6 +904,10 @@ function renderHead(page) {
     .replace('{{PAGE_JSONLD}}', () => jsonld);
 }
 
+// What every page inlines: the site's own files, then thinkbot's.
+const CSS = [read('src', 'styles.css'), read('src', 'thinkbot', 'bot.css')].join('\n');
+const JS = [read('src', 'main.js'), read('src', 'thinkbot', 'bot.js')].join('\n');
+
 // Render and write each page.
 for (const page of PAGES) {
   const head = renderHead(page);
@@ -919,13 +923,13 @@ for (const page of PAGES) {
     FADE_BOOT,
     head,
     '<style>',
-    read('src', 'styles.css'),
+    CSS,
     '</style>',
     '</head>',
     '<body>',
     body,
     '<script>',
-    read('src', 'main.js'),
+    JS,
     '</script>',
     '</body>',
     '</html>',
@@ -952,14 +956,15 @@ const out404 = [
   FADE_BOOT,
   read('src', '404-head.html'),
   '<style>',
-  read('src', 'styles.css'),
+  CSS,
   read('src', '404.css'),
   '</style>',
   '</head>',
   '<body>',
   read('src', '404.html'),
+  readPartial('shared/thinkbot', '/404'),
   '<script>',
-  read('src', 'main.js'),
+  JS,
   '</script>',
   '</body>',
   '</html>',
@@ -968,6 +973,31 @@ const out404 = [
 
 fs.writeFileSync(path.join(ROOT, '404.html'), out404);
 console.log('Built 404.html   — ' + out404.length + ' bytes.');
+
+// ── thinkbot.js ── what the helper in the corner knows, and how it searches it. The FAQs come from each
+// page's own FAQPage JSON-LD, so there is one copy to edit; src/data/thinkbot.json adds other ways of
+// asking them. Pages load this file only when a visitor reaches for the bot.
+const THINKBOT = JSON.parse(read('src', 'data', 'thinkbot.json'));
+const botFaqs = PAGES.filter((p) => p.sitemap && p.jsonldFile).flatMap((page) => {
+  const blocks = [...read('src', page.jsonldFile).matchAll(/<script[^>]*ld\+json[^>]*>([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  const faq = blocks.flatMap((b) => b['@graph'] || b).find((n) => n['@type'] === 'FAQPage');
+  const about = SERVICES[page.route.split('/')[2]];
+  const t = about ? 'the ' + about.name + ' FAQs' : 'our general FAQs';
+  return faq ? faq.mainEntity.map((q) => ({ q: q.name, a: q.acceptedAnswer.text, p: page.route, t })) : [];
+});
+Object.keys(THINKBOT.also).forEach((q) => {
+  if (!botFaqs.some((f) => f.q === q)) throw new Error('src/data/thinkbot.json: no FAQ is called "' + q + '". Update the key under "also".');
+});
+const { more, also, same, near } = THINKBOT;
+fs.writeFileSync(path.join(ROOT, 'thinkbot.js'), [
+  '/* GENERATED FILE — do not edit directly. Edit src/thinkbot/match.js and src/data/thinkbot.json, then run: node build.js */',
+  'window.thinkbotBrain = (() => {',
+  read('src', 'thinkbot', 'match.js'),
+  'return thinkbotMatch(' + JSON.stringify({ faq: botFaqs, more, also, same, near }) + ');',
+  '})();',
+  '',
+].join('\n'));
+console.log('Built thinkbot.js — ' + botFaqs.length + ' FAQs.');
 
 // ── sitemap.xml ── generated from PAGES so it never drifts from reality.
 function todayISO() {

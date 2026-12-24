@@ -54,8 +54,8 @@ to service pages.
   `partnerships/start.html`, `engagement-models/body.html`, `contact.html`, JSON-LD.
 - `info@thinklens.in`: general enquiries. `footer.html`, `contact.html`, JSON-LD.
 
-All three are also in `llms.txt`. On 2026-12-19 `thinklens.in` had **no MX records**, so
-none of them could receive mail: check `dig +short MX thinklens.in` before publishing.
+All three are also in `llms.txt` and in thinkbot's answers. `thinklens.in` has had MX records (Cloudflare
+Email Routing) since late Dec 2026; whether each address forwards is not confirmed until a test mail arrives.
 The three form-failure messages in `main.js` still show `thinklensconsulting@gmail.com`
 on purpose, as the last resort when a form breaks; switch them to `hello@` once delivery
 is confirmed. Leave the `FREE_MAIL` list in `main.js` alone (it legitimately lists
@@ -88,7 +88,7 @@ src/
                        Organization/WebSite via @id rather than redefining them).
   styles.css           ALL css  (inlined into <style> on every page)
   main.js              ALL js   (inlined into <script> on every page)
-  partials/shared/     used on every page: body-open, nav, mobile-menu, footer, sticky-cta
+  partials/shared/     used on every page: body-open, nav, mobile-menu, footer, thinkbot
                        + page-top-vis (still line-network backdrop for sub-page heroes — added to
                        every sub-page's partials[] right before its body partial)
   partials/common/     reused by 2+ pages:   trust, cta, contact
@@ -102,6 +102,9 @@ src/
   partials/engagement-models/body.html  /engagement-models/ body
   partials/resources/index.html         /resources/ hub (article cards)
   partials/resources/<slug>/body.html   one body partial per guide article
+  thinkbot/            the helper in the corner: match.js (finds the answer), bot.js (face and
+                       conversation, inlined after main.js), bot.css (inlined after styles.css)
+  data/thinkbot.json   what it knows beyond the FAQs, and other ways people ask them
   404-head.html, 404.css, 404.html   → 404 page (reuses styles.css + main.js)
 build.js               walks PAGES[] → emits 1 index.html per route + sitemap.xml
                        + 404.html (also injects the js-fade boot script + a
@@ -232,8 +235,31 @@ library, and the frames load after the page (the lower ones only as they get nea
 ## Behaviors (all in `src/main.js`, guarded so they no-op when absent)
 
 Nav scroll bg · page transitions (fade in/out via `.js-fade`/`.page-ready`/`.page-leaving`) ·
-scroll progress bar · mobile hamburger menu · sticky "Talk to us" CTA ·
+scroll progress bar · mobile hamburger menu · thinkbot ·
 scroll reveals (`.r`→`.vis`) · 3D objects (`#heroMark`, `.cs-art`, `.svc-art`, `.sh-art`, `#serviceStack`).
+
+## thinkbot (owner's choice, Dec 2026)
+
+The two eyes in the bottom-right corner of every page except `/candidate-tracker/`. It took the place of
+the floating "Talk to us" button, so it always offers "Talk to a person". Written in lowercase: thinkbot.
+The line under the homepage FAQs opens it too (`data-tb-ask`). Keep that FAQ section: thinkbot reads from it,
+and the `FAQPage` data has to match questions people can see.
+
+- **It only repeats the FAQs, word for word, and shows which question it is answering.** No AI, no server.
+  Unsure → it offers the closest questions; nothing close → it says so and hands the question to the
+  contact form. Keep it that way: an invented "yes" is exactly the kind of claim the brief forbids.
+- **The FAQs are read from each page's `FAQPage` JSON-LD at build time**, so there is one copy to edit.
+  `src/data/thinkbot.json` holds the rest: `more` (short answers no FAQ covers, only facts already on the
+  site), `also` (other ways of asking an FAQ; **if you reword an FAQ's question, update its key here or the
+  build stops**), `same` (synonyms) and `near` (tools and certificates we have no FAQ about: never answered
+  outright, so it can't seem to say yes to them).
+- `node build.js` writes `/thinkbot.js` (matcher + data, about 10 KB compressed), loaded only when a visitor
+  reaches for the bot. **Run `npm test` after any FAQ or data change**: it asks the shipped file about 100
+  real-sounding questions, including ones it must refuse. Add the question there when it gets one wrong.
+- Nothing a visitor types is sent anywhere. GA4 gets `thinkbot_open`, `thinkbot_answer` (which FAQ, never
+  the text) and `thinkbot_handover`. The conversation lives in `sessionStorage`, for that tab only.
+- The eyes follow the pointer, the typing or the scroll, and blink while somebody is there. They don't
+  loop: nothing runs when the page is idle, and reduced motion keeps them still.
 
 ## Integrations
 
@@ -260,7 +286,7 @@ scroll reveals (`.r`→`.vis`) · 3D objects (`#heroMark`, `.cs-art`, `.svc-art`
   (so 404 landings are tracked too). Loaded `async`; in the head verbatim, not part
   of the inlined JS. **Conversion events** fire from `main.js`: `generate_lead`
   (Formspree success — enquiry_type/lead_type; also the WhatsApp row), `book_appointment` (Cal.com
-  `bookingSuccessful`), `cta_click` (delegated on `.btn`/`.trust-link`/`.sticky-cta`/
+  `bookingSuccessful`), `cta_click` (delegated on `.btn`/`.trust-link`/
   `.nav-cta`). Every call is guarded (`typeof window.gtag === 'function'`) so the site
   works with GA blocked — keep new events behind the same guard.
 - **Google Search Console** verified — keep `google5ea61d290b4d5cc5.html` in the repo root.

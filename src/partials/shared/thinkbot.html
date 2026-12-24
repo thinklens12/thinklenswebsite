@@ -1,0 +1,25 @@
+<!-- ══════════ THINKBOT ══════════
+     The helper in the corner of every page. Hidden until main.js wakes it, because it does nothing without
+     JS. Code: src/thinkbot/. What it knows: the FAQs plus src/data/thinkbot.json. -->
+<div class="tb" id="thinkbot" hidden>
+  <section class="tb-panel" id="tbPanel" role="dialog" aria-labelledby="tbName" tabindex="-1" hidden>
+    <div class="tb-top">
+      <svg class="tb-eyes" viewBox="0 0 254 156" aria-hidden="true"><g><circle cx="46" cy="110" r="46"/><circle class="p" cx="46" cy="110" r="20"/></g><g><circle cx="176" cy="78" r="78"/><circle class="p" cx="176" cy="78" r="34"/></g></svg>
+      <div>
+        <p class="tb-name" id="tbName">thinkbot</p>
+        <p class="tb-sub">Answers from our FAQs</p>
+      </div>
+      <button type="button" class="tb-x" id="tbClose" aria-label="Close thinkbot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="tb-log" id="tbLog" role="log" aria-label="Conversation" tabindex="0"></div>
+    <form class="tb-form" id="tbForm" autocomplete="off">
+      <input id="tbInput" type="text" maxlength="200" enterkeyhint="send" placeholder="Ask a question" aria-label="Ask a question">
+      <button type="submit" aria-label="Send question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+    </form>
+    <button type="button" class="tb-person" data-tb-go="write">Talk to a person</button>
+  </section>
+  <p class="tb-hi" id="tbHi" aria-hidden="true">Got a question?</p>
+  <button type="button" class="tb-open" id="tbOpen" aria-expanded="false" aria-controls="tbPanel" aria-label="Ask thinkbot a question">
+    <svg class="tb-eyes" viewBox="0 0 254 156" aria-hidden="true"><g><circle cx="46" cy="110" r="46"/><circle class="p" cx="46" cy="110" r="20"/></g><g><circle cx="176" cy="78" r="78"/><circle class="p" cx="176" cy="78" r="34"/></g></svg>
+  </button>
+</div>
