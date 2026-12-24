@@ -498,7 +498,7 @@ button{font-family:inherit}
 }
 /* Press: every button dips a little. `scale` is its own property, so it never fights a hover lift
    or an entrance. Hover movement lives in one block near the end of this file. */
-:is(.btn,.nav-cta,.sticky-cta,.mm-cta,.job-apply,.job-empty-cta,.ap-cta,.ct-cta):active:not(:disabled){scale:.97}
+:is(.btn,.nav-cta,.mm-cta,.job-apply,.job-empty-cta,.ap-cta,.ct-cta):active:not(:disabled){scale:.97}
 .nav-cta:hover{background:var(--accent);box-shadow:0 6px 24px var(--accent-glow)}
 
 /* ── Hamburger toggle (hidden on desktop) ── */
@@ -577,27 +577,6 @@ body.menu-open .mm-cta{opacity:1;transform:none;
 body.menu-open .mm-meta{opacity:1;transition:opacity .22s .17s var(--ease-out)}
 /* Touch-first surface: grow the hit area without changing the type size. */
 .mm-meta a{color:var(--g300);display:inline-block;padding:6px 0}
-
-/* ── Sticky "Talk to us" CTA ── */
-.sticky-cta{
-  position:fixed;right:24px;bottom:24px;z-index:850;
-  display:inline-flex;align-items:center;gap:10px;
-  background:var(--accent-deep);color:#fff;
-  font-size:.85rem;font-weight:600;letter-spacing:.01em;
-  padding:13px 20px;min-height:44px;border-radius:100px;
-  box-shadow:0 10px 34px rgba(0,122,255,.42);
-  opacity:0;visibility:hidden;transform:translateY(20px) scale(.92);
-  transition:opacity .4s var(--ease),transform .4s var(--ease-out),visibility .4s,background .25s,scale .16s var(--ease-out);
-  will-change:transform,opacity;
-}
-.sticky-cta.show{opacity:1;visibility:visible;transform:none}
-.sticky-cta:hover{background:var(--accent)}
-.sticky-cta svg{width:18px;height:18px;stroke:#fff;stroke-width:2;fill:none;flex-shrink:0}
-body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px) scale(.92)}
-@media(max-width:480px){
-  .sticky-cta{right:16px;bottom:16px;padding:14px}
-  .sticky-cta span{display:none}
-}
 
 /* ═══════════ HERO ═══════════ */
 #hero{
@@ -795,7 +774,6 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   .st.live .st-pin > .wrap{width:100%}
 }
 @media(min-width:901px) and (max-width:1080px){.st-body{gap:44px}}
-@media(min-width:901px) and (max-width:1400px){.st-on .sticky-cta{opacity:0;visibility:hidden}} /* it would cover an arrow */
 @media(min-width:901px) and (max-height:830px){
   .st-copy .hm-deck{margin-bottom:16px;font-size:.95rem}
   .st-item{padding:9px 0}
@@ -1188,7 +1166,7 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
    reduced motion. Colour changes stay with each component. */
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
   :is(.btn-primary,.btn-outline,.foot-social a):hover{transform:translateY(-2px)}
-  :is(.sticky-cta.show,.res-card):hover{transform:translateY(-3px)}
+  .res-card:hover{transform:translateY(-3px)}
   :is(.job-apply,.job-empty-cta,.ap-cta,.ct-cta):hover:not(:disabled){transform:translateY(-1px)}
   .btn:not(.btn-chip-host):hover .arrow{transform:translate(3px,-3px)}
   .btn-chip-host:hover:not(:active) .btn-chip{transform:translate(2px,-2px) scale(1.08)}
@@ -2038,6 +2016,99 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   .job::details-content{transition:none}
   .job[open] .job-body{animation:none}
 }
+/* ═══════════ THINKBOT ═══════════ */
+.tb-open{
+  position:fixed;right:24px;bottom:24px;z-index:850;width:64px;height:64px;border-radius:20px;border:0;cursor:pointer;
+  display:grid;place-items:center;background:var(--accent);box-shadow:0 10px 30px rgba(0,0,0,.45);
+  transition:background .25s var(--ease),transform .3s var(--ease-out),scale .16s var(--ease-out),opacity .25s var(--ease),visibility .25s;
+}
+.tb-open:hover{background:var(--accent2)}
+.tb-open:active{scale:.95}
+.tb-eyes{overflow:visible;flex:none}
+.tb-eyes circle{fill:#fff}
+.tb-eyes .p{fill:var(--bg)}
+.tb-open .tb-eyes{width:48px}
+.tb-eyes g{transform-box:fill-box;transform-origin:center}
+.tb-eyes.blink g{animation:tbBlink .22s var(--ease)}
+@keyframes tbBlink{50%{transform:scaleY(.08)}}
+body.menu-open .tb{opacity:0;visibility:hidden}
+/* Small laptops: it tucks into the corner while the services stack is pinned, or it would cover an arrow. */
+@media(min-width:901px) and (max-width:1240px){.st-on .tb-open[aria-expanded="false"]{transform:translate(14px,14px) scale(.6);transform-origin:100% 100%}}
+@media(min-width:561px) and (max-width:1420px){.foot-bottom{padding-right:76px}}   /* and it keeps off the copyright line */
+
+/* One hello, for a visitor who hasn't met it yet */
+.tb-hi{
+  position:fixed;right:100px;bottom:37px;z-index:850;padding:9px 14px;border-radius:12px;pointer-events:none;
+  background:var(--card-hi);border:1px solid var(--border-hi);color:var(--ink);font-size:.88rem;font-weight:500;white-space:nowrap;
+  opacity:0;transform:translateX(8px);transition:opacity .3s var(--ease),transform .4s var(--ease-out);
+}
+.tb-hi.on{opacity:1;transform:none}
+
+.tb-panel{
+  position:fixed;right:24px;bottom:102px;z-index:860;width:392px;height:min(600px,calc(100vh - 190px));
+  display:flex;flex-direction:column;overflow:hidden;border-radius:20px;outline:0;
+  background:var(--surface);border:1px solid var(--border-hi);box-shadow:0 24px 70px rgba(0,0,0,.6);
+  transform-origin:calc(100% - 32px) 100%;opacity:1;transform:none;
+  transition:opacity .2s var(--ease),transform .3s var(--ease-out);
+}
+.tb-panel[hidden]{display:none}
+.tb-panel.away{opacity:0;transform:translateY(10px) scale(.97)}
+.tb-top{display:flex;align-items:center;gap:13px;padding:16px 12px 15px 20px;border-bottom:1px solid var(--border)}
+.tb-top .tb-eyes{width:42px}
+.tb-name{font-family:var(--display);font-weight:800;font-size:1.06rem;letter-spacing:-.02em;line-height:1.25;color:var(--ink)}
+.tb-sub{font-size:.8rem;color:var(--g300);line-height:1.35}
+.tb-x{margin-left:auto;width:44px;height:44px;border:0;border-radius:12px;background:none;color:var(--g300);cursor:pointer;display:grid;place-items:center;transition:color .2s var(--ease),background .2s var(--ease)}
+.tb-x:hover{color:var(--ink);background:var(--card-hi)}
+.tb-panel :is(.tb-x,.tb-form) svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.tb-log{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:20px;display:flex;flex-direction:column;gap:18px;font-size:.95rem;line-height:1.6;color:var(--g200);outline-offset:-3px}
+.tb-log>:first-child{margin-top:auto}
+.tb-me{align-self:flex-end;max-width:85%;padding:9px 14px;border-radius:16px 16px 5px 16px;background:var(--accent-deep);color:#fff;overflow-wrap:anywhere}
+.tb-it{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.tb-it.new,.tb-me.new{animation:tbIn .3s var(--ease-out)}
+@keyframes tbIn{from{opacity:0;transform:translateY(8px)}}
+.tb-faq{font-weight:600;color:var(--ink);line-height:1.45}
+.tb-it a{color:var(--accent3);text-decoration:underline;text-decoration-color:rgba(77,162,255,.4);text-underline-offset:3px;overflow-wrap:anywhere}
+.tb-it a:hover{text-decoration-color:currentColor}
+.tb-src{font-size:.82rem}
+.tb-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.tb-chips button{
+  font-size:.86rem;line-height:1.35;text-align:left;color:var(--g100);background:var(--card-hi);border:1px solid var(--border-hi);
+  border-radius:14px;padding:10px 13px;min-height:44px;cursor:pointer;transition:border-color .2s var(--ease),background .2s var(--ease),scale .16s var(--ease-out);
+}
+.tb-chips button:hover{border-color:var(--accent3)}
+.tb-chips button:active{scale:.98}
+.tb-chips .go{background:var(--accent-deep);border-color:transparent;color:#fff;font-weight:600}
+.tb-chips .go:hover{background:var(--accent)}
+
+.tb-form{display:flex;gap:8px;padding:12px 12px 0;border-top:1px solid var(--border)}
+.tb-form input{
+  flex:1;min-width:0;height:46px;padding:0 15px;border-radius:14px;border:1px solid var(--border-hi);
+  background:var(--bg);color:var(--ink);font:400 1rem var(--body);   /* 16px: anything smaller makes iPhones zoom in */
+}
+.tb-form input::placeholder{color:var(--g400)}
+.tb-form input:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.tb-form button{width:46px;height:46px;flex:none;border:0;border-radius:14px;background:var(--accent-deep);color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .2s var(--ease),scale .16s var(--ease-out)}
+.tb-form button:hover{background:var(--accent)}
+.tb-form button:active{scale:.95}
+.tb-person{align-self:center;min-height:44px;padding:0 14px;border:0;background:none;color:var(--g300);font-size:.84rem;cursor:pointer;transition:color .2s var(--ease)}
+.tb-person:hover{color:var(--ink)}
+
+/* The line under the homepage FAQs that opens it */
+.faq-more{margin-top:22px;text-align:center;color:var(--g300)}
+.faq-more button{min-height:44px;padding:0 4px;border:0;background:none;color:var(--accent3);font:600 1rem var(--body);text-decoration:underline;text-decoration-color:rgba(77,162,255,.4);text-underline-offset:4px;cursor:pointer;transition:text-decoration-color .2s var(--ease)}
+.faq-more button:hover{text-decoration-color:currentColor}
+
+/* Phones: a sheet over the page. bot.js keeps it above the keyboard with --tb-b and --tb-h. */
+@media(max-width:560px){
+  .tb-open{right:16px;bottom:16px;width:58px;height:58px;border-radius:18px}
+  .tb-open .tb-eyes{width:44px}
+  .tb-hi{display:none}
+  .tb-panel{left:8px;right:8px;bottom:calc(8px + var(--tb-b,0px));width:auto;height:min(620px,calc(var(--tb-h,100svh) - 76px));transform-origin:100% 100%}
+  .tb.typing .tb-panel{height:calc(var(--tb-h,100svh) - 16px)}
+}
+@media(max-height:560px) and (min-width:561px){.tb-panel{height:calc(100vh - 118px);bottom:102px}}
+@media print{.tb{display:none}}
 </style>
 </head>
 <body>
@@ -2421,6 +2492,8 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
         </div>
       </details>
     </div>
+    <!-- bot.js shows this and opens the chat; without JS there is no chat to offer -->
+    <p class="faq-more" data-tb-ask hidden>Don't see yours? <button type="button">Ask thinkbot</button></p>
   </div>
 </section>
 
@@ -2590,11 +2663,31 @@ body.menu-open .sticky-cta{opacity:0;visibility:hidden;transform:translateY(20px
   </div>
 </footer>
 
-<!-- ══════════ STICKY CTA ══════════ -->
-<a href="#contact" class="sticky-cta" id="stickyCta" aria-label="Talk to us — go to contact">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-  <span>Talk to us</span>
-</a>
+<!-- ══════════ THINKBOT ══════════
+     The helper in the corner of every page. Hidden until main.js wakes it, because it does nothing without
+     JS. Code: src/thinkbot/. What it knows: the FAQs plus src/data/thinkbot.json. -->
+<div class="tb" id="thinkbot" hidden>
+  <section class="tb-panel" id="tbPanel" role="dialog" aria-labelledby="tbName" tabindex="-1" hidden>
+    <div class="tb-top">
+      <svg class="tb-eyes" viewBox="0 0 254 156" aria-hidden="true"><g><circle cx="46" cy="110" r="46"/><circle class="p" cx="46" cy="110" r="20"/></g><g><circle cx="176" cy="78" r="78"/><circle class="p" cx="176" cy="78" r="34"/></g></svg>
+      <div>
+        <p class="tb-name" id="tbName">thinkbot</p>
+        <p class="tb-sub">Answers from our FAQs</p>
+      </div>
+      <button type="button" class="tb-x" id="tbClose" aria-label="Close thinkbot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="tb-log" id="tbLog" role="log" aria-label="Conversation" tabindex="0"></div>
+    <form class="tb-form" id="tbForm" autocomplete="off">
+      <input id="tbInput" type="text" maxlength="200" enterkeyhint="send" placeholder="Ask a question" aria-label="Ask a question">
+      <button type="submit" aria-label="Send question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+    </form>
+    <button type="button" class="tb-person" data-tb-go="write">Talk to a person</button>
+  </section>
+  <p class="tb-hi" id="tbHi" aria-hidden="true">Got a question?</p>
+  <button type="button" class="tb-open" id="tbOpen" aria-expanded="false" aria-controls="tbPanel" aria-label="Ask thinkbot a question">
+    <svg class="tb-eyes" viewBox="0 0 254 156" aria-hidden="true"><g><circle cx="46" cy="110" r="46"/><circle class="p" cx="46" cy="110" r="20"/></g><g><circle cx="176" cy="78" r="78"/><circle class="p" cx="176" cy="78" r="34"/></g></svg>
+  </button>
+</div>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
 
@@ -2733,22 +2826,6 @@ document.addEventListener('DOMContentLoaded', function() {
     window.addEventListener('resize', () => {
       if (window.innerWidth > 900) closeMenu();
     });
-  }
-
-  /* ── Sticky "Talk to us" CTA — appears past hero, hides over contact ── */
-  const sticky = document.getElementById('stickyCta');
-  const heroSec = document.getElementById('hero');
-  const contactSec = document.getElementById('contact');
-  if (sticky && heroSec && contactSec) {
-    const updateSticky = () => {
-      const heroPassed = heroSec.getBoundingClientRect().bottom < 0;
-      const cr = contactSec.getBoundingClientRect();
-      const contactInView = cr.top < window.innerHeight && cr.bottom > 0;
-      sticky.classList.toggle('show', heroPassed && !contactInView);
-    };
-    window.addEventListener('scroll', updateSticky, {passive:true});
-    window.addEventListener('resize', updateSticky, {passive:true});
-    updateSticky();
   }
 
   /* ── Scroll reveal (.r → .vis) ── */
@@ -3172,7 +3249,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   /* ── CTA click tracking (delegated) ── */
   document.addEventListener('click', (e) => {
-    const cta = e.target.closest('a.btn, .trust-link, .sticky-cta, .nav-cta');
+    const cta = e.target.closest('a.btn, .trust-link, .nav-cta');
     if (!cta) return;
     track('cta_click', { label: (cta.textContent || '').trim().slice(0, 60) });
   });
@@ -3513,6 +3590,217 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     });
   })();
+});
+/* thinkbot's face and conversation. The answers come from match.js; nothing a visitor types leaves the page. */
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), root = $('thinkbot');
+  if (!root) return;
+  const panel = $('tbPanel'), log = $('tbLog'), form = $('tbForm'), input = $('tbInput'), opener = $('tbOpen'), hi = $('tbHi');
+  const still = matchMedia('(prefers-reduced-motion: reduce)'), mouse = matchMedia('(hover:hover) and (pointer:fine)'), phone = matchMedia('(max-width:560px)');
+  const page = location.pathname.replace(/index\.html$/, '');
+  const track = (name, params) => { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); };
+  root.hidden = false;
+
+  // This tab only: the conversation follows the visitor from page to page and is gone when the tab closes.
+  let state = { open: false, log: [] };
+  try { state = { ...state, ...JSON.parse(sessionStorage.getItem('thinkbot') || '{}') }; } catch (_) { /* private mode */ }
+  const save = () => { try { sessionStorage.setItem('thinkbot', JSON.stringify({ ...state, log: state.log.slice(-24) })); } catch (_) { /* private mode */ } };
+
+  /* ── What it knows: loaded on first interest, not with the page ── */
+  let brain;
+  const wake = () => brain || (brain = new Promise((ok, no) => {
+    const s = document.createElement('script');
+    s.src = '/thinkbot.js'; s.onload = () => window.thinkbotBrain ? ok(window.thinkbotBrain) : no(); s.onerror = no;
+    document.head.append(s);
+  }).catch((e) => { brain = null; throw e; }));
+  ['pointerenter', 'focus'].forEach((ev) => opener.addEventListener(ev, () => wake().catch(() => {}), { once: true }));
+
+  /* ── The eyes ── they look at the pointer, at what is being typed, and the way the page scrolls. */
+  const faces = [...root.querySelectorAll('.tb-eyes')].map((svg) => ({ svg, eyes: [...svg.querySelectorAll('g')].map((g) => {
+    const [ball, pupil] = g.children; return { pupil, x: +ball.getAttribute('cx'), y: +ball.getAttribute('cy'), r: +ball.getAttribute('r'), px: .3, py: -.34 };
+  }) }));
+  const rest = [.3, -.34];                       // up and to the right: thinking
+  let target = null, raf = 0, last = 0, blinked = 0, back;
+  const draw = () => faces.forEach((f) => f.eyes.forEach((e) => { e.pupil.setAttribute('cx', (e.x + e.px * e.r).toFixed(1)); e.pupil.setAttribute('cy', (e.y + e.py * e.r).toFixed(1)); }));
+  draw();
+  const step = (t) => {
+    const ease = still.matches ? 1 : 1 - Math.exp(-Math.min(.05, (t - last) / 1000 || .016) * 13);
+    let moving = false; last = t; raf = 0;
+    faces.forEach((f) => {
+      const box = target && target.at ? f.svg.getBoundingClientRect() : null;
+      if (box && !box.width) return;
+      f.eyes.forEach((e) => {
+        let [gx, gy] = target && target.dir || rest;
+        if (box) {
+          const k = box.width / 254, dx = target.at[0] - box.left - e.x * k, dy = target.at[1] - box.top - e.y * k, far = Math.hypot(dx, dy) || 1, m = .46 * Math.min(1, far / (e.r * k));
+          gx = dx / far * m; gy = dy / far * m;
+        }
+        e.px += (gx - e.px) * ease; e.py += (gy - e.py) * ease;
+        if (Math.abs(gx - e.px) + Math.abs(gy - e.py) > .004) moving = true;
+      });
+    });
+    draw();
+    if (moving) raf = requestAnimationFrame(step);
+  };
+  const look = (to, ms) => {
+    if (still.matches) return;
+    target = to; clearTimeout(back);
+    if (ms) back = setTimeout(() => look(null), ms);
+    if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); }
+  };
+  const blink = () => {
+    if (still.matches) return;
+    blinked = performance.now();
+    faces.forEach(({ svg }) => { svg.classList.remove('blink'); void svg.getBoundingClientRect(); svg.classList.add('blink'); });
+  };
+  root.addEventListener('animationend', (e) => { const s = e.target.closest('.tb-eyes'); if (s) s.classList.remove('blink'); });
+  let pause = 0, gap = 5000;                     // while it watches the keyboard it ignores the mouse
+  document.addEventListener('pointermove', (e) => {
+    const now = performance.now();
+    if (e.pointerType !== 'mouse' || now < pause) return;
+    look({ at: [e.clientX, e.clientY] });
+    if (now - blinked > gap) { blink(); gap = 5000 + Math.random() * 5000; }   // blinks only while somebody is there
+  }, { passive: true });
+  let from = scrollY;
+  addEventListener('scroll', () => { if (mouse.matches) return; const d = scrollY - from; from = scrollY; if (Math.abs(d) > 2) look({ dir: [0, d > 0 ? .44 : -.44] }, 500); }, { passive: true });
+  opener.addEventListener('pointerenter', blink);
+
+  /* ── Writing the conversation ── everything goes in as text, never as HTML. */
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+  const rich = (text) => {                       // email addresses and the phone number become links
+    const p = el('p');
+    text.split(/([\w.]+@[\w.]+\.\w+|\+\d[\d ]{8,}\d)/).forEach((bit, i) => {
+      if (i % 2) { const a = el('a', '', bit); a.href = bit.includes('@') ? 'mailto:' + bit : 'tel:' + bit.replace(/ /g, ''); p.append(a); } else p.append(bit);
+    });
+    return p;
+  };
+  const chips = (list) => { const box = el('div', 'tb-chips'); list.forEach(([text, run, cls]) => { const b = el('button', cls || '', text); b.type = 'button'; b.onclick = run; box.append(b); }); return box; };
+  const links = (list, question) => chips(list.map(([text, to], i) => [text, () => go(to, question), i ? '' : 'go']));
+  const faqChips = (ix, list) => chips(list.map((it) => [it.q, () => ask(it.q)]));
+  const starters = (ix) => {
+    const own = ix.items.filter((it) => !it.extra && it.p === page && page !== '/').slice(0, 2);
+    const usual = ['What does Thinklens do?', 'How are engagements priced — T&M, Fixed-Scope, or retainer?', 'How quickly can you start on a new engagement?', 'Do you work as a sub-contractor under our MSA?'];
+    return own.concat(usual.map((q) => ix.items.find((it) => it.q === q)).filter(Boolean)).slice(0, 4);
+  };
+
+  // One entry: { me } what the visitor asked, or { kind, ids, me } what it answered. Saved as ids, drawn from the data.
+  const paint = (ix, m, fresh) => {
+    if (m.me) log.append(el('div', 'tb-me' + (fresh ? ' new' : ''), m.me));
+    const box = el('div', 'tb-it' + (fresh ? ' new' : '')), items = m.ids.map((id) => ix.items.find((it) => it.id === id)).filter(Boolean), it = items[0];
+    if (m.kind === 'answer' && it) {
+      if (it.q && it.q !== m.me) box.append(el('p', 'tb-faq', it.q));       // always shows which question it is answering
+      box.append(rich(it.a));
+      if (it.links) box.append(links(it.links, ''));
+      if (it.p) {
+        const src = el('p', 'tb-src'), a = el('a', '', 'From ' + it.t); a.href = it.p === page ? '#faq' : it.p + '#faq'; src.append(a); box.append(src);
+        const asked = new Set(state.log.flatMap((x) => x.ids)), next = ix.items.filter((o) => o.p === it.p && !asked.has(o.id)).slice(0, 2);
+        if (next.length && fresh) box.append(faqChips(ix, next));
+      }
+    } else if (m.kind === 'maybe' && items.length) {
+      box.append(el('p', '', "I don't have an exact answer to that. Is it one of these?"), faqChips(ix, items), links([['None of these, ask the team', 'write']], m.me));
+      box.lastChild.firstChild.className = '';
+    } else {
+      box.append(el('p', '', "That isn't in our FAQs, and I'd rather not guess. The team can answer it."), links([['Send this question', 'write'], ['Book a call', 'call']], m.me));
+    }
+    log.append(box);
+    return box;
+  };
+  const welcome = (ix) => { const box = el('div', 'tb-it'); box.append(el('p', '', "Hello, I'm thinkbot. Ask me anything about working with Thinklens."), faqChips(ix, starters(ix))); log.append(box); };
+  const broken = () => { log.textContent = ''; const box = el('div', 'tb-it'); box.append(el('p', '', "I can't load the FAQs right now. You can still reach the team."), links([['Write to us', 'write'], ['Book a call', 'call']], '')); log.append(box); };
+
+  let drawn = false;
+  const show = () => wake().then((ix) => { if (!drawn) { drawn = true; log.textContent = ''; welcome(ix); state.log.forEach((m) => paint(ix, m)); log.scrollTop = log.scrollHeight; } return ix; }, broken);
+
+  const ask = (text) => show().then((ix) => {
+    if (!ix) return;
+    const r = ix.ask(text, page), m = { me: text, kind: r.kind, ids: r.items.map((it) => it.id) };
+    if (log.contains(document.activeElement)) (mouse.matches ? input : log).focus({ preventScroll: true });   // the button they pressed is about to go
+    log.querySelectorAll('.tb-chips').forEach((c) => { if (!c.querySelector('.go')) c.remove(); });   // old suggestions have done their job
+    state.log.push(m); save();
+    const box = paint(ix, m, true), mine = box.previousElementSibling;
+    log.scrollTo({ top: Math.min(mine.offsetTop - log.offsetTop - 16, log.scrollHeight), behavior: still.matches ? 'auto' : 'smooth' });
+    blink();
+    track('thinkbot_answer', { result: r.kind, faq: r.items[0] ? (r.items[0].q || r.items[0].id).slice(0, 90) : 'none' });   // which FAQ, never what was typed
+  });
+  form.addEventListener('submit', (e) => { e.preventDefault(); const text = input.value.trim(); if (!text) { input.focus(); return; } input.value = ''; ask(text); });
+  input.addEventListener('input', () => {        // reads along
+    const b = input.getBoundingClientRect(); pause = performance.now() + 1200;
+    look({ at: [b.left + 16 + Math.min(b.width - 32, input.value.length * 8.2), b.top + 20] }, 1200);
+  });
+
+  /* ── Handing over to a person ── opens the right row of the contact section, with the question filled in. */
+  const deliver = (where, question) => {
+    const sec = $('contact'), row = where === 'call' ? $('callRow') : $('contactForm') && $('contactForm').closest('details');
+    if (!sec || !row) return false;
+    row.open = true;
+    const msg = $('fmessage');
+    if (where === 'write' && question && msg && !msg.value) msg.value = question;
+    row.scrollIntoView({ block: 'start', behavior: still.matches ? 'auto' : 'smooth' });
+    // Once the row has opened. On a phone the keyboard would cover the form, so only the row gets focus there.
+    setTimeout(() => (where === 'write' && mouse.matches ? $('fname') : row.querySelector('summary')).focus({ preventScroll: true }), 120);
+    return true;
+  };
+  const go = (to, question) => {
+    if (to[0] === '/') { if (phone.matches) state.open = false; save(); location.href = to; return; }
+    track('thinkbot_handover', { to });
+    close(true);
+    if (deliver(to, question)) return;
+    try { sessionStorage.setItem('thinkbot-go', JSON.stringify([to, question || ''])); } catch (_) { /* private mode */ }
+    location.href = '/#contact';
+  };
+  try { const next = JSON.parse(sessionStorage.getItem('thinkbot-go')); if (next && $('contact')) { sessionStorage.removeItem('thinkbot-go'); setTimeout(() => deliver(...next), 400); } } catch (_) { /* private mode */ }
+  root.querySelector('[data-tb-go]').onclick = () => go('write', '');
+
+  /* ── Opening and closing ── */
+  let hiding, caller = opener;                   // focus goes back to whichever button opened it
+  const open = (quiet) => {
+    clearTimeout(hiding);
+    panel.hidden = false; hi.classList.remove('on'); state.open = true; save();
+    try { localStorage.setItem('thinkbot-met', '1'); } catch (_) { /* private mode */ }
+    opener.setAttribute('aria-expanded', 'true'); opener.setAttribute('aria-label', 'Close thinkbot');
+    if (!quiet) { panel.classList.add('away'); void panel.offsetWidth; blink(); track('thinkbot_open'); }
+    panel.classList.remove('away');
+    show();
+    if (!quiet) (mouse.matches ? input : panel).focus({ preventScroll: true });   // on a phone the keyboard waits until they tap
+  };
+  const close = (quiet) => {
+    if (panel.hidden) return;
+    state.open = false; save();
+    opener.setAttribute('aria-expanded', 'false'); opener.setAttribute('aria-label', 'Ask thinkbot a question');
+    if (!quiet || panel.contains(document.activeElement)) caller.focus({ preventScroll: true });
+    panel.classList.add('away'); hiding = setTimeout(() => { panel.hidden = true; }, 220);
+  };
+  opener.onclick = () => { if (state.open) return close(); caller = opener; open(); };
+  document.querySelectorAll('[data-tb-ask]').forEach((line) => {
+    const b = line.querySelector('button');
+    line.hidden = false;
+    b.addEventListener('pointerenter', () => wake().catch(() => {}), { once: true });
+    b.onclick = () => { caller = b; if (state.open) input.focus({ preventScroll: true }); else open(); };
+  });
+  $('tbClose').onclick = () => close();
+  root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && state.open) { e.stopPropagation(); close(); } });
+  panel.addEventListener('click', (e) => { if (e.target.closest('a') && phone.matches) close(true); });   // so they can see where the link went
+  if (state.open && !phone.matches) open(true); else state.open = false;
+
+  // Phones: stay above the keyboard.
+  const vv = window.visualViewport;
+  if (vv) {
+    const fit = () => {
+      const below = Math.max(0, innerHeight - vv.height - vv.offsetTop);
+      root.style.setProperty('--tb-b', below + 'px'); root.style.setProperty('--tb-h', vv.height + 'px');
+      root.classList.toggle('typing', below > 120);
+    };
+    vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); fit();
+  }
+
+  // Say hello once, to a visitor who has never opened it.
+  let met = true; try { met = !!localStorage.getItem('thinkbot-met'); } catch (_) { /* private mode */ }
+  if (!met && mouse.matches && !state.open) setTimeout(() => {
+    if (state.open) return;
+    hi.classList.add('on'); blink();
+    try { localStorage.setItem('thinkbot-met', '1'); } catch (_) { /* private mode */ }
+    setTimeout(() => hi.classList.remove('on'), 6000);
+  }, 3500);
 });
 </script>
 </body>

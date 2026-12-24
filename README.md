@@ -29,7 +29,7 @@ src/
     cta.html             mid-page call-to-action
     contact.html         contact form
     footer.html          footer + LinkedIn
-    sticky-cta.html      floating "Talk to us" button
+    thinkbot.html        the helper in the corner (code in src/thinkbot/)
 build.js                 assembles src/ -> index.html (zero dependencies)
 package.json             `npm run build` -> node build.js
 index.html               GENERATED — do not edit by hand
