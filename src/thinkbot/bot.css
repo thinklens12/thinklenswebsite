@@ -38,7 +38,6 @@ body.menu-open .tb{opacity:0;visibility:hidden}
 .tb-top{display:flex;align-items:center;gap:13px;padding:16px 12px 15px 20px;border-bottom:1px solid var(--border)}
 .tb-top .tb-eyes{width:42px}
 .tb-name{font-family:var(--display);font-weight:800;font-size:1.06rem;letter-spacing:-.02em;line-height:1.25;color:var(--ink)}
-.tb-sub{font-size:.8rem;color:var(--g300);line-height:1.35}
 .tb-x{margin-left:auto;width:44px;height:44px;border:0;border-radius:12px;background:none;color:var(--g300);cursor:pointer;display:grid;place-items:center;transition:color .2s var(--ease),background .2s var(--ease)}
 .tb-x:hover{color:var(--ink);background:var(--card-hi)}
 .tb-panel :is(.tb-x,.tb-form) svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -62,6 +61,12 @@ body.menu-open .tb{opacity:0;visibility:hidden}
 .tb-chips button:active{scale:.98}
 .tb-chips .go{background:var(--accent-deep);border-color:transparent;color:#fff;font-weight:600}
 .tb-chips .go:hover{background:var(--accent)}
+.tb-reach{width:100%;margin:4px 0 6px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.tb-reach p{width:100%}
+.tb-reach span{font-size:.86rem;color:var(--g300)}
+.tb-it .tb-mail{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:14px;background:var(--accent-deep);color:#fff;font-size:.9rem;font-weight:600;text-decoration:none;transition:background .2s var(--ease),scale .16s var(--ease-out)}
+.tb-mail:hover{background:var(--accent)}
+.tb-mail:active{scale:.98}
 
 .tb-form{display:flex;gap:8px;padding:12px 12px 0;border-top:1px solid var(--border)}
 .tb-form input{

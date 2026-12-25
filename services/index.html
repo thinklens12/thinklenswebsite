@@ -1865,7 +1865,6 @@ body.menu-open .tb{opacity:0;visibility:hidden}
 .tb-top{display:flex;align-items:center;gap:13px;padding:16px 12px 15px 20px;border-bottom:1px solid var(--border)}
 .tb-top .tb-eyes{width:42px}
 .tb-name{font-family:var(--display);font-weight:800;font-size:1.06rem;letter-spacing:-.02em;line-height:1.25;color:var(--ink)}
-.tb-sub{font-size:.8rem;color:var(--g300);line-height:1.35}
 .tb-x{margin-left:auto;width:44px;height:44px;border:0;border-radius:12px;background:none;color:var(--g300);cursor:pointer;display:grid;place-items:center;transition:color .2s var(--ease),background .2s var(--ease)}
 .tb-x:hover{color:var(--ink);background:var(--card-hi)}
 .tb-panel :is(.tb-x,.tb-form) svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -1889,6 +1888,12 @@ body.menu-open .tb{opacity:0;visibility:hidden}
 .tb-chips button:active{scale:.98}
 .tb-chips .go{background:var(--accent-deep);border-color:transparent;color:#fff;font-weight:600}
 .tb-chips .go:hover{background:var(--accent)}
+.tb-reach{width:100%;margin:4px 0 6px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.tb-reach p{width:100%}
+.tb-reach span{font-size:.86rem;color:var(--g300)}
+.tb-it .tb-mail{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:14px;background:var(--accent-deep);color:#fff;font-size:.9rem;font-weight:600;text-decoration:none;transition:background .2s var(--ease),scale .16s var(--ease-out)}
+.tb-mail:hover{background:var(--accent)}
+.tb-mail:active{scale:.98}
 
 .tb-form{display:flex;gap:8px;padding:12px 12px 0;border-top:1px solid var(--border)}
 .tb-form input{
@@ -2309,10 +2314,7 @@ body.menu-open .tb{opacity:0;visibility:hidden}
   <section class="tb-panel" id="tbPanel" role="dialog" aria-labelledby="tbName" tabindex="-1" hidden>
     <div class="tb-top">
       <svg class="tb-eyes" viewBox="0 0 254 156" aria-hidden="true"><g><circle cx="46" cy="110" r="46"/><circle class="p" cx="46" cy="110" r="20"/></g><g><circle cx="176" cy="78" r="78"/><circle class="p" cx="176" cy="78" r="34"/></g></svg>
-      <div>
-        <p class="tb-name" id="tbName">thinkbot</p>
-        <p class="tb-sub">Answers from our FAQs</p>
-      </div>
+      <p class="tb-name" id="tbName">thinkbot</p>
       <button type="button" class="tb-x" id="tbClose" aria-label="Close thinkbot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <div class="tb-log" id="tbLog" role="log" aria-label="Conversation" tabindex="0"></div>
@@ -3316,6 +3318,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const chips = (list) => { const box = el('div', 'tb-chips'); list.forEach(([text, run, cls]) => { const b = el('button', cls || '', text); b.type = 'button'; b.onclick = run; box.append(b); }); return box; };
   const links = (list, question) => chips(list.map(([text, to], i) => [text, () => go(to, question), i ? '' : 'go']));
   const faqChips = (ix, list) => chips(list.map((it) => [it.q, () => ask(it.q)]));
+  const MAIL = 'hello@thinklens.in';
+  const reach = () => {                          // ends every answer. The address is written out too: not everyone has a mail app set up
+    const box = el('div', 'tb-reach'), a = el('a', 'tb-mail', 'Contact us');
+    a.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Enquiry from the Thinklens website');
+    a.onclick = () => track('thinkbot_handover', { to: 'email' });
+    box.append(el('p', '', 'To know more, please reach us.'), a, el('span', '', MAIL));
+    return box;
+  };
   const starters = (ix) => {
     const own = ix.items.filter((it) => !it.extra && it.p === page && page !== '/').slice(0, 2);
     const usual = ['What does Thinklens do?', 'How are engagements priced — T&M, Fixed-Scope, or retainer?', 'How quickly can you start on a new engagement?', 'Do you work as a sub-contractor under our MSA?'];
@@ -3330,11 +3340,15 @@ document.addEventListener('DOMContentLoaded', () => {
       if (it.q && it.q !== m.me) box.append(el('p', 'tb-faq', it.q));       // always shows which question it is answering
       box.append(rich(it.a));
       if (it.links) box.append(links(it.links, ''));
+      let next = [];
       if (it.p) {
         const src = el('p', 'tb-src'), a = el('a', '', 'From ' + it.t); a.href = it.p === page ? '#faq' : it.p + '#faq'; src.append(a); box.append(src);
-        const asked = new Set(state.log.flatMap((x) => x.ids)), next = ix.items.filter((o) => o.p === it.p && !asked.has(o.id)).slice(0, 2);
-        if (next.length && fresh) box.append(faqChips(ix, next));
+        const asked = new Set(state.log.flatMap((x) => x.ids));
+        if (fresh) next = ix.items.filter((o) => o.p === it.p && !asked.has(o.id)).slice(0, 2);
       }
+      const greeting = it.whole && it.id !== 'who', offered = (it.links || []).some(([, to]) => to === 'write' || to === 'call');
+      if (!greeting && !offered) box.append(reach());   // "Hello" doesn't need it, and some answers are the contact details
+      if (next.length) box.append(faqChips(ix, next));  // after the button, so a long answer can't push it out of sight
     } else if (m.kind === 'maybe' && items.length) {
       box.append(el('p', '', "I don't have an exact answer to that. Is it one of these?"), faqChips(ix, items), links([['None of these, ask the team', 'write']], m.me));
       box.lastChild.firstChild.className = '';
@@ -3348,12 +3362,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const broken = () => { log.textContent = ''; const box = el('div', 'tb-it'); box.append(el('p', '', "I can't load the FAQs right now. You can still reach the team."), links([['Write to us', 'write'], ['Book a call', 'call']], '')); log.append(box); };
 
   let drawn = false;
-  const show = () => wake().then((ix) => { if (!drawn) { drawn = true; log.textContent = ''; welcome(ix); state.log.forEach((m) => paint(ix, m)); log.scrollTop = log.scrollHeight; } return ix; }, broken);
+  const show = () => wake().then((ix) => { if (!drawn) { drawn = true; log.textContent = ''; welcome(ix); state.log.forEach((m) => paint(ix, m)); [...log.querySelectorAll('.tb-reach')].slice(0, -1).forEach((r) => r.remove()); log.scrollTop = log.scrollHeight; } return ix; }, broken);
 
   const ask = (text) => show().then((ix) => {
     if (!ix) return;
     const r = ix.ask(text, page), m = { me: text, kind: r.kind, ids: r.items.map((it) => it.id) };
     if (log.contains(document.activeElement)) (mouse.matches ? input : log).focus({ preventScroll: true });   // the button they pressed is about to go
+    log.querySelectorAll('.tb-reach').forEach((r) => r.remove());   // only the latest answer carries it
     log.querySelectorAll('.tb-chips').forEach((c) => { if (!c.querySelector('.go')) c.remove(); });   // old suggestions have done their job
     state.log.push(m); save();
     const box = paint(ix, m, true), mine = box.previousElementSibling;
@@ -3418,7 +3433,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   $('tbClose').onclick = () => close();
   root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && state.open) { e.stopPropagation(); close(); } });
-  panel.addEventListener('click', (e) => { if (e.target.closest('a') && phone.matches) close(true); });   // so they can see where the link went
+  panel.addEventListener('click', (e) => { const a = e.target.closest('a'); if (a && phone.matches && !/^(mailto|tel):/.test(a.href)) close(true); });   // so they can see where the link went
   if (state.open && !phone.matches) open(true); else state.open = false;
 
   // Phones: stay above the keyboard.
