@@ -256,6 +256,10 @@ and the `FAQPage` data has to match questions people can see.
 - `node build.js` writes `/thinkbot.js` (matcher + data, about 10 KB compressed), loaded only when a visitor
   reaches for the bot. **Run `npm test` after any FAQ or data change**: it asks the shipped file about 100
   real-sounding questions, including ones it must refuse. Add the question there when it gets one wrong.
+- Every answer ends with "To know more, please reach us." and a button that emails `hello@thinklens.in`
+  (`reach()` in `bot.js`; owner's request). Only the latest answer shows it; greetings and answers that
+  already offer a contact button don't. **The domain is `.in`:
+  `thinklens.com` had no mail records on 2026-12-25, so mail sent there would not arrive.**
 - Nothing a visitor types is sent anywhere. GA4 gets `thinkbot_open`, `thinkbot_answer` (which FAQ, never
   the text) and `thinkbot_handover`. The conversation lives in `sessionStorage`, for that tab only.
 - The eyes follow the pointer, the typing or the scroll, and blink while somebody is there. They don't

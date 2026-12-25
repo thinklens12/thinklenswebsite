@@ -84,6 +84,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const chips = (list) => { const box = el('div', 'tb-chips'); list.forEach(([text, run, cls]) => { const b = el('button', cls || '', text); b.type = 'button'; b.onclick = run; box.append(b); }); return box; };
   const links = (list, question) => chips(list.map(([text, to], i) => [text, () => go(to, question), i ? '' : 'go']));
   const faqChips = (ix, list) => chips(list.map((it) => [it.q, () => ask(it.q)]));
+  const MAIL = 'hello@thinklens.in';
+  const reach = () => {                          // ends every answer. The address is written out too: not everyone has a mail app set up
+    const box = el('div', 'tb-reach'), a = el('a', 'tb-mail', 'Contact us');
+    a.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Enquiry from the Thinklens website');
+    a.onclick = () => track('thinkbot_handover', { to: 'email' });
+    box.append(el('p', '', 'To know more, please reach us.'), a, el('span', '', MAIL));
+    return box;
+  };
   const starters = (ix) => {
     const own = ix.items.filter((it) => !it.extra && it.p === page && page !== '/').slice(0, 2);
     const usual = ['What does Thinklens do?', 'How are engagements priced — T&M, Fixed-Scope, or retainer?', 'How quickly can you start on a new engagement?', 'Do you work as a sub-contractor under our MSA?'];
@@ -98,11 +106,15 @@ document.addEventListener('DOMContentLoaded', () => {
       if (it.q && it.q !== m.me) box.append(el('p', 'tb-faq', it.q));       // always shows which question it is answering
       box.append(rich(it.a));
       if (it.links) box.append(links(it.links, ''));
+      let next = [];
       if (it.p) {
         const src = el('p', 'tb-src'), a = el('a', '', 'From ' + it.t); a.href = it.p === page ? '#faq' : it.p + '#faq'; src.append(a); box.append(src);
-        const asked = new Set(state.log.flatMap((x) => x.ids)), next = ix.items.filter((o) => o.p === it.p && !asked.has(o.id)).slice(0, 2);
-        if (next.length && fresh) box.append(faqChips(ix, next));
+        const asked = new Set(state.log.flatMap((x) => x.ids));
+        if (fresh) next = ix.items.filter((o) => o.p === it.p && !asked.has(o.id)).slice(0, 2);
       }
+      const greeting = it.whole && it.id !== 'who', offered = (it.links || []).some(([, to]) => to === 'write' || to === 'call');
+      if (!greeting && !offered) box.append(reach());   // "Hello" doesn't need it, and some answers are the contact details
+      if (next.length) box.append(faqChips(ix, next));  // after the button, so a long answer can't push it out of sight
     } else if (m.kind === 'maybe' && items.length) {
       box.append(el('p', '', "I don't have an exact answer to that. Is it one of these?"), faqChips(ix, items), links([['None of these, ask the team', 'write']], m.me));
       box.lastChild.firstChild.className = '';
@@ -116,12 +128,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const broken = () => { log.textContent = ''; const box = el('div', 'tb-it'); box.append(el('p', '', "I can't load the FAQs right now. You can still reach the team."), links([['Write to us', 'write'], ['Book a call', 'call']], '')); log.append(box); };
 
   let drawn = false;
-  const show = () => wake().then((ix) => { if (!drawn) { drawn = true; log.textContent = ''; welcome(ix); state.log.forEach((m) => paint(ix, m)); log.scrollTop = log.scrollHeight; } return ix; }, broken);
+  const show = () => wake().then((ix) => { if (!drawn) { drawn = true; log.textContent = ''; welcome(ix); state.log.forEach((m) => paint(ix, m)); [...log.querySelectorAll('.tb-reach')].slice(0, -1).forEach((r) => r.remove()); log.scrollTop = log.scrollHeight; } return ix; }, broken);
 
   const ask = (text) => show().then((ix) => {
     if (!ix) return;
     const r = ix.ask(text, page), m = { me: text, kind: r.kind, ids: r.items.map((it) => it.id) };
     if (log.contains(document.activeElement)) (mouse.matches ? input : log).focus({ preventScroll: true });   // the button they pressed is about to go
+    log.querySelectorAll('.tb-reach').forEach((r) => r.remove());   // only the latest answer carries it
     log.querySelectorAll('.tb-chips').forEach((c) => { if (!c.querySelector('.go')) c.remove(); });   // old suggestions have done their job
     state.log.push(m); save();
     const box = paint(ix, m, true), mine = box.previousElementSibling;
@@ -186,7 +199,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   $('tbClose').onclick = () => close();
   root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && state.open) { e.stopPropagation(); close(); } });
-  panel.addEventListener('click', (e) => { if (e.target.closest('a') && phone.matches) close(true); });   // so they can see where the link went
+  panel.addEventListener('click', (e) => { const a = e.target.closest('a'); if (a && phone.matches && !/^(mailto|tel):/.test(a.href)) close(true); });   // so they can see where the link went
   if (state.open && !phone.matches) open(true); else state.open = false;
 
   // Phones: stay above the keyboard.

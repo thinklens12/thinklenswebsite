@@ -37,7 +37,7 @@
       "links": [["Browse the guides", "/resources/"]] },
     { "id": "partner", "q": "How do partnerships work?", "say": ["partnership", "become a partner", "partner with you", "how do partnerships work", "we are a consulting firm", "we are a staffing agency", "consulting partner", "offshore partner"],
       "a": "We work directly with enterprises, through consulting partners, and as an offshore delivery partner. The Partnerships page explains each one and what to send us first.",
-      "links": [["See Partnerships", "/partnerships/"], ["Write to us", "write"]] }
+      "links": [["See Partnerships", "/partnerships/"]] }
   ],
   "also": {
     "Who does the work?": ["who will work on my project", "who is the founder", "who runs thinklens", "how big is your team", "team size", "how many people", "how many employees", "how many consultants do you have", "who is on the team", "is the founder involved", "who will be doing the work", "who will do the work"],
