@@ -90,6 +90,16 @@
 <!-- Self-hosted fonts (defined in the inlined <style>); preload the above-the-fold woff2 -->
 <link rel="preload" href="/fonts/plusjakarta.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* New Year greeting: decides before first paint. 31 Dec to 7 Jan by the visitor's own clock, once a day,
+   not when a link goes to a section. ?newyear plays it any time. If it can't load, the page just opens. */
+(function(){try{
+  var d=new Date(),m=d.getMonth(),n=d.getDate(),h=document.documentElement;
+  if(!/[?&]newyear\b/.test(location.search)&&(!(m===11&&n===31||m===0&&n<8)||location.hash||localStorage.getItem('newyear')===d.toDateString()))return;
+  var s=document.createElement('script'),off=function(){if(!window.newYearOn)h.classList.remove('ny')};
+  h.classList.add('ny');s.src='/newyear.js';s.onerror=off;document.head.appendChild(s);setTimeout(off,2000);
+}catch(e){}})();
+</script>
 <style>
 /* ═══════════ SELF-HOSTED FONTS (latin subset, variable woff2) ═══════════ */
 @font-face{
@@ -1341,6 +1351,9 @@ body.menu-open .mm-meta{opacity:1;transition:opacity .22s .17s var(--ease-out)}
 /* ═══════════ PAGE TRANSITIONS ═══════════ */
 /* .js-fade is added to <html> by a tiny head script, so no-JS users are never
    left with a hidden page. Body fades in on load and out on internal nav. */
+.ny::before{content:'';position:fixed;inset:0;z-index:2000;background:var(--bg)}   /* dark until the New Year greeting is ready (src/newyear/) */
+.ny-on::before{content:none}
+.ny .tb-open{z-index:2001}                                /* thinkbot watches the fireworks */
 .js-fade body{opacity:0;transition:opacity .2s var(--ease-out)}
 .js-fade body.page-ready{opacity:1}
 .js-fade body.page-leaving{opacity:0;transition:opacity .12s var(--ease-out)}
@@ -3245,6 +3258,7 @@ document.addEventListener('DOMContentLoaded', () => {
     look({ at: [e.clientX, e.clientY] });
     if (now - blinked > gap) { blink(); gap = 5000 + Math.random() * 5000; }   // blinks only while somebody is there
   }, { passive: true });
+  document.addEventListener('thinkbot-look', (e) => { pause = performance.now() + 700; look({ at: e.detail }, 1200); });   // the New Year fireworks
   let from = scrollY;
   addEventListener('scroll', () => { if (mouse.matches) return; const d = scrollY - from; from = scrollY; if (Math.abs(d) > 2) look({ dir: [0, d > 0 ? .44 : -.44] }, 500); }, { passive: true });
   opener.addEventListener('pointerenter', blink);

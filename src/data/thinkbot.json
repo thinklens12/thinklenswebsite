@@ -13,6 +13,8 @@
   "more": [
     { "id": "hello", "whole": true, "q": "", "say": ["hello", "hi", "hey", "hi there", "good morning", "good afternoon", "good evening", "namaste", "yo"],
       "a": "Hello. Ask me about our services, how we work, pricing or starting a project." },
+    { "id": "newyear", "whole": true, "q": "", "say": ["happy new year", "happy new year to you", "happy new year thinkbot", "wish you a happy new year", "new year"],
+      "a": "Happy New Year to you too. Ask me about our services, how we work, pricing or starting a project." },
     { "id": "thanks", "whole": true, "q": "", "say": ["thanks", "thank you", "thank you so much", "great thanks", "ok thanks", "perfect", "cool", "got it", "bye", "goodbye", "ok"],
       "a": "You're welcome. I'm here if you think of anything else." },
     { "id": "who", "whole": true, "q": "What is thinkbot?", "say": ["who are you", "what are you", "are you a bot", "are you a robot", "is this a bot", "am i talking to a person", "are you human", "are you a real person", "are you ai", "are you chatgpt", "what is your name", "what can you do", "how do you work thinkbot", "what is thinkbot", "help"],

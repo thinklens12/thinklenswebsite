@@ -32,7 +32,7 @@ const CASES = [
   // typos
   ['how much do yuo chrge', PRICE], ['powre bi', 'Which BI tools'], ['do you ofer trainig', 'What can you train'], ['data goverance', 'What does your data governance'], ['tablaeu', 'Which BI tools'],
   // things no FAQ covers
-  ['hi', 'hello'], ['Hello!', 'hello'], ['thank you', 'thanks'], ['are you a real person?', 'who'], ['what is your phone number', 'person'], ['how can I contact you', 'person'], ['I want to speak to someone', 'person'],
+  ['hi', 'hello'], ['Hello!', 'hello'], ['Happy New Year!', 'newyear'], ['thank you', 'thanks'], ['are you a real person?', 'who'], ['what is your phone number', 'person'], ['how can I contact you', 'person'], ['I want to speak to someone', 'person'],
   ['book a call', 'call'], ['can we schedule a meeting', 'call'], ['what services do you offer', 'services'], ['what do you do?', 'services'], ['who are your clients', 'cases'], ['show me case studies', 'cases'], ['are you hiring', 'jobs'], ['can I send my resume', 'jobs'], ['we are a staffing agency', 'partner'],
   // it must not seem to confirm these
   ['Do you work with Acme Corporation?', '-'], ['Have you worked with Globex?', '-'], ['which companies have you worked with', 'cases'], ['is Initech your client', '~'], ['do you do Salesforce', '~'], ['do you know Looker', '~'], ['do you use Databricks', '~'], ['can you build a mobile app', '-'], ['do you do web design', '-'],
@@ -51,5 +51,5 @@ CASES.forEach(([q, want, page]) => {
 });
 // Every FAQ must be reachable by its own wording, from anywhere on the site.
 bot.items.filter((it) => !it.extra).forEach((it) => { const r = bot.ask(it.q, it.p); if (r.kind !== 'answer' || r.items[0].q !== it.q) { bad++; console.log('✗ FAQ not reachable: ' + it.q); } });
-console.log((CASES.length + bot.items.length - 10 - bad) + ' passed, ' + bad + ' failed.');
+console.log((CASES.length + bot.items.filter((it) => !it.extra).length - bad) + ' passed, ' + bad + ' failed.');
 process.exit(bad ? 1 : 0);

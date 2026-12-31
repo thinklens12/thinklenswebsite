@@ -68,6 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
     look({ at: [e.clientX, e.clientY] });
     if (now - blinked > gap) { blink(); gap = 5000 + Math.random() * 5000; }   // blinks only while somebody is there
   }, { passive: true });
+  document.addEventListener('thinkbot-look', (e) => { pause = performance.now() + 700; look({ at: e.detail }, 1200); });   // the New Year fireworks
   let from = scrollY;
   addEventListener('scroll', () => { if (mouse.matches) return; const d = scrollY - from; from = scrollY; if (Math.abs(d) > 2) look({ dir: [0, d > 0 ? .44 : -.44] }, 500); }, { passive: true });
   opener.addEventListener('pointerenter', blink);

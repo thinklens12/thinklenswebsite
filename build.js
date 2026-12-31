@@ -904,6 +904,10 @@ function renderHead(page) {
     .replace('{{PAGE_JSONLD}}', () => jsonld);
 }
 
+// The New Year greeting's few lines that decide whether to play it, on public pages only. The greeting itself
+// is /newyear.js, which nobody downloads outside 31 Dec to 7 Jan.
+const NEWYEAR = '<script>\n' + read('src', 'newyear', 'boot.js') + '\n</script>';
+
 // What every page inlines: the site's own files, then thinkbot's.
 const CSS = [read('src', 'styles.css'), read('src', 'thinkbot', 'bot.css')].join('\n');
 const JS = [read('src', 'main.js'), read('src', 'thinkbot', 'bot.js')].join('\n');
@@ -922,6 +926,7 @@ for (const page of PAGES) {
     '<head>',
     FADE_BOOT,
     head,
+    page.sitemap ? NEWYEAR : '',
     '<style>',
     CSS,
     '</style>',
@@ -998,6 +1003,14 @@ fs.writeFileSync(path.join(ROOT, 'thinkbot.js'), [
   '',
 ].join('\n'));
 console.log('Built thinkbot.js — ' + botFaqs.length + ' FAQs.');
+
+// ── newyear.js ── the greeting, with its styles.
+fs.writeFileSync(path.join(ROOT, 'newyear.js'), [
+  '/* GENERATED FILE — do not edit directly. Edit src/newyear/ and run: node build.js */',
+  read('src', 'newyear', 'newyear.js').replace('NEWYEAR_CSS', () => JSON.stringify(read('src', 'newyear', 'newyear.css'))),
+  '',
+].join('\n'));
+console.log('Built newyear.js.');
 
 // ── sitemap.xml ── generated from PAGES so it never drifts from reality.
 function todayISO() {
