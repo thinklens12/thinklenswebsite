@@ -104,6 +104,8 @@ src/
   partials/resources/<slug>/body.html   one body partial per guide article
   thinkbot/            the helper in the corner: match.js (finds the answer), bot.js (face and
                        conversation, inlined after main.js), bot.css (inlined after styles.css)
+  newyear/             the New Year greeting: boot.js (inlined in the head of public pages, decides whether
+                       it plays), newyear.js + newyear.css (built into /newyear.js)
   data/thinkbot.json   what it knows beyond the FAQs, and other ways people ask them
   404-head.html, 404.css, 404.html   → 404 page (reuses styles.css + main.js)
 build.js               walks PAGES[] → emits 1 index.html per route + sitemap.xml
@@ -237,6 +239,20 @@ library, and the frames load after the page (the lower ones only as they get nea
 Nav scroll bg · page transitions (fade in/out via `.js-fade`/`.page-ready`/`.page-leaving`) ·
 scroll progress bar · mobile hamburger menu · thinkbot ·
 scroll reveals (`.r`→`.vis`) · 3D objects (`#heroMark`, `.cs-art`, `.svc-art`, `.sh-art`, `#serviceStack`).
+
+## New Year greeting (owner's request, Dec 2026)
+
+Scattered dots gather into last year's number, the last digit turns into the new one, fireworks, then the
+dots fly into the Thinklens mark and the page appears. About five seconds.
+
+- **It comes back by itself every year**, 31 Dec to 7 Jan by the visitor's own clock, with the right number.
+  Once a day per visitor (`localStorage` `newyear`). To stop it for good: remove `NEWYEAR` from `build.js`.
+- **To see it any day, open any public page with `?newyear`.**
+- Any click, key or scroll ends it, and there is a Skip button. It doesn't play on `/#section` links, the
+  404 page or `/candidate-tracker/`. Reduced motion gets a still version.
+- It must never stand between a visitor and the page: if `/newyear.js` fails or takes over two seconds,
+  the page opens without it. Outside those dates nothing is downloaded.
+- thinkbot's eyes follow the fireworks through a `thinkbot-look` event.
 
 ## thinkbot (owner's choice, Dec 2026)
 
